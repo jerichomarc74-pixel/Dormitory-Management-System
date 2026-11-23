@@ -8,110 +8,158 @@
 
     <title>Attendance</title>
     <link rel="stylesheet" href="attendance.css">
-    <style>
-        body {
-            background-color: #c4c9ed;
-            font-family: Arial, sans-serif;
-        }
+   <style>
+    /* LNU Dormitory - Attendance (colors from the login page / LNU seal) */
+    :root {
+        --navy: #1c2b86;
+        --navy-dark: #101a55;
+        --gold: #d9a62b;
+        --cream: #fbf7ec;
+        --ink: #1b1d3a;
+        --muted: #646379;
+        --flame: #d9381e;
+        --line: #d8d2bd;
+    }
 
-        table {
-            width: 90%;
-            margin: 30px auto;
-            border-collapse: collapse;
-            background-color: white;
-        }
+    body {
+        background-color: var(--cream);
+        color: var(--ink);
+        font-family: Arial, sans-serif;
+    }
 
-        th {
-            background-color: #929bd6;
-            color: white;
-            padding: 10px;
-            font-size: 22px;
-        }
+    table {
+        width: 90%;
+        margin: 30px auto;
+        border-collapse: collapse;
+        background-color: #fff;
+        border-top: 6px solid var(--gold);
+    }
 
-        td {
-            padding: 10px;
-            border: 1px solid #ccc;
-            font-size: 20px;
-        }
+    th {
+        background-color: var(--navy);
+        color: var(--cream);
+        padding: 10px;
+        font-size: 22px;
+    }
 
-        .status {
-            width: 85%;
-            min-height: 150px;      /* was: height: 150px */
-            margin: 40px auto 20px;
-            background-color: #e0e3f7;
-            border-radius: 20px;
-            text-align: center;
-            padding: 15px;
-            font-size: 22px;
-        }
+    td {
+        padding: 10px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        font-size: 20px;
+    }
 
-        #statusQR {
-            display: flex;
-            justify-content: center;
-            margin: 10px 0;
-        }
+    .status {
+        width: 85%;
+        min-height: 150px;
+        margin: 40px auto 20px;
+        background-color: #fff;
+        border-top: 6px solid var(--gold);
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(16, 26, 85, .25);
+        text-align: center;
+        padding: 15px;
+        font-size: 22px;
+    }
 
-        .buttons {
-            text-align: center;
-            margin: 20px;
-        }
+    .status h3 {
+        color: var(--navy);
+    }
 
-        button {
-            width: 40%;
-            padding: 10px;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: bold;
-            margin: 5px;
-            cursor: pointer;
-        }
+    .status span {
+        color: var(--ink);
+        font-weight: 600;
+    }
 
-        h2 {
-            text-align: center;
-        }
+    #statusQR {
+        display: flex;
+        justify-content: center;
+        margin: 10px 0;
+    }
 
-        /* QR MODAL */
+    .buttons {
+        text-align: center;
+        margin: 20px;
+    }
 
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.5);
-        }
+    button {
+        width: 40%;
+        padding: 10px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        margin: 5px;
+        cursor: pointer;
+        background: var(--navy);
+        color: #fff;
+        border: 2px solid var(--navy);
+        transition: background .2s, color .2s, border-color .2s;
+    }
 
-        .modal-content {
-            background-color: #e0e3f7;
-            width: 80%;
-            max-width: 350px;
-            margin: 8% auto;
-            padding: 20px;
-            border-radius: 20px;
-            text-align: center;
-        }
+    button:hover {
+        background: var(--gold);
+        color: var(--navy-dark);
+        border-color: var(--gold);
+    }
 
-        #qrcode {
-            display: flex;
-            justify-content: center;
-            margin: 20px;
-        }
+    h2 {
+        text-align: center;
+    }
 
-        .info {
-            text-align: left;
-            font-size: 16px;
-        }
+    /* QR MODAL */
 
-        .close-btn {
-            width: 90%;
-            background-color: #304eaa;
-            color: white;
-            border: none;
-        }
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(16, 26, 85, 0.7);
+    }
 
-    </style>
+    .modal-content {
+        background-color: var(--cream);
+        border-top: 6px solid var(--gold);
+        width: 80%;
+        max-width: 350px;
+        margin: 8% auto;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        text-align: center;
+    }
+
+    #qrcode {
+        display: flex;
+        justify-content: center;
+        margin: 20px;
+    }
+
+    .info {
+        text-align: left;
+        font-size: 16px;
+        color: var(--ink);
+    }
+
+    .info b {
+        color: var(--navy);
+    }
+
+    .close-btn {
+        width: 90%;
+        background-color: var(--navy);
+        color: #fff;
+        border: 2px solid var(--navy);
+    }
+
+    .close-btn:hover {
+        background-color: var(--gold);
+        color: var(--navy-dark);
+        border-color: var(--gold);
+    }
+</style>
 </head>
 
 <body>

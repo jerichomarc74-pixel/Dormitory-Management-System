@@ -1,23 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
+/* LNU Dormitory - Attendance page (same colors as the login page / LNU seal) */
 :root {
-    --blue-deep: #2f48a8;
-    --blue-soft: #8a93d4;
-    --blue-line: #3f55b8;
-    --panel: #dddcf3;
-    --chip: #dcdcf5;
-    --page: #f6f7fd;
+    --navy: #1c2b86;
+    --navy-dark: #101a55;
+    --gold: #d9a62b;
+    --cream: #fbf7ec;
+    --ink: #1b1d3a;
+    --muted: #646379;
+    --flame: #d9381e;
     --card: #ffffff;
-    --ink: #14185a;
-    --muted: #6b6fa8;
-    --shadow: 0 8px 24px rgba(47, 72, 168, 0.12);
+    --line: #d8d2bd;
+    --shadow: 0 8px 24px rgba(28, 43, 134, 0.14);
 }
 
 * { box-sizing: border-box; }
 
 html {
     min-height: 100%;
-    background: var(--page);
+    background: var(--cream);
 }
 
 body {
@@ -40,21 +41,23 @@ body::before {
     opacity: 0.15;
     pointer-events: none;
 }
+
+/* ---------- Header banner ---------- */
 h2 {
     position: relative;
     margin: 0 0 24px;
     padding: 22px 60px;
     background:
-        radial-gradient(circle at 94% 10%, rgba(255, 255, 255, 0.2) 0 44px, transparent 45px),
-        radial-gradient(circle at 72% 120%, rgba(255, 255, 255, 0.14) 0 38px, transparent 39px),
-        linear-gradient(120deg, var(--blue-deep) 0%, var(--blue-soft) 100%);
+        radial-gradient(circle at 94% 10%, rgba(217, 166, 43, 0.22) 0 44px, transparent 45px),
+        radial-gradient(circle at 72% 120%, rgba(217, 166, 43, 0.16) 0 38px, transparent 39px),
+        linear-gradient(135deg, var(--navy), var(--navy-dark));
+    border-top: 6px solid var(--gold);
     border-radius: 22px;
-    box-shadow: 0 10px 24px rgba(47, 72, 168, 0.25);
-    color: #fff;
+    box-shadow: 0 10px 24px rgba(16, 26, 85, 0.35);
+    color: var(--cream);
     font-size: 19px;
     font-weight: 600;
     text-align: center;
-    
 }
 h2::before,
 h2::after {
@@ -67,40 +70,42 @@ h2::after {
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
-    
 }
 
+/* menu icon (gold) */
 h2::before {
     left: 16px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cg stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M2 3h24M2 11h24M2 19h24'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cg stroke='%23d9a62b' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M2 3h24M2 11h24M2 19h24'/%3E%3C/g%3E%3C/svg%3E");
 }
 
+/* bell icon (gold) with flame-red dot */
 h2::after {
     right: 16px;
     background-image:
-        radial-gradient(circle at 78% 18%, #ff4d5e 0 3.5px, transparent 4.5px),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round' d='M12 21.5a2.2 2.2 0 0 0 2.1-1.6H9.9A2.2 2.2 0 0 0 12 21.5zM18.5 16v-4.6a6.5 6.5 0 0 0-4.7-6.2V4a1.8 1.8 0 0 0-3.6 0v1.2a6.5 6.5 0 0 0-4.7 6.2V16l-1.8 1.8v.7h16.6v-.7z'/%3E%3C/svg%3E");
+        radial-gradient(circle at 78% 18%, #d9381e 0 3.5px, transparent 4.5px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23d9a62b' stroke-width='1.7' stroke-linejoin='round' d='M12 21.5a2.2 2.2 0 0 0 2.1-1.6H9.9A2.2 2.2 0 0 0 12 21.5zM18.5 16v-4.6a6.5 6.5 0 0 0-4.7-6.2V4a1.8 1.8 0 0 0-3.6 0v1.2a6.5 6.5 0 0 0-4.7 6.2V16l-1.8 1.8v.7h16.6v-.7z'/%3E%3C/svg%3E");
 }
+
+/* ---------- Status card ---------- */
 .status {
     width: 100%;
     min-height: 130px;
     margin: 0 0 22px;
     padding: 16px 20px 18px;
-    background: var(--panel);
-    border: 2px solid var(--blue-line);
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-top: 6px solid var(--gold);
     border-radius: 22px;
+    box-shadow: var(--shadow);
     text-align: left;
     font-size: 15px;
-    background: rgba(59, 56, 209, 0.15);
-   
 }
 .status h3 {
     margin: 0 0 12px;
-    color: var(--ink);
+    color: var(--navy);
     text-transform: uppercase;
     font-size: 17px;
     font-weight: 600;
-    
 }
 
 .status p {
@@ -113,36 +118,43 @@ h2::after {
     color: var(--ink);
     font-weight: 600;
 }
+
+/* ---------- Buttons ---------- */
 .buttons {
     display: flex;
     gap: 14px;
     justify-content: center;
     margin: 0 0 22px;
-    
 }
 
 .buttons button {
     flex: 1;
     max-width: 320px;
     padding: 14px 10px;
-    border: 2px solid var(--blue-line);
+    border: 2px solid var(--navy);
     border-radius: 16px;
-    background: var(--card);
-    background:rgba(255, 255, 255, 0.5);   /* white area */
-    color: var(--ink);
+    background: var(--navy);
+    color: #fff;
     font: 600 15px 'Poppins', sans-serif;
     cursor: pointer;
     box-shadow: var(--shadow);
-
+    transition: background .2s, color .2s, border-color .2s;
 }
 
-.buttons button:hover { background: var(--panel); }
+.buttons button:hover {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border-color: var(--gold);
+}
+
+/* ---------- Recent history table ---------- */
 table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    background: rgba(255, 255, 255, 0.5);   /* white area */
-    border: 2px solid var(--blue-line);
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-top: 6px solid var(--gold);
     border-radius: 22px;
     box-shadow: var(--shadow);
     overflow: hidden;
@@ -150,8 +162,8 @@ table {
 
 th {
     padding: 16px 20px 18px;
-    background: rgba(59, 56, 209, 0.15);  /* "Recent History" header */
-    color: var(--ink);
+    background: var(--navy);               /* "Recent History" header */
+    color: var(--cream);
     font-size: 16px;
     font-weight: 600;
     text-align: left;
@@ -159,13 +171,15 @@ th {
 
 td {
     padding: 14px 20px;
-    background: transparent;                /* rows follow the table background */
+    background: transparent;               /* rows follow the table background */
     border: none;
-    border-top: 1px solid rgba(63, 85, 184, 0.2);
+    border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 14px;
     font-weight: 500;
 }
+
+/* ---------- Modal (QR) ---------- */
 .modal {
     display: none;
     position: fixed;
@@ -175,7 +189,7 @@ td {
     width: 100%;
     height: 100%;
     overflow-y: auto;
-    background: rgba(246, 247, 253, 0.95);
+    background: rgba(251, 247, 236, 0.96);
 }
 
 .modal-content {
@@ -196,7 +210,8 @@ td {
     margin: 28px auto 20px;
     padding: 26px;
     background: var(--card);
-    border: 2px solid var(--blue-line);
+    border: 2px solid var(--line);
+    border-top: 6px solid var(--gold);
     border-radius: 22px;
     box-shadow: var(--shadow);
 }
@@ -206,8 +221,8 @@ td {
     max-width: 320px;
     margin: 0 auto 22px;
     padding: 8px 18px;
-    background: var(--panel);
-    border: 2px solid var(--blue-line);
+    background: var(--card);
+    border: 2px solid var(--line);
     border-radius: 22px;
     text-align: left;
     font-size: 14px;
@@ -221,7 +236,7 @@ td {
     padding: 8px 0;
 }
 
-.info b { color: var(--blue-line); font-weight: 500; }
+.info b { color: var(--navy); font-weight: 600; }
 .info span { color: var(--ink); font-weight: 600; text-align: right; }
 
 .close-btn {
@@ -230,16 +245,21 @@ td {
     max-width: 320px;
     margin: 0 auto;
     padding: 14px 10px;
-    border: none;
+    border: 2px solid var(--navy);
     border-radius: 16px;
-    background: var(--blue-deep);
+    background: var(--navy);
     color: #fff;
     font: 600 15px 'Poppins', sans-serif;
     cursor: pointer;
-    box-shadow: 0 8px 18px rgba(47, 72, 168, 0.28);
+    box-shadow: 0 8px 18px rgba(28, 43, 134, 0.28);
+    transition: background .2s, color .2s, border-color .2s;
 }
 
-.close-btn:hover { background: #3a54bb; }
+.close-btn:hover {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border-color: var(--gold);
+}
 
 @media (max-width: 600px) {
     body { padding: 14px 14px 30px; }

@@ -1,0 +1,268 @@
+/* LNU Dormitory - Manage Students
+   Works with the original manage_accounts.html (no HTML changes needed).
+   Same colors as the dashboard CSS / LNU seal. */
+:root {
+  --navy: #1c2b86;
+  --navy-dark: #101a55;
+  --gold: #d9a62b;
+  --cream: #fbf7ec;
+  --ink: #1b1d3a;
+  --muted: #646379;
+  --flame: #d9381e;
+  --card: #fff;
+  --line: #d8d2bd;
+
+  --gap: clamp(14px, 2.4vw, 28px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(10px, 1.6vw, 20px);
+}
+
+/* The original HTML uses <br> for spacing; spacing is handled by CSS now */
+br { display: none; }
+
+h2 { font-size: 16px; font-weight: 600; color: var(--navy); }
+h3 { font-size: 15px; font-weight: 600; color: var(--navy); }
+
+hr { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Page layout (the big outer table) ---------- */
+body > table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 var(--gap);
+}
+body > table > tbody > tr > td {
+  border-radius: 20px;
+  vertical-align: top;
+}
+
+/* ---------- Header banner ---------- */
+body > table > tbody > tr:first-child > td {
+  padding: clamp(18px, 2.6vw, 28px) clamp(20px, 3.4vw, 38px);
+  border-top: 6px solid var(--gold);
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 88% 0%, rgba(217, 166, 43, .16) 0 110px, transparent 111px),
+    linear-gradient(135deg, var(--navy), var(--navy-dark));
+}
+body > table > tbody > tr:first-child > td table { width: 100%; }
+body > table > tbody > tr:first-child > td td { padding: 0; vertical-align: middle; }
+body > table > tbody > tr:first-child > td h2 {
+  color: var(--cream);
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 600;
+}
+/* hamburger icon */
+body > table > tbody > tr:first-child > td td:first-child h2 { color: var(--gold); }
+
+/* ---------- Table cards ---------- */
+body > table > tbody > tr + tr > td {
+  background: var(--card);
+  border-top: 6px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(28, 43, 134, .13);
+  padding: 22px;
+}
+body > table > tbody > tr + tr > td > h3 {
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
+/* ---------- Data tables ---------- */
+body > table > tbody > tr + tr > td > table {
+  width: 100%;
+  border: none;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+thead th {
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 14px;
+  border: none;
+  white-space: nowrap;
+}
+thead th:first-child { border-radius: 12px 0 0 12px; }
+thead th:last-child  { border-radius: 0 12px 12px 0; }
+
+tbody td {
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr { transition: background .2s; }
+tbody tr:hover { background: var(--cream); }
+
+/* "Unable to load..." / empty rows */
+tbody td[colspan] { text-align: center; color: var(--muted); }
+
+/* ---------- Buttons ---------- */
+button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 6px 10px 0 0;
+  padding: 10px 20px;
+  border-radius: 14px;
+  border: 2px solid var(--navy);
+  background: var(--navy);
+  color: var(--cream);
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+button:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-dark); }
+
+/* small buttons the script puts inside table rows (View, Validate, ...) */
+tbody button { margin: 0; padding: 6px 14px; font-size: 12px; border-radius: 10px; }
+
+/* Close / Cancel */
+#closeModal,
+#viewCloseBtn,
+#cancelModifyBtn {
+  background: transparent;
+  color: var(--navy);
+}
+#closeModal:hover,
+#viewCloseBtn:hover,
+#cancelModifyBtn:hover {
+  background: var(--cream);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+/* Delete */
+#viewDeleteBtn { background: var(--flame); border-color: var(--flame); color: var(--cream); }
+#viewDeleteBtn:hover { background: var(--navy-dark); border-color: var(--navy-dark); color: var(--cream); }
+
+/* ---------- Form fields ---------- */
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+}
+textarea { min-height: 80px; resize: vertical; }
+
+input::placeholder,
+textarea::placeholder { color: #9a98a8; }
+
+input:focus,
+textarea:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(217, 166, 43, .35);
+}
+
+input[readonly] { background: var(--cream); color: var(--muted); }
+input[readonly]:focus { border-color: var(--line); box-shadow: none; }
+
+/* ---------- Modals ---------- */
+#viewModal,
+dialog {
+  background: var(--card);
+  color: var(--ink);
+  border: none;
+  border-top: 6px solid var(--gold);
+  border-radius: 20px;
+  padding: 24px;
+  width: min(480px, 92vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(16, 26, 85, .35);
+}
+
+/* Validate modal is a plain <div>: centre it and dim the page behind it */
+#viewModal {
+  position: fixed;
+  z-index: 50;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 100vmax rgba(16, 26, 85, .6),
+    0 20px 50px rgba(16, 26, 85, .35);
+}
+
+/* <dialog> modals (the * reset above removed their auto margin, so restore it) */
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+}
+dialog::backdrop { background: rgba(16, 26, 85, .6); }
+
+#viewModal h3,
+dialog h3 { margin-bottom: 12px; }
+dialog h2 { margin-bottom: 4px; }
+
+/* Account Information rows */
+dialog p { font-size: 13px; margin: 8px 0; line-height: 1.5; }
+dialog p strong { color: var(--navy); font-weight: 600; margin-right: 6px; }
+dialog p span { word-break: break-word; }
+
+/* Success box after validating */
+#validationResult {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--navy);
+  border: 3px solid var(--gold);
+  color: var(--cream);
+}
+#validationResult h3 { color: var(--gold); }
+#validationResult p { font-size: 12px; color: var(--gold); margin: 10px 0 6px; }
+#validationResult p:last-child { color: var(--cream); opacity: .85; line-height: 1.5; margin-bottom: 0; }
+#validationResult input { border-color: var(--gold); background: var(--cream); color: var(--navy); font-weight: 600; margin-bottom: 0; }
+
+/* ---------- Phone ---------- */
+@media (max-width: 760px) {
+  body > table > tbody > tr + tr > td { padding: 16px; }
+  thead th, tbody td { padding: 10px; font-size: 12px; }
+  thead th { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
