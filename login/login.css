@@ -1,4 +1,4 @@
-/* LNU Dormitory - Login page (colors from the LNU seal) */
+
 :root{--navy:#1c2b86;--navy-dark:#101a55;--gold:#d9a62b;--cream:#fbf7ec;--ink:#1b1d3a;--muted:#646379;--flame:#d9381e}
 *{box-sizing:border-box;margin:0}
 body{
@@ -7,8 +7,6 @@ body{
   font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);
   background:linear-gradient(135deg,var(--navy),var(--navy-dark));
 }
-
-/* Card (the form itself) with the seal shown on top via CSS */
 form{
   width:100%;max-width:400px;
   background:var(--cream);
