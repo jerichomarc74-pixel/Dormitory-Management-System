@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Dormitory Monitoring System</title>
+
+    <!-- All styling lives in ask_Login.css -->
+    <link rel="stylesheet" href="ask_Login.css">
+</head>
+
+<body>
+
+    <h1>DORMITORY MONITORING SYSTEM</h1>
+
+    <!--
+      The form sends 3 things to login.php:
+        role      "student" or "personnel"
+        username  the student ID (students) or the email (personnel)
+        password
+      If the login fails, login.php can send the person back here with
+      login.html?error=invalid&role=student (see login.js for the messages).
+    -->
+    <form id="loginForm" action="login.php" method="POST">
+
+        <!-- Error message (shown by login.js when the URL has ?error=...) -->
+        <p id="loginError" class="error" role="alert" hidden></p>
+
+        <!-- STEP 1: who is logging in? -->
+        <fieldset class="roles">
+            <legend>LOGIN AS</legend>
+
+            <label class="role">
+                <input type="radio" name="role" value="student" checked>
+                <span class="role-card">
+                    <span class="role-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+                    </span>
+                    <strong>Student Dormer</strong>
+                    <small>Dormitory residents</small>
+                </span>
+            </label>
+
+            <label class="role">
+                <input type="radio" name="role" value="personnel">
+                <span class="role-card">
+                    <span class="role-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </span>
+                    <strong>Dorm Personnel</strong>
+                    <small>Administrator, security, staff</small>
+                </span>
+            </label>
+        </fieldset>
+
+        <!-- STEP 2: credentials (the label and placeholder change with the role) -->
+        <label for="username" id="usernameLabel">Student ID</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your student ID"
+            autocomplete="username"
+            required
+        >
+
+        <label for="password">Password</label>
+        <div class="password-wrap">
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+            <button type="button" id="togglePassword" class="toggle-password" aria-pressed="false">Show</button>
+        </div>
+
+        <button type="submit" id="loginBtn" class="login-btn">LOGIN &gt;</button>
+
+        <!-- Link to the right registration page for the chosen role -->
+        <p class="register-link">
+            No account yet?
+            <a id="registerLink" href="../registration/register.html">Register as a student dormer</a>
+        </p>
+
+    </form>
+
+    <script src="ask_Login.js"></script>
+</body>
+</html>
