@@ -212,9 +212,6 @@ svg {
   content: ""; position: absolute; z-index: 1; border-radius: 50%;
   right: clamp(18px, 4vw, 48px); top: 50%; transform: translateY(-50%);
   width: clamp(72px, 12vw, 128px); height: clamp(72px, 12vw, 128px);
-  border: 4px solid var(--gold);
-  background: var(--white) var(--logo) center / cover no-repeat;
-  box-shadow: 0 10px 18px rgba(0, 0, 0, .35);
 }
 .hero > * { position: relative; z-index: 1; }
 
