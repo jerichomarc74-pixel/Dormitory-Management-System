@@ -1,19 +1,99 @@
 :root {
-  --side: #0f0f96; --side-hi: rgba(255,255,255,.1); --gold: #f2b441;
-  --bg: #111111; --card: #222224; --card-line: #2f2f33; --head: #161617;
-  --text: #f4f4f8; --muted: #a9a9b8; --chip: #2b2b5c;
-  --btn-line: #565690; --btn-text: #b9b8fb; --primary: #1010a8;
+  --side: #0f0f96; 
+  --side-hi: rgba(255,255,255,.1); 
+  --gold: #f2b441;
+  --bg: #111111; 
+  --card: #222224; 
+  --card-line: #2f2f33; 
+  --head: #161617;
+  --text: #f4f4f8; 
+  --muted: #a9a9b8; 
+  --chip: #2b2b5c;
+  --btn-line: #565690; 
+  --btn-text: #b9b8fb; 
+  --primary: #1010a8;
   --font: "Outfit", "Segoe UI", system-ui, sans-serif;
+
+  --logo: url("logo.jpg");
 }
 [data-theme="light"] {
-  --bg: #f1f2fa; --card: #ffffff; --card-line: #dcdff2; --head: #eceefb;
-  --text: #17194a; --muted: #5f6592; --chip: #e3e5fa;
-  --btn-line: #9aa0d8; --btn-text: #2a2aa8;
+  --bg: var(--cream);
+  --card: var(--white);
+  --card-line: rgba(28, 27, 60, .14);
+  --inner: var(--cream);               /* cards inside cards, hover rows */
+  --text: var(--ink);
+  --muted: #656580;
+  --th-bg: var(--navy);                /* table header */
+  --th-text: var(--white);
+  --btn-line: var(--navy);
+  --btn-text: var(--navy);
+  --btn-hover: rgba(27, 42, 143, .08);
+  --primary-bg: var(--navy);
+  --primary-text: var(--white);
+  --primary-hover: var(--gold);
+  --primary-hover-text: var(--navy-deep);
+  --danger: #c4301f;
+  --danger-hover: rgba(220, 58, 31, .1);
+  --status-bg: var(--gold);
+  --status-text: var(--navy-deep);
+  --ok-bg: var(--navy);
+  --ok-text: var(--white);
+  --other-bg: var(--gold);
+  --other-text: var(--navy-deep);
+  --absence-text: var(--navy);
+  --link: var(--navy);
+  --focus: var(--navy);
+  --shadow: 0 8px 24px rgba(16, 26, 90, .14);
+}
+
+[data-theme="dark"] {
+  --bg: #0a0f3a;
+  --card: #131b5a;
+  --card-line: rgba(252, 248, 238, .16);
+  --inner: rgba(255, 255, 255, .05);
+  --text: var(--cream);
+  --muted: #b9bbdc;
+  --th-bg: var(--navy-deep);
+  --th-text: var(--cream);
+  --btn-line: var(--gold);
+  --btn-text: var(--cream);
+  --btn-hover: rgba(219, 167, 44, .16);
+  --primary-bg: var(--gold);
+  --primary-text: var(--navy-deep);
+  --primary-hover: var(--cream);
+  --primary-hover-text: var(--navy-deep);
+  --danger: #ff9b88;
+  --danger-hover: rgba(220, 58, 31, .22);
+  --status-bg: rgba(219, 167, 44, .2);
+  --status-text: var(--gold);
+  --ok-bg: var(--cream);
+  --ok-text: var(--navy-deep);
+  --other-bg: rgba(219, 167, 44, .2);
+  --other-text: var(--gold);
+  --absence-text: var(--cream);
+  --link: var(--gold);
+  --focus: var(--gold);
+  --shadow: 0 8px 24px rgba(0, 0, 0, .4);
 }
 * { box-sizing: border-box; margin: 0; }
-body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.45; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  transition: background .2s, color .2s;
+}
+
 a { color: inherit; text-decoration: none; }
-svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+svg {
+  width: 20px; height: 20px; flex: none;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 10px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
