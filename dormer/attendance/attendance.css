@@ -1,271 +1,217 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
 
-/* LNU Dormitory - Attendance page (same colors as the login page / LNU seal) */
+/* LNU Dormitory - Attendance (same design system as Student Violations) */
 :root {
-    --navy: #1c2b86;
-    --navy-dark: #101a55;
-    --gold: #d9a62b;
-    --cream: #fbf7ec;
-    --ink: #1b1d3a;
-    --muted: #646379;
-    --flame: #d9381e;
-    --card: #ffffff;
-    --line: #d8d2bd;
-    --shadow: 0 8px 24px rgba(28, 43, 134, 0.14);
+  --side: #0f0f96; --side-hi: rgba(255,255,255,.1); --gold: #f2b441;
+  --bg: #111111; --card: #222224; --card-line: #2f2f33; --head: #161617;
+  --text: #f4f4f8; --muted: #a9a9b8; --chip: #2b2b5c;
+  --btn-line: #565690; --btn-text: #b9b8fb; --primary: #1010a8;
+  --font: "Outfit", "Segoe UI", system-ui, sans-serif;
+}
+[data-theme="light"] {
+  --bg: #f1f2fa; --card: #ffffff; --card-line: #dcdff2; --head: #eceefb;
+  --text: #17194a; --muted: #5f6592; --chip: #e3e5fa;
+  --btn-line: #9aa0d8; --btn-text: #2a2aa8;
 }
 
-* { box-sizing: border-box; }
-
-html {
-    min-height: 100%;
-    background: var(--cream);
-}
-
+* { box-sizing: border-box; margin: 0; }
 body {
-    position: relative;
-    width: 100%;
-    max-width: 1200px;
-    min-height: 100vh;
-    margin: 0 auto;
-    padding: 24px clamp(14px, 2.4vw, 28px) 40px;
-    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
-    color: var(--ink);
-    background: transparent;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
 }
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: url("LNU_LOGO.png") center / min(70vmin, 520px) no-repeat;
-    opacity: 0.15;
-    pointer-events: none;
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 10px; }
+
+/* Page title -> hero banner */
+body > h2 {
+  background: linear-gradient(120deg, #0f0f9c 0%, #1c1fb4 60%, #2429c0 100%);
+  color: #fff;
+  text-align: left;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+  border-radius: 28px;
+  border-bottom: 3px solid var(--gold);
+  padding: 48px 44px;
+  margin-bottom: 26px;
 }
 
-/* ---------- Header banner ---------- */
-h2 {
-    position: relative;
-    margin: 0 0 24px;
-    padding: 22px 60px;
-    background:
-        radial-gradient(circle at 94% 10%, rgba(217, 166, 43, 0.22) 0 44px, transparent 45px),
-        radial-gradient(circle at 72% 120%, rgba(217, 166, 43, 0.16) 0 38px, transparent 39px),
-        linear-gradient(135deg, var(--navy), var(--navy-dark));
-    border-top: 6px solid var(--gold);
-    border-radius: 22px;
-    box-shadow: 0 10px 24px rgba(16, 26, 85, 0.35);
-    color: var(--cream);
-    font-size: 19px;
-    font-weight: 600;
-    text-align: center;
-}
-h2::before,
-h2::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    width: 26px;
-    height: 26px;
-    margin-top: -13px;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-}
-
-/* menu icon (gold) */
-h2::before {
-    left: 16px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cg stroke='%23d9a62b' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M2 3h24M2 11h24M2 19h24'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* bell icon (gold) with flame-red dot */
-h2::after {
-    right: 16px;
-    background-image:
-        radial-gradient(circle at 78% 18%, #d9381e 0 3.5px, transparent 4.5px),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23d9a62b' stroke-width='1.7' stroke-linejoin='round' d='M12 21.5a2.2 2.2 0 0 0 2.1-1.6H9.9A2.2 2.2 0 0 0 12 21.5zM18.5 16v-4.6a6.5 6.5 0 0 0-4.7-6.2V4a1.8 1.8 0 0 0-3.6 0v1.2a6.5 6.5 0 0 0-4.7 6.2V16l-1.8 1.8v.7h16.6v-.7z'/%3E%3C/svg%3E");
-}
-
-/* ---------- Status card ---------- */
+/* Status card */
 .status {
-    width: 100%;
-    min-height: 130px;
-    margin: 0 0 22px;
-    padding: 16px 20px 18px;
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-top: 6px solid var(--gold);
-    border-radius: 22px;
-    box-shadow: var(--shadow);
-    text-align: left;
-    font-size: 15px;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 26px;
+  padding: 34px;
+  margin-bottom: 24px;
+  text-align: left;
+  font-size: 19px;
 }
 .status h3 {
-    margin: 0 0 12px;
-    color: var(--navy);
-    text-transform: uppercase;
-    font-size: 17px;
-    font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 18px;
 }
-
 .status p {
-    margin: 8px 0;
-    color: var(--muted);
-    font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+  border-top: 1px solid var(--card-line);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
 }
-
 .status span {
-    color: var(--ink);
-    font-weight: 600;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+#statusQR {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 22px;
+}
+#statusQR img, #statusQR canvas {
+  background: #fff;
+  padding: 10px;
+  border-radius: 18px;
+  border: 3px solid var(--gold);
 }
 
-/* ---------- Buttons ---------- */
-.buttons {
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-    margin: 0 0 22px;
+/* Buttons */
+.buttons { text-align: center; margin: 0 0 24px; }
+button {
+  font: inherit;
+  cursor: pointer;
+  display: inline-block;
+  width: auto;
+  min-width: 240px;
+  margin: 5px;
+  padding: 13px 30px;
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(16,16,168,.45);
+  transition: background .2s, border-color .2s;
 }
+button:hover { background: #1b1bc4; border-color: #1b1bc4; }
 
-.buttons button {
-    flex: 1;
-    max-width: 320px;
-    padding: 14px 10px;
-    border: 2px solid var(--navy);
-    border-radius: 16px;
-    background: var(--navy);
-    color: #fff;
-    font: 600 15px 'Poppins', sans-serif;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-    transition: background .2s, color .2s, border-color .2s;
-}
-
-.buttons button:hover {
-    background: var(--gold);
-    color: var(--navy-dark);
-    border-color: var(--gold);
-}
-
-/* ---------- Recent history table ---------- */
+/* Recent history table */
 table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-top: 6px solid var(--gold);
-    border-radius: 22px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
+  width: 100%;
+  margin: 0 0 24px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 26px;
+  overflow: hidden;
 }
-
 th {
-    padding: 16px 20px 18px;
-    background: var(--navy);               /* "Recent History" header */
-    color: var(--cream);
-    font-size: 16px;
-    font-weight: 600;
-    text-align: left;
+  background: var(--head);
+  color: var(--muted);
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 20px 16px;
 }
-
+thead tr:first-child th {
+  background: var(--card);
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  text-transform: none;
+  padding: 28px 24px 18px;
+}
 td {
-    padding: 14px 20px;
-    background: transparent;               /* rows follow the table background */
-    border: none;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 500;
+  padding: 16px;
+  border-top: 1px solid var(--card-line);
+  color: var(--text);
+  font-size: 18px;
 }
 
-/* ---------- Modal (QR) ---------- */
+/* QR modal */
 .modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow-y: auto;
-    background: rgba(251, 247, 236, 0.96);
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,.6);
+  overflow-y: auto;
 }
-
 .modal-content {
-    width: 100%;
-    max-width: 480px;
-    min-height: 100%;
-    margin: 0 auto;
-    padding: 24px 14px 32px;
-    background: transparent;
-    text-align: center;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--card-line);
+  border-top: 4px solid var(--gold);
+  border-radius: 24px;
+  width: min(420px, 92vw);
+  margin: 6vh auto;
+  padding: 30px;
+  text-align: center;
 }
-
-#qrcode {
-    display: flex;
-    justify-content: center;
-    width: calc(100% - 64px);
-    max-width: 320px;
-    margin: 28px auto 20px;
-    padding: 26px;
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-top: 6px solid var(--gold);
-    border-radius: 22px;
-    box-shadow: var(--shadow);
+.modal-content h2 { font-size: 26px; font-weight: 600; margin-bottom: 8px; }
+#qrcode { display: flex; justify-content: center; margin: 20px 0; }
+#qrcode img, #qrcode canvas {
+  background: #fff;
+  padding: 10px;
+  border-radius: 18px;
 }
-
-.info {
-    width: calc(100% - 64px);
-    max-width: 320px;
-    margin: 0 auto 22px;
-    padding: 8px 18px;
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-radius: 22px;
-    text-align: left;
-    font-size: 14px;
-}
-
+.info { text-align: left; font-size: 17px; margin-bottom: 20px; }
 .info p {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 0;
-    padding: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--card-line);
 }
-
-.info b { color: var(--navy); font-weight: 600; }
-.info span { color: var(--ink); font-weight: 600; text-align: right; }
+.info b {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  align-self: center;
+}
+.info span { text-align: right; overflow-wrap: anywhere; }
 
 .close-btn {
-    display: block;
-    width: calc(100% - 64px);
-    max-width: 320px;
-    margin: 0 auto;
-    padding: 14px 10px;
-    border: 2px solid var(--navy);
-    border-radius: 16px;
-    background: var(--navy);
-    color: #fff;
-    font: 600 15px 'Poppins', sans-serif;
-    cursor: pointer;
-    box-shadow: 0 8px 18px rgba(28, 43, 134, 0.28);
-    transition: background .2s, color .2s, border-color .2s;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--btn-text);
+  border: 1.5px solid var(--btn-line);
+  box-shadow: none;
 }
+.close-btn:hover { background: var(--chip); border-color: var(--btn-line); }
 
-.close-btn:hover {
-    background: var(--gold);
-    color: var(--navy-dark);
-    border-color: var(--gold);
+@media (max-width: 640px) {
+  body { padding: 20px 14px 60px; }
+  body > h2 { padding: 34px 24px; }
+  .status { padding: 24px 20px; }
+  button { width: 100%; }
 }
-
-@media (max-width: 600px) {
-    body { padding: 14px 14px 30px; }
-    h2 { margin-bottom: 18px; padding: 18px 52px; font-size: 17px; }
-    .buttons { gap: 10px; }
-    .buttons button { padding: 12px 8px; font-size: 13px; }
-    .status { padding: 16px; }
-    th, td { padding: 12px 14px; }
-}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
