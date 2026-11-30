@@ -20,9 +20,64 @@
      so change it if logo.jpg lives somewhere else. */
   --logo: url("logo.jpg");
 }
+/* LIGHT MODE (default): navy page, cream card */
+:root,
+[data-theme="light"] {
+  --page-from: var(--navy);
+  --page-to: var(--navy-deep);
+  --panel: var(--cream);                 /* the login card */
+  --field-bg: var(--white);              /* inputs and role cards */
+  --field-line: rgba(28, 27, 60, .16);
+  --text: var(--ink);
+  --title: var(--navy-deep);             /* page title */
+  --label: var(--navy);                  /* field labels, role names */
+  --muted: #656580;
+  --link: var(--navy);                   /* legend, links, Show button */
+  --select-border: var(--navy);          /* the chosen role card */
+  --icon-bg: var(--navy);
+  --icon-fg: var(--gold);
+  --icon-sel-bg: var(--gold);
+  --icon-sel-fg: var(--navy-deep);
+  --primary-bg: var(--navy);
+  --primary-text: var(--white);
+  --primary-hover: var(--gold);
+  --primary-hover-text: var(--navy-deep);
+  --danger: #c4301f;
+  --ring: rgba(27, 42, 143, .2);         /* glow around a focused field */
+  --focus: var(--navy);
+  --card-shadow: 0 14px 32px rgba(0, 0, 0, .35);
+}
 
+/* DARK MODE: deep navy page and card, gold accents */
+[data-theme="dark"] {
+  --page-from: #0a0f3a;
+  --page-to: #060927;
+  --panel: #131b5a;
+  --field-bg: rgba(255, 255, 255, .06);
+  --field-line: rgba(252, 248, 238, .22);
+  --text: var(--cream);
+  --title: var(--cream);
+  --label: var(--cream);
+  --muted: #b9bbdc;
+  --link: var(--gold);
+  --select-border: var(--gold);
+  --icon-bg: var(--gold);
+  --icon-fg: var(--navy-deep);
+  --icon-sel-bg: var(--cream);
+  --icon-sel-fg: var(--navy-deep);
+  --primary-bg: var(--gold);
+  --primary-text: var(--navy-deep);
+  --primary-hover: var(--cream);
+  --primary-hover-text: var(--navy-deep);
+  --danger: #ff9b88;
+  --ring: rgba(219, 167, 44, .3);
+  --focus: var(--gold);
+  --card-shadow: 0 14px 32px rgba(0, 0, 0, .55);
+}
 /* ---------- 2. Page + logo + title ---------- */
-* { box-sizing: border-box; }
+* { 
+  box-sizing: border-box; 
+}
 
 body {
   margin: 0;
@@ -145,6 +200,26 @@ button:hover {
   color: var(--navy-deep);
 }
 button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+/* ---------- 7. Light / dark button ---------- */
+.theme-btn {
+  position: fixed; right: 16px; bottom: 16px; z-index: 30;
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--navy); color: var(--gold);
+  border: 3px solid var(--gold);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+  cursor: pointer;
+}
+.theme-btn:hover { background: var(--gold); color: var(--navy-deep); }
+.theme-btn svg {
+  width: 22px; height: 22px;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+/* show the moon in light mode (click for dark) and the sun in dark mode */
+.theme-btn .icon-sun  { display: none; }
+[data-theme="dark"] .theme-btn .icon-sun  { display: block; }
+[data-theme="dark"] .theme-btn .icon-moon { display: none; }
 
 /* ---------- 6. Small screens ---------- */
 @media (max-width: 480px) {

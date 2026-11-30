@@ -1,6 +1,17 @@
 /* LNU Dormitory - Register page (colors from the LNU seal) */
-:root{--navy:#1c2b86;--navy-dark:#101a55;--gold:#d9a62b;--cream:#fbf7ec;--ink:#1b1d3a;--muted:#646379;--flame:#d9381e}
-*{box-sizing:border-box;margin:0}
+:root{--navy:#1c2b86;
+  --navy-dark:#101a55;
+  --gold:#d9a62b;
+  --cream:#fbf7ec;
+  --ink:#1b1d3a;
+  --muted:#646379;
+  --flame:#d9381e
+}
+
+*{
+  box-sizing:border-box;
+  margin:0
+}
 body{
   min-height:100vh;padding:24px;
   display:flex;flex-direction:column;

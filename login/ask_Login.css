@@ -1,21 +1,22 @@
 /* =====================================================
-   login.css  -  Login page (student dormer / dorm personnel)
-   Same look as the registration pages:
-   navy page, one cream card, seal on the card's top edge.
+   ask_Login.css  -  Login page (student dormer / dorm personnel)
+   Same look as the registration pages: one card with the seal on its top
+   edge, in light and dark modes (switch with the round button, bottom right).
    Sections: 1 Colors  2 Page + card  3 Title  4 Role choice
-             5 Fields  6 Buttons + links  7 Small screens
+             5 Fields  6 Buttons + links  7 Theme button  8 Small screens
    ===================================================== */
 
 /* ---------- 1. Colors and fonts (from colorscheme.png) ---------- */
 :root {
-  --navy: #1b2a8f;        /* title, labels, selected choice, main button */
-  --navy-deep: #101a5a;   /* gradient end, text on gold */
-  --gold: #dba72c;        /* card top border, logo ring, subtitle, hover */
-  --cream: #fcf8ee;       /* card background */
-  --ink: #1c1b3c;         /* main text */
-  --muted: #656580;       /* placeholders, hints */
-  --red: #dc3a1f;         /* errors */
+  /* brand colors: the same in both modes */
+  --navy: #1b2a8f;
+  --navy-deep: #101a5a;
+  --gold: #dba72c;
+  --cream: #fcf8ee;
+  --ink: #1c1b3c;
+  --red: #dc3a1f;
   --white: #ffffff;
+
   --font: "Segoe UI", Arial, sans-serif;
 
   --card-width: 560px;
@@ -26,16 +27,71 @@
   --logo: url("logo.jpg");
 }
 
+/* LIGHT MODE (default): navy page, cream card */
+:root,
+[data-theme="light"] {
+  --page-from: var(--navy);
+  --page-to: var(--navy-deep);
+  --panel: var(--cream);                 /* the login card */
+  --field-bg: var(--white);              /* inputs and role cards */
+  --field-line: rgba(28, 27, 60, .16);
+  --text: var(--ink);
+  --title: var(--navy-deep);             /* page title */
+  --label: var(--navy);                  /* field labels, role names */
+  --muted: #656580;
+  --link: var(--navy);                   /* legend, links, Show button */
+  --select-border: var(--navy);          /* the chosen role card */
+  --icon-bg: var(--navy);
+  --icon-fg: var(--gold);
+  --icon-sel-bg: var(--gold);
+  --icon-sel-fg: var(--navy-deep);
+  --primary-bg: var(--navy);
+  --primary-text: var(--white);
+  --primary-hover: var(--gold);
+  --primary-hover-text: var(--navy-deep);
+  --danger: #c4301f;
+  --ring: rgba(27, 42, 143, .2);         /* glow around a focused field */
+  --focus: var(--navy);
+  --card-shadow: 0 14px 32px rgba(0, 0, 0, .35);
+}
+
+/* DARK MODE: deep navy page and card, gold accents */
+[data-theme="dark"] {
+  --page-from: #0a0f3a;
+  --page-to: #060927;
+  --panel: #131b5a;
+  --field-bg: rgba(255, 255, 255, .06);
+  --field-line: rgba(252, 248, 238, .22);
+  --text: var(--cream);
+  --title: var(--cream);
+  --label: var(--cream);
+  --muted: #b9bbdc;
+  --link: var(--gold);
+  --select-border: var(--gold);
+  --icon-bg: var(--gold);
+  --icon-fg: var(--navy-deep);
+  --icon-sel-bg: var(--cream);
+  --icon-sel-fg: var(--navy-deep);
+  --primary-bg: var(--gold);
+  --primary-text: var(--navy-deep);
+  --primary-hover: var(--cream);
+  --primary-hover-text: var(--navy-deep);
+  --danger: #ff9b88;
+  --ring: rgba(219, 167, 44, .3);
+  --focus: var(--gold);
+  --card-shadow: 0 14px 32px rgba(0, 0, 0, .55);
+}
+
 /* ---------- 2. Page + card ---------- */
 * { box-sizing: border-box; }
 
-/* the navy page */
+/* the page behind the card */
 html {
   min-height: 100%;
-  background: linear-gradient(180deg, var(--navy), var(--navy-deep)) fixed;
+  background: linear-gradient(180deg, var(--page-from), var(--page-to)) fixed;
 }
 
-/* the <body> itself is the cream card */
+/* the <body> itself is the card */
 body {
   position: relative;
   width: calc(100% - 32px);
@@ -43,11 +99,12 @@ body {
   margin: calc(var(--logo-size) / 2 + 40px) auto 56px;     /* room for the seal above the card */
   padding: calc(var(--logo-size) / 2 + 18px) 36px 36px;
   font-family: var(--font);
-  color: var(--ink);
-  background: var(--cream);
+  color: var(--text);
+  background: var(--panel);
   border-top: 8px solid var(--gold);
   border-radius: 24px;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, .35);
+  box-shadow: var(--card-shadow);
+  transition: background .2s, color .2s;
 }
 
 /* the university seal, centered on the card's top edge */
@@ -69,13 +126,12 @@ body::before {
 
 /* ---------- 3. Title ---------- */
 h1 {
-  margin-bottom: 24px;
-  margin-top: 0;
+  margin: 0 0 24px;
   text-align: center;
   font-size: 2rem;
   font-weight: 750;
   letter-spacing: .04em;
-  color: var(--navy-deep);
+  color: var(--title);
 }
 
 /* error message at the top of the form */
@@ -83,8 +139,9 @@ h1 {
   margin: 0 0 20px;
   padding: 12px 16px;
   font-weight: 600;
-  color: var(--red);
-  background: var(--white);
+  color: var(--danger);
+  background: var(--field-bg);
+  border: 1px solid var(--field-line);
   border-left: 6px solid var(--red);
   border-radius: 10px;
 }
@@ -97,18 +154,15 @@ h1 {
   margin: 0 0 8px;
   padding: 0;
   border: 0;
+  text-align: center;                 /* centers the "LOGIN AS" title */
 }
 .roles legend {
-  margin: 6px 0 24px;
-  text-align: center;
-  font-size: 1.25rem;
-  letter-spacing: .18em;
-  color: var(--navy);
   padding: 0;
-  text-align: center;
   margin-bottom: 10px;
+  font-size: 1.25rem;
   font-weight: 700;
-  color: var(--navy);
+  letter-spacing: .18em;
+  color: var(--link);
 }
 
 .role { position: relative; display: block; flex: 1 1 calc(50% - 7px); margin: 0; cursor: pointer; }
@@ -132,10 +186,10 @@ h1 {
   gap: 4px;
   padding: 18px 12px 16px;
   text-align: center;
-  background: var(--white);
-  border: 3px solid rgba(28, 27, 60, .14);
+  background: var(--field-bg);
+  border: 3px solid var(--field-line);
   border-radius: 16px;
-  transition: border-color .15s, box-shadow .15s, transform .15s;
+  transition: border-color .15s, box-shadow .15s, transform .15s, background .2s;
 }
 .role:hover .role-card { border-color: var(--gold); transform: translateY(-2px); }
 
@@ -144,8 +198,8 @@ h1 {
   margin-bottom: 6px;
   display: grid; place-items: center;
   border-radius: 14px;
-  background: var(--navy);
-  color: var(--gold);
+  background: var(--icon-bg);
+  color: var(--icon-fg);
 }
 .role-icon svg {
   width: 24px; height: 24px;
@@ -153,18 +207,18 @@ h1 {
   stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
 
-.role-card strong { font-size: 1rem; color: var(--navy); }
+.role-card strong { font-size: 1rem; color: var(--label); }
 .role-card small  { font-size: .8rem; color: var(--muted); line-height: 1.3; }
 
 /* selected choice */
 .role input:checked + .role-card {
-  border-color: var(--navy);
+  border-color: var(--select-border);
   box-shadow: 0 0 0 3px rgba(219, 167, 44, .55);
 }
-.role input:checked + .role-card .role-icon { background: var(--gold); color: var(--navy-deep); }
+.role input:checked + .role-card .role-icon { background: var(--icon-sel-bg); color: var(--icon-sel-fg); }
 
 /* keyboard focus */
-.role input:focus-visible + .role-card { outline: 3px solid var(--navy); outline-offset: 3px; }
+.role input:focus-visible + .role-card { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 /* ---------- 5. Labels and fields ---------- */
 label[for] {
@@ -172,7 +226,7 @@ label[for] {
   margin: 22px 0 8px;
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--label);
 }
 
 input[type="text"],
@@ -183,9 +237,9 @@ input[type="password"] {
   padding: 15px 18px;
   font: inherit;
   font-size: 1.1rem;
-  color: var(--ink);
-  background: var(--white);
-  border: 2px solid rgba(28, 27, 60, .16);
+  color: var(--text);
+  background: var(--field-bg);
+  border: 2px solid var(--field-line);
   border-radius: 14px;
 }
 input::placeholder { color: var(--muted); }
@@ -194,12 +248,19 @@ input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="password"]:focus {
   outline: none;
-  border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(27, 42, 143, .2);
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--ring);
 }
 
 /* red border only after the person has interacted with the field */
 input:user-invalid { border-color: var(--red); }
+
+/* stop the browser from painting autofilled fields white in dark mode */
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--panel) inset;
+  caret-color: var(--text);
+}
 
 /* password field with the Show / Hide button inside it */
 .password-wrap { position: relative; }
@@ -212,9 +273,9 @@ input:user-invalid { border-color: var(--red); }
   font: inherit;
   font-size: .9rem;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--link);
   background: transparent;
-  border: 2px solid var(--navy);
+  border: 2px solid var(--link);
   border-radius: 999px;
   cursor: pointer;
 }
@@ -230,41 +291,61 @@ input:user-invalid { border-color: var(--red); }
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: .06em;
-  color: var(--white);
-  background: var(--navy);
-  border: 2px solid var(--navy);
+  color: var(--primary-text);
+  background: var(--primary-bg);
+  border: 2px solid var(--primary-bg);
   border-radius: 14px;
   cursor: pointer;
   transition: background .15s, color .15s, border-color .15s;
 }
 .login-btn:hover {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--navy-deep);
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: var(--primary-hover-text);
 }
 .login-btn:disabled { opacity: .65; cursor: not-allowed; }
-.login-btn:disabled:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.login-btn:disabled:hover { background: var(--primary-bg); border-color: var(--primary-bg); color: var(--primary-text); }
 
 .register-link { margin: 22px 0 0; text-align: center; color: var(--muted); }
 .register-link a {
   font-weight: 700;
-  color: var(--navy);
+  color: var(--link);
   text-decoration: underline;
   text-decoration-color: var(--gold);
   text-decoration-thickness: 3px;
   text-underline-offset: 4px;
 }
-.register-link a:hover { color: var(--navy-deep); }
+.register-link a:hover { color: var(--label); }
 
 button:focus-visible,
-a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 10px; }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 10px; }
 
-/* ---------- 7. Small screens ---------- */
+/* ---------- 7. Light / dark button ---------- */
+.theme-btn {
+  position: fixed; right: 16px; bottom: 16px; z-index: 30;
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--navy); color: var(--gold);
+  border: 3px solid var(--gold);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+  cursor: pointer;
+}
+.theme-btn:hover { background: var(--gold); color: var(--navy-deep); }
+.theme-btn svg {
+  width: 22px; height: 22px;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+/* show the moon in light mode (click for dark) and the sun in dark mode */
+.theme-btn .icon-sun  { display: none; }
+[data-theme="dark"] .theme-btn .icon-sun  { display: block; }
+[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+
+/* ---------- 8. Small screens ---------- */
 @media (max-width: 560px) {
   :root { --logo-size: 96px; }
   body { padding-left: 20px; padding-right: 20px; }
-  h1 { font-size: 1.6rem; }
-  .subtitle { font-size: .75rem; letter-spacing: .12em; }
+  h1 { font-size: 1.4rem; }
   .role { flex-basis: 100%; }
   /* icon on the left, name and description stacked on the right */
   .role-card { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; row-gap: 0; text-align: left; padding: 14px 16px; }
@@ -272,6 +353,6 @@ a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-ra
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .role-card, .login-btn { transition: none; }
+  body, .role-card, .login-btn { transition: none; }
   .role:hover .role-card { transform: none; }
 }
