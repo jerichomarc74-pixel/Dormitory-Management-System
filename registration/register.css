@@ -1,61 +1,277 @@
-/* LNU Dormitory - Register page (colors from the LNU seal) */
-:root{--navy:#1c2b86;
-  --navy-dark:#101a55;
-  --gold:#d9a62b;
-  --cream:#fbf7ec;
-  --ink:#1b1d3a;
-  --muted:#646379;
-  --flame:#d9381e
+/* =====================================================
+   register.css  -  Student registration page
+   Card with the seal on its top edge, in light and dark modes
+   (switch with the round button, bottom right).
+   The form is laid out in TWO columns so everything fits on one screen.
+   Sections: 1 Colors  2 Page + card  3 Two-column layout  4 Title
+             5 Labels and fields  6 Button  7 Theme button  8 Small screens
+   ===================================================== */
+
+/* ---------- 1. Colors and fonts (from colorscheme.png) ---------- */
+:root {
+  /* brand colors: the same in both modes */
+  --navy: #1b2a8f;
+  --navy-deep: #101a5a;
+  --gold: #dba72c;
+  --cream: #fcf8ee;
+  --ink: #1c1b3c;
+  --red: #dc3a1f;
+  --white: #ffffff;
+
+  --font: "Segoe UI", Arial, sans-serif;
+
+  --card-width: 700px;
+  --logo-size: 96px;
+
+  /* How many label + field pairs go in EACH column (the left column is the
+     fuller one), and the grid row the Register button sits in.
+     Change these two numbers if you add or remove fields. */
+  --field-rows: 8;
+  --button-row: 11;
+
+  /* The seal image. The path is relative to THIS css file,
+     so change it if logo.jpg lives somewhere else. */
+  --logo: url("logo.jpg");
 }
 
-*{
-  box-sizing:border-box;
-  margin:0
-}
-body{
-  min-height:100vh;padding:24px;
-  display:flex;flex-direction:column;
-  font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);
-  background:linear-gradient(135deg,var(--navy),var(--navy-dark));
-}
-
-/* Card (the form itself) with the seal shown on top via CSS */
-form{
-  width:100%;max-width:480px;margin:50px auto 24px;
-  background:var(--cream);
-  border-top:6px solid var(--gold);
-  border-radius:16px;
-  padding:60px 28px 28px;
-  position:relative;
-  box-shadow:0 10px 30px rgba(0,0,0,.35);
-}
-form::before{
-  content:"";position:absolute;top:0;left:50%;
-  width:84px;height:84px;transform:translate(-50%,-50%);
-  border-radius:50%;background:url("logo.jpg") center/cover no-repeat;
-  box-shadow:0 0 0 4px var(--gold),0 4px 12px rgba(0,0,0,.35);
-}
-h1{text-align:center;color:var(--navy);font-size:1.7rem;letter-spacing:3px}
-form > p{
-  text-align:center;margin:4px 0 8px;
-  color:#8a6100;font-weight:700;font-size:.85rem;letter-spacing:2px;
+/* LIGHT MODE (default): navy page, cream card */
+:root,
+[data-theme="light"] {
+  --page-from: var(--navy);
+  --page-to: var(--navy-deep);
+  --panel: var(--cream);                 /* the form card */
+  --field-bg: var(--white);              /* inputs */
+  --field-line: rgba(28, 27, 60, .16);
+  --text: var(--ink);
+  --title: var(--navy);                  /* page title */
+  --subtitle: #8a6100;                   /* the "AS ..." line (dark gold, easy to read on cream) */
+  --label: var(--navy);                  /* field labels */
+  --muted: #656580;
+  --primary-bg: var(--navy);
+  --primary-text: var(--white);
+  --primary-hover: var(--gold);
+  --primary-hover-text: var(--navy-deep);
+  --ring: rgba(27, 42, 143, .2);         /* glow around a focused field */
+  --focus: var(--navy);
+  --card-shadow: 0 14px 32px rgba(0, 0, 0, .35);
 }
 
-label{display:block;margin:14px 0 6px;font-weight:600;color:var(--navy);font-size:.92rem}
-input,select{
-  width:100%;padding:11px 14px;font:inherit;color:var(--ink);
-  background:#fff;border:2px solid #d8d2bd;border-radius:10px;
+/* DARK MODE: deep navy page and card, gold accents */
+[data-theme="dark"] {
+  --page-from: #0a0f3a;
+  --page-to: #060927;
+  --panel: #131b5a;
+  --field-bg: rgba(255, 255, 255, .06);
+  --field-line: rgba(252, 248, 238, .22);
+  --text: var(--cream);
+  --title: var(--cream);
+  --subtitle: var(--gold);
+  --label: var(--cream);
+  --muted: #b9bbdc;
+  --primary-bg: var(--gold);
+  --primary-text: var(--navy-deep);
+  --primary-hover: var(--cream);
+  --primary-hover-text: var(--navy-deep);
+  --ring: rgba(219, 167, 44, .3);
+  --focus: var(--gold);
+  --card-shadow: 0 14px 32px rgba(0, 0, 0, .55);
 }
-input::placeholder{color:#9a98a8}
-input:focus,select:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 3px rgba(217,166,43,.35)}
-input:invalid:not(:placeholder-shown){border-color:var(--flame)}
 
-button{
-  width:100%;margin-top:24px;padding:12px;
-  font:inherit;font-weight:700;letter-spacing:1px;cursor:pointer;
-  background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:10px;
-  transition:background .2s,color .2s;
+/* ---------- 2. Page + card ---------- */
+* { box-sizing: border-box; }
+
+/* the page behind the card */
+html {
+  min-height: 100%;
+  background: linear-gradient(180deg, var(--page-from), var(--page-to)) fixed;
 }
-button:hover{background:var(--gold);color:var(--navy-dark);border-color:var(--gold)}
 
-@media(max-width:420px){form{padding:56px 18px 22px}}
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* top space = half the seal, which sticks out above the card */
+  padding: calc(var(--logo-size) / 2 + 20px) 16px 24px;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  color: var(--text);
+}
+
+/* the form IS the card (centered, with the seal on its top edge) */
+form {
+  position: relative;
+  width: 100%;
+  max-width: var(--card-width);
+  margin: auto;
+  padding: calc(var(--logo-size) / 2 + 10px) 32px 24px;
+  background: var(--panel);
+  border-top: 8px solid var(--gold);
+  border-radius: 24px;
+  box-shadow: var(--card-shadow);
+  transition: background .2s;
+}
+
+/* the university seal, centered on the card's top edge */
+form::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--logo-size) / -2 - 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--logo-size);
+  height: var(--logo-size);
+  border-radius: 50%;
+  border: 4px solid var(--gold);
+  background: var(--white) var(--logo) center / cover no-repeat;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .3);
+}
+
+/* ---------- 3. Two-column layout ---------- */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;               /* fill the left column first, then the right */
+  grid-template-rows: auto auto repeat(var(--field-rows), auto);
+  column-gap: 24px;
+}
+
+/* title, subtitle and button stretch across both columns */
+form h1            { grid-column: 1 / -1; grid-row: 1; }
+form > p           { grid-column: 1 / -1; grid-row: 2; }
+form button[type="submit"] { grid-column: 1 / -1; grid-row: var(--button-row); }
+
+/* some pages put <br> tags between fields: hide them, spacing is done with margins */
+form br { display: none; }
+
+/* ---------- 4. Title ---------- */
+h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: var(--title);
+}
+
+form > p {
+  margin: 2px 0 14px;
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+  color: var(--subtitle);
+}
+
+/* ---------- 5. Labels and fields ---------- */
+label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--label);
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--field-bg);
+  border: 2px solid var(--field-line);
+  border-radius: 12px;
+}
+
+input::placeholder { color: var(--muted); }
+
+/* the "Select ..." first option looks like a placeholder until a choice is made */
+select:invalid { color: var(--muted); }
+select option { color: var(--ink); background: var(--white); }
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* red border only after the person has interacted with the field */
+input:user-invalid,
+select:user-invalid { border-color: var(--red); }
+
+/* stop the browser from painting autofilled fields white in dark mode */
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--panel) inset;
+  caret-color: var(--text);
+}
+
+/* ---------- 6. Register button ---------- */
+button[type="submit"] {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px 24px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--primary-text);
+  background: var(--primary-bg);
+  border: 2px solid var(--primary-bg);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+button[type="submit"]:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: var(--primary-hover-text);
+}
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- 7. Light / dark button ---------- */
+.theme-btn {
+  position: fixed; right: 16px; bottom: 16px; z-index: 30;
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--navy); color: var(--gold);
+  border: 3px solid var(--gold);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+  cursor: pointer;
+}
+.theme-btn:hover { background: var(--gold); color: var(--navy-deep); }
+.theme-btn svg {
+  width: 22px; height: 22px;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+/* show the moon in light mode (click for dark) and the sun in dark mode */
+.theme-btn .icon-sun  { display: none; }
+[data-theme="dark"] .theme-btn .icon-sun  { display: block; }
+[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+
+/* ---------- 8. Small screens: one column (the page scrolls) ---------- */
+@media (max-width: 640px) {
+  :root { --logo-size: 84px; }
+  body { padding-left: 12px; padding-right: 12px; }
+  form { display: block; padding-left: 20px; padding-right: 20px; }
+  h1 { font-size: 1.5rem; }
+  button[type="submit"] { margin-top: 10px; }
+}
+
+/* short screens (laptops): tighten the spacing a little more */
+@media (min-width: 641px) and (max-height: 760px) {
+  :root { --logo-size: 76px; }
+  form { padding-bottom: 18px; }
+  h1 { font-size: 1.5rem; }
+  form > p { margin-bottom: 8px; }
+  input, select { padding: 8px 12px; margin-bottom: 8px; }
+  button[type="submit"] { padding: 10px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, form, button { transition: none; }
+}
