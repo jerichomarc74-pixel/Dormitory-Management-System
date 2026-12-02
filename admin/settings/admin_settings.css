@@ -1,0 +1,335 @@
+/* =====================================================
+   admin_settings.css - everything the administrator settings page needs in one file
+   (same navy / gold / cream style as the student dashboard).
+   Sections: 1 Colors  2 Base  3 Sidebar  4 Top bar  5 Banner
+             6 Password card  7 Theme button  8 Phone menu  9 Accessibility
+   ===================================================== */
+
+/* ---------- 1. Colors and fonts ---------- */
+:root {
+  --navy: #1b2a8f;
+  --navy-deep: #101a5a;
+  --gold: #dba72c;
+  --cream: #fcf8ee;
+  --ink: #1c1b3c;
+  --red: #dc3a1f;
+  --white: #ffffff;
+  --font: "Segoe UI", Arial, sans-serif;
+  --sidebar-w: 280px;
+}
+:root,
+[data-theme="light"] {
+  --bg: var(--cream);
+  --card: var(--white);
+  --card-line: rgba(28, 27, 60, .14);
+  --inner: var(--cream);
+  --text: var(--ink);
+  --muted: #656580;
+  --focus: var(--navy);
+  --icon-bg: var(--navy);
+  --icon-fg: var(--gold);
+  --shadow: 0 8px 24px rgba(16, 26, 90, .14);
+}
+[data-theme="dark"] {
+  --bg: #0a0f3a;
+  --card: #131b5a;
+  --card-line: rgba(252, 248, 238, .16);
+  --inner: rgba(255, 255, 255, .05);
+  --text: var(--cream);
+  --muted: #b9bbdc;
+  --focus: var(--gold);
+  --icon-bg: var(--gold);
+  --icon-fg: var(--navy-deep);
+  --shadow: 0 8px 24px rgba(0, 0, 0, .4);
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  transition: background .2s, color .2s;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+svg {
+  width: 20px; height: 20px; flex: none;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+h2 { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+
+.menu-check { position: absolute; opacity: 0; }
+.app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; min-height: 100dvh; }
+.overlay { display: none; }
+
+/* ---------- 3. Sidebar (admin) ---------- */
+.sidebar {
+  position: sticky; top: 0;
+  height: 100vh; height: 100dvh;
+  overflow-y: auto;
+  display: flex; flex-direction: column;
+  padding: 28px 20px 18px;
+  color: var(--white);
+  border-top: 4px solid var(--gold);
+  background: linear-gradient(180deg, var(--navy), var(--navy-deep));
+}
+.brand {
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 4px 22px; margin-bottom: 18px;
+  border-bottom: 3px solid var(--gold);
+}
+.seal {
+  width: 62px; height: 62px; flex: none; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--white); color: var(--navy);
+  border: 3px solid var(--gold);
+  font-size: .95rem; font-weight: 800; letter-spacing: .02em;
+  object-fit: cover;
+}
+.brand-text { font-weight: 700; font-size: 1rem; line-height: 1.3; color: var(--white); }
+.brand-text small { display: block; margin-top: 2px; font-weight: 600; font-size: .85rem; color: var(--gold); }
+
+.nav { display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
+.nav-item {
+  position: relative;
+  display: flex; align-items: center; gap: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  border: none; border-radius: 12px;
+  background: none;
+  font: inherit; font-size: 1rem; font-weight: 600; text-align: left;
+  color: rgba(252, 248, 238, .82);
+  transition: background .2s, color .2s;
+}
+.nav-item:hover { color: var(--gold); background: rgba(255, 255, 255, .08); }
+.nav-item.active { color: var(--white); background: rgba(255, 255, 255, .14); }
+.nav-item.active::before {
+  content: ""; position: absolute; left: -8px; top: 10px; bottom: 10px;
+  width: 4px; border-radius: 4px; background: var(--gold);
+}
+.chev { margin-left: auto; transition: transform .2s; }
+[aria-expanded="true"] > .chev { transform: rotate(180deg); }
+
+.submenu {
+  display: grid; gap: 2px;
+  margin: 0 0 4px 26px; padding-left: 14px;
+  border-left: 2px solid rgba(219, 167, 44, .6);
+}
+.submenu[hidden] { display: none; }
+.submenu a {
+  padding: 9px 12px; border-radius: 10px;
+  font-size: .92rem; font-weight: 600;
+  color: rgba(252, 248, 238, .78);
+}
+.submenu a:hover { color: var(--gold); background: rgba(255, 255, 255, .08); }
+
+.side-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .18); }
+.side-note { padding: 12px 14px 0; font-size: .8rem; line-height: 1.4; color: rgba(252, 248, 238, .7); }
+
+/* ---------- 4. Main area + top bar ---------- */
+.main { width: 100%; min-width: 0; max-width: 1400px; padding: 28px 40px 90px; }
+.topbar { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+
+.menu-btn {
+  display: none;
+  width: 46px; height: 46px; flex-shrink: 0;
+  flex-direction: column; justify-content: center; align-items: center; gap: 4px;
+  border-radius: 14px; background: var(--navy);
+  border: 2px solid var(--gold);
+  cursor: pointer;
+}
+.menu-btn span { display: block; width: 18px; height: 2px; background: var(--white); border-radius: 2px; }
+
+.search {
+  flex: 1; max-width: 340px;
+  display: flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 18px;
+  background: var(--card);
+  border: 2px solid var(--card-line); border-radius: 22px;
+  color: var(--muted);
+}
+.search:focus-within { border-color: var(--focus); }
+.search svg { width: 16px; height: 16px; }
+.search input {
+  width: 100%;
+  border: none; outline: none; background: none;
+  font: inherit; font-size: .95rem; color: var(--text);
+}
+
+.user { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--icon-bg); color: var(--icon-fg);
+  border: 3px solid var(--gold);
+  font-weight: 700;
+}
+.user-text { display: flex; flex-direction: column; line-height: 1.3; font-size: .95rem; }
+.user-text span { color: var(--muted); font-size: .8rem; }
+
+.bell { position: relative; margin-left: 6px; display: grid; place-items: center; color: var(--text); }
+.bell i {
+  position: absolute; top: -1px; right: 0;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--red); border: 2px solid var(--bg);
+}
+.bell i[hidden] { display: none; }
+
+/* ---------- 5. Banner ---------- */
+.banner {
+  position: relative; overflow: hidden;
+  padding: clamp(28px, 4vw, 44px) clamp(22px, 4vw, 48px);
+  color: var(--white);
+  background: linear-gradient(120deg, var(--navy) 20%, var(--navy-deep) 100%);
+  border-radius: 22px;
+  border-bottom: 5px solid var(--gold);
+  box-shadow: var(--shadow);
+}
+.banner::before, .banner::after {
+  content: ""; position: absolute; border-radius: 50%;
+  background: rgba(219, 167, 44, .1);
+}
+.banner::before { width: 360px; height: 360px; right: -40px; top: -140px; }
+.banner::after  { width: 160px; height: 160px; right: 220px; bottom: -80px; background: rgba(255, 255, 255, .06); }
+.banner > * { position: relative; z-index: 1; }
+.banner .date { font-size: .95rem; font-weight: 700; color: var(--gold); }
+.banner h1 {
+  margin-top: 10px;
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  line-height: 1.15; font-weight: 700;
+  padding-right: clamp(90px, 16vw, 170px);
+}
+.banner .tagline { max-width: 60ch; margin-top: 8px; padding-right: clamp(90px, 16vw, 170px); color: var(--cream); }
+.banner .meta { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 16px; font-size: .95rem; color: var(--cream); }
+.banner .meta strong { color: var(--gold); }
+.banner-art {
+  position: absolute; z-index: 1;
+  right: clamp(18px, 4vw, 48px); top: 50%; transform: translateY(-50%);
+  width: clamp(72px, 12vw, 128px); height: clamp(72px, 12vw, 128px);
+  border-radius: 50%; border: 4px solid var(--gold); background: var(--white);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, .35);
+}
+
+/* ---------- 6. Password card ---------- */
+.card {
+  max-width: 740px;
+  margin-top: 26px;
+  padding: 28px 30px 30px;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-top: 5px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.card[hidden] { display: none; }
+.denied { border-top-color: var(--red); }
+.card-sub { margin: 2px 0 22px; color: var(--muted); }
+
+.field { display: grid; gap: 6px; margin-bottom: 18px; font-weight: 700; }
+.affix { position: relative; display: block; }
+.affix input {
+  width: 100%;
+  padding: 13px 84px 13px 16px;
+  background: var(--inner);
+  border: 2px solid var(--card-line);
+  border-radius: 14px;
+  font: inherit; font-weight: 400; color: var(--text);
+}
+.affix input:focus { outline: none; border-color: var(--focus); }
+.affix input[aria-invalid="true"] { border-color: var(--red); }
+.toggle {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  padding: 6px 12px; background: none; border: none; border-radius: 8px;
+  font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--navy);
+}
+[data-theme="dark"] .toggle { color: var(--gold); }
+.hint { font-size: .85rem; font-weight: 400; color: var(--muted); }
+.field-error { font-size: .85rem; font-weight: 600; color: var(--red); }
+[data-theme="dark"] .field-error { color: #ff8a73; }
+.field-error:empty { display: none; }
+
+.form-status { margin-bottom: 16px; padding: 12px 16px; border-radius: 12px; font-weight: 600; }
+.form-status[hidden] { display: none; }
+.form-status.is-ok { background: rgba(63, 191, 127, .16); color: #1c7a4b; border: 1px solid rgba(63, 191, 127, .5); }
+[data-theme="dark"] .form-status.is-ok { color: #7fe0ae; }
+.form-status.is-error { background: rgba(220, 58, 31, .12); color: var(--red); border: 1px solid rgba(220, 58, 31, .4); }
+[data-theme="dark"] .form-status.is-error { color: #ff8a73; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 8px; }
+.save-btn {
+  padding: 13px 30px;
+  background: var(--navy);
+  border: 3px solid var(--gold); border-radius: 999px;
+  font-weight: 700; color: var(--white);
+}
+.save-btn:hover:not(:disabled) { background: var(--gold); color: var(--navy-deep); }
+.save-btn:disabled { opacity: .6; cursor: wait; }
+
+/* ---------- 7. Light / dark button ---------- */
+.theme-btn {
+  position: fixed; right: 16px; bottom: 16px; z-index: 30;
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--navy); color: var(--gold);
+  border: 3px solid var(--gold);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+}
+.theme-btn:hover { background: var(--gold); color: var(--navy-deep); }
+.theme-btn .icon-sun { display: none; }
+[data-theme="dark"] .theme-btn .icon-sun { display: block; }
+[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+
+/* ---------- 8. Tablet and phone: the sidebar becomes a slide-in menu ---------- */
+@media (max-width: 1100px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed; top: 0; left: 0; z-index: 40;
+    height: 100vh; height: 100dvh;
+    width: 290px; max-width: 86vw;
+    transform: translateX(-105%);
+    transition: transform .28s ease;
+  }
+  .menu-check:checked ~ .app .sidebar { transform: none; }
+  .overlay {
+    display: block;
+    position: fixed; inset: 0; z-index: 30;
+    background: rgba(16, 26, 90, .6);
+    opacity: 0; pointer-events: none;
+    transition: opacity .28s;
+  }
+  .menu-check:checked ~ .app .overlay { opacity: 1; pointer-events: auto; }
+  .main { padding: 20px 18px 90px; }
+  .menu-btn { display: flex; }
+  .search { max-width: none; }
+}
+@media (max-width: 640px) {
+  .user-text { display: none; }
+  .banner::after { display: none; }
+}
+@media (max-width: 480px) {
+  .search { display: none; }
+  .banner h1, .banner .tagline { padding-right: 0; }
+  .banner-art { display: none; }
+  .card { padding: 22px 18px; }
+}
+
+/* ---------- 9. Accessibility ---------- */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 10px; }
+.sidebar :focus-visible, .banner :focus-visible { outline-color: var(--gold); }
+.menu-check:focus-visible ~ .app .menu-btn { outline: 3px solid var(--gold); outline-offset: 2px; }
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  padding: 10px 16px; border-radius: 10px;
+  background: var(--gold); color: var(--navy-deep); font-weight: 700;
+}
+.skip-link:focus { top: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

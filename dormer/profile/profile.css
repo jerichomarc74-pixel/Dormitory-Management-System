@@ -1,0 +1,139 @@
+/* =====================================================
+   profile.css - extras for the profile page only.
+   Everything else (colors, sidebar, top bar, banner, theme button)
+   comes from dashboardStudent.css, so both pages stay identical.
+   ===================================================== */
+
+/* Banner: extra lines under the title */
+.banner .tagline { max-width: 60ch; padding-right: clamp(90px, 16vw, 170px); }
+.banner .meta {
+  position: relative; z-index: 1;
+  display: flex; flex-wrap: wrap; gap: 6px 26px;
+  margin-top: 16px; font-size: .95rem; color: var(--cream);
+}
+.banner .meta strong { color: var(--gold); }
+
+/* Load error */
+.load-error { margin-top: 18px; font-weight: 600; color: var(--red); }
+[data-theme="dark"] .load-error { color: #ff8a73; }
+.load-error[hidden] { display: none; }
+
+/* Two cards side by side */
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+.card {
+  padding: 24px 26px 28px;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-top: 5px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.card-head p { margin-top: 2px; font-size: .95rem; color: var(--muted); }
+
+.badge {
+  padding: 3px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--card-line);
+  font-size: .85rem; font-weight: 700; white-space: nowrap;
+  color: var(--text);
+}
+.badge.badge-success { background: var(--ok-bg); border-color: var(--ok-bg); color: var(--ok-text); }
+.badge.badge-warning { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
+
+/* Details list */
+.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+.details .full { grid-column: 1 / -1; }
+.details > div[hidden] { display: none; }
+.details dt { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.details dd { margin: 2px 0 0; font-size: 1.1rem; font-weight: 700; color: var(--num); overflow-wrap: anywhere; }
+
+/* Loading placeholder */
+.skeleton { color: transparent !important; min-width: 5ch; border-radius: 6px; background: var(--inner); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+
+/* Form */
+.field { display: grid; gap: 6px; margin-bottom: 18px; font-weight: 700; }
+.field[hidden] { display: none; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--inner);
+  border: 2px solid var(--card-line);
+  border-radius: 14px;
+  font: inherit; font-weight: 400; color: var(--text);
+}
+.field textarea { resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--focus); }
+.field input:disabled, .field textarea:disabled { opacity: .6; }
+.field [aria-invalid="true"] { border-color: var(--red); }
+.hint { font-size: .85rem; font-weight: 400; color: var(--muted); }
+.field-error { font-size: .85rem; font-weight: 600; color: var(--red); }
+[data-theme="dark"] .field-error { color: #ff8a73; }
+.field-error:empty { display: none; }
+
+.affix { position: relative; display: block; }
+.affix input { padding-right: 80px; }
+.affix button {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  padding: 4px 12px; background: none; border: none;
+  font-weight: 700; color: var(--link);
+}
+
+.save-btn {
+  margin: 4px 0 12px;
+  padding: 12px 30px;
+  border: 3px solid var(--gold);
+  border-radius: 999px;
+  background: var(--navy);
+  font-weight: 700; color: var(--white);
+}
+.save-btn:hover:not(:disabled) { background: var(--gold); color: var(--navy-deep); }
+.save-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Notification dropdown (the dashboard bell has no panel) */
+.student-bell { position: relative; }
+.bell-count[hidden], .bell-panel[hidden] { display: none; }
+.bell-panel {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 20;
+  width: min(340px, 86vw); max-height: 400px; overflow: auto;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--card-line); border-top: 5px solid var(--gold);
+  border-radius: 18px; box-shadow: var(--shadow);
+}
+.bell-panel h2 { margin-bottom: 6px; font-size: 1rem; }
+.bell-list { list-style: none; padding: 0; }
+.bell-list li { padding: 10px 0; border-bottom: 1px solid var(--card-line); font-size: .95rem; }
+.bell-all { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--link); }
+
+/* Toasts */
+.toast-stack { position: fixed; left: 50%; bottom: 20px; z-index: 50; display: grid; gap: 8px; transform: translateX(-50%); }
+.toast {
+  padding: 12px 18px;
+  background: var(--navy); color: var(--white);
+  border-left: 5px solid var(--gold); border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.toast-success { border-left-color: #3fbf7f; }
+.toast-danger { border-left-color: var(--red); }
+
+/* Tablet and phone */
+@media (max-width: 1100px) {
+  .profile-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .banner .tagline { padding-right: 0; }
+  .details { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}

@@ -396,3 +396,24 @@ h2 { font-size: 1.15rem; font-weight: 700; color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Fixed "Next room cleaning" card (not part of the announcement list) */
+.cleaning {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 22px;
+  padding: 18px 22px;
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  border-top: 5px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  color: var(--white);
+}
+.cleaning-icon {
+  width: 48px; height: 48px; flex: none; border-radius: 14px;
+  display: grid; place-items: center;
+  background: var(--gold); color: var(--navy-deep);
+}
+.cleaning h3 { font-size: .9rem; font-weight: 600; color: var(--cream); }
+.cleaning-date { font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: var(--white); }
+.cleaning-meta { font-size: .9rem; color: var(--gold); }

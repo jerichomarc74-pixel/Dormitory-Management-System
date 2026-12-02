@@ -158,6 +158,10 @@ svg {
 }
 .nav-item:hover { color: var(--gold); background: rgba(255, 255, 255, .08); }
 .nav-item.active { color: var(--white); background: rgba(255, 255, 255, .14); }
+.nav-item.active::before {
+  content: ""; position: absolute; left: -8px; top: 10px; bottom: 10px;
+  width: 4px; border-radius: 4px; background: var(--gold);
+}
 
 .chev { margin-left: auto; width: 18px; height: 18px; transition: transform .2s; }
 .nav-toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }

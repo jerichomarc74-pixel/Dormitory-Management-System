@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Change your dormitory account password.">
+<title>Settings | Dormitory Monitoring System</title>
+
+<link rel="stylesheet" href="settings.css">
+<!-- Applies the saved light/dark choice before the page paints, so it never flashes -->
+<script>try{var t=localStorage.getItem("dorm-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to main content</a>
+
+<!-- Hidden checkbox that opens/closes the menu on phones (no JavaScript needed) -->
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+
+<div class="app">
+
+    <label for="nav-toggle" class="overlay"></label>
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img class="brand-logo" src="../dashboard/logo.jpg" alt="Leyte Normal University seal">
+            <p class="brand-title">Dormitory Monitoring System<small>Student Dormer</small></p>
+        </div>
+
+        <nav aria-label="Main menu">
+            <a href="../dashboard/dashboardStudent.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Home
+            </a>
+            <a href="../profile/profile.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Profile
+            </a>
+            <a href="../attendance/attendance.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Attendance
+            </a>
+            <a href="../payment_receipt/paymentReceipt.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                Payment
+            </a>
+            <a href="../violation/violation.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Violations
+            </a>
+            <a href="../announcement/announcements.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                Announcements
+            </a>
+            <a href="settings.html" class="settings active" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                Settings
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ========== MAIN AREA ========== -->
+    <main class="main" id="content">
+
+        <header class="topbar">
+            <label for="nav-toggle" class="menu-btn" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </label>
+
+            <div class="user">
+                <div class="avatar" id="avatar" aria-hidden="true">S</div>
+                <div class="user-text">
+                    <strong data-student-name>Student</strong>
+                    <span>Student</span>
+                </div>
+                <span class="bell" role="img" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    
+                </span>
+            </div>
+        </header>
+
+        <!-- Banner -->
+        <section class="banner" aria-labelledby="page-title">
+            <p class="date">Settings</p>
+            <h1 id="page-title">Account settings</h1>
+            <p class="tagline">Keep your dormitory account safe. Use a password you do not use anywhere else.</p>
+            <p class="meta">
+                <span>Signed in as <strong data-student-name>your account</strong></span>
+            </p>
+            <img src="../dashboard/logo.jpg" alt="" class="banner-art">
+        </section>
+
+        <section class="card" aria-labelledby="security-title">
+            <h2 id="security-title">Change password</h2>
+            <p class="card-sub">At least 8 characters. You stay signed in after the change.</p>
+
+            <form id="passwordForm" novalidate>
+                <label class="field" for="currentPassword">Current password
+                    <span class="affix">
+                        <input type="password" id="currentPassword" name="current_password" autocomplete="current-password" aria-describedby="currentError">
+                        <button type="button" class="toggle" aria-controls="currentPassword" aria-pressed="false" aria-label="Show current password">Show</button>
+                    </span>
+                    <span class="field-error" id="currentError"></span>
+                </label>
+
+                <label class="field" for="newPassword">New password
+                    <span class="affix">
+                        <input type="password" id="newPassword" name="new_password" autocomplete="new-password" minlength="8" aria-describedby="newHint newError">
+                        <button type="button" class="toggle" aria-controls="newPassword" aria-pressed="false" aria-label="Show new password">Show</button>
+                    </span>
+                    <span class="hint" id="newHint">8 characters or more. Mix words, numbers and symbols.</span>
+                    <span class="field-error" id="newError"></span>
+                </label>
+
+                <label class="field" for="confirmPassword">Confirm new password
+                    <span class="affix">
+                        <input type="password" id="confirmPassword" name="confirm_password" autocomplete="new-password" aria-describedby="confirmError">
+                        <button type="button" class="toggle" aria-controls="confirmPassword" aria-pressed="false" aria-label="Show confirmation password">Show</button>
+                    </span>
+                    <span class="field-error" id="confirmError"></span>
+                </label>
+
+                <p class="form-status" id="formStatus" role="status" hidden></p>
+
+                <div class="actions">
+                    <button class="save-btn" type="submit" id="saveBtn">Update password</button>
+                    <small class="hint">Forgot your password? Ask the Dormitory Office to reset it.</small>
+                </div>
+            </form>
+        </section>
+
+        <!-- LIGHT / DARK BUTTON -->
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+
+    </main>
+</div>
+
+<script src="settings.js"></script>
+</body>
+</html>

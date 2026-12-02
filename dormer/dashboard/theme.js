@@ -35,3 +35,4 @@
         try { localStorage.setItem(KEY, next); } catch (error) { /* ignore */ }
     }, true);
 })();
+
