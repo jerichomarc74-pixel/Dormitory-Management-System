@@ -69,68 +69,7 @@ h2 { font-size: 1.15rem; font-weight: 700; color: var(--text); }
 .overlay { display: none; }
 
 /* ---------- 3. Sidebar (admin) ---------- */
-.sidebar {
-  position: sticky; top: 0;
-  height: 100vh; height: 100dvh;
-  overflow-y: auto;
-  display: flex; flex-direction: column;
-  padding: 28px 20px 18px;
-  color: var(--white);
-  border-top: 4px solid var(--gold);
-  background: linear-gradient(180deg, var(--navy), var(--navy-deep));
-}
-.brand {
-  display: flex; align-items: center; gap: 14px;
-  padding: 0 4px 22px; margin-bottom: 18px;
-  border-bottom: 3px solid var(--gold);
-}
-.seal {
-  width: 62px; height: 62px; flex: none; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--white); color: var(--navy);
-  border: 3px solid var(--gold);
-  font-size: .95rem; font-weight: 800; letter-spacing: .02em;
-  object-fit: cover;
-}
-.brand-text { font-weight: 700; font-size: 1rem; line-height: 1.3; color: var(--white); }
-.brand-text small { display: block; margin-top: 2px; font-weight: 600; font-size: .85rem; color: var(--gold); }
 
-.nav { display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
-.nav-item {
-  position: relative;
-  display: flex; align-items: center; gap: 14px;
-  width: 100%;
-  padding: 12px 14px;
-  border: none; border-radius: 12px;
-  background: none;
-  font: inherit; font-size: 1rem; font-weight: 600; text-align: left;
-  color: rgba(252, 248, 238, .82);
-  transition: background .2s, color .2s;
-}
-.nav-item:hover { color: var(--gold); background: rgba(255, 255, 255, .08); }
-.nav-item.active { color: var(--white); background: rgba(255, 255, 255, .14); }
-.nav-item.active::before {
-  content: ""; position: absolute; left: -8px; top: 10px; bottom: 10px;
-  width: 4px; border-radius: 4px; background: var(--gold);
-}
-.chev { margin-left: auto; transition: transform .2s; }
-[aria-expanded="true"] > .chev { transform: rotate(180deg); }
-
-.submenu {
-  display: grid; gap: 2px;
-  margin: 0 0 4px 26px; padding-left: 14px;
-  border-left: 2px solid rgba(219, 167, 44, .6);
-}
-.submenu[hidden] { display: none; }
-.submenu a {
-  padding: 9px 12px; border-radius: 10px;
-  font-size: .92rem; font-weight: 600;
-  color: rgba(252, 248, 238, .78);
-}
-.submenu a:hover { color: var(--gold); background: rgba(255, 255, 255, .08); }
-
-.side-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .18); }
-.side-note { padding: 12px 14px 0; font-size: .8rem; line-height: 1.4; color: rgba(252, 248, 238, .7); }
 
 /* ---------- 4. Main area + top bar ---------- */
 .main { width: 100%; min-width: 0; max-width: 1400px; padding: 28px 40px 90px; }

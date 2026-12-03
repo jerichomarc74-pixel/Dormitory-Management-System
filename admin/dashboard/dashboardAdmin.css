@@ -1,11 +1,13 @@
 /* =====================================================
    dashboardAdmin.css  -  Dorm administrator dashboard
    Light and dark modes (switch with the round button, bottom right)
-   Sections: 1 Colors  2 Base  3 Sidebar  4 Main + hero  5 Stat cards
-             6 Panels  7 Personnel  8 Buttons  9 Theme button
-             10 Tablet and phone
-   NOTE: script.js builds some of the lists and cards (rows, feed,
-   pcard...), so keep those class names when you edit.
+   Sections: 1 Colors  2 Base  3 Main + hero  4 Stat cards
+             5 Panels  6 Personnel  7 Buttons  8 Theme button
+             9 Tablet and phone
+   NOTE: the sidebar / navbar styles now live in navbar.css
+         (link it before this file). script.js builds some of
+         the lists and cards (rows, feed, pcard...), so keep
+         those class names when you edit.
    ===================================================== */
 
 /* ---------- 1. Colors and fonts (from colorscheme.png) ---------- */
@@ -20,7 +22,6 @@
   --white: #ffffff;
 
   --font: "Segoe UI", Arial, sans-serif;
-  --sidebar-w: 280px;
 }
 
 /* LIGHT MODE (default): cream page, white cards */
@@ -93,7 +94,7 @@ svg {
 }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 10px; }
-.sidebar :focus-visible, .hero :focus-visible { outline-color: var(--gold); }
+.hero :focus-visible { outline-color: var(--gold); }
 
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 100;
@@ -102,75 +103,8 @@ svg {
 }
 .skip-link:focus { top: 12px; }
 
-.app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
-
-/* ---------- 3. Sidebar ---------- */
-.sidebar {
-  position: sticky; top: 0; height: 100vh; overflow-y: auto;
-  display: flex; flex-direction: column;
-  padding: 28px 20px 18px;
-  color: var(--white);
-  background: linear-gradient(180deg, var(--navy), var(--navy-deep));
-  border-top: 4px solid var(--gold);
-}
-
-.brand {
-  display: flex; align-items: center; gap: 14px;
-  padding: 0 4px 22px; margin-bottom: 18px;
-  border-bottom: 3px solid var(--gold);
-}
-.seal {
-  width: 62px; height: 62px; flex: none; border-radius: 50%;
-  border: 3px solid var(--gold); background: var(--white);
-}
-.brand-text { font-weight: 700; font-size: 1rem; line-height: 1.3; }
-.brand-text small { display: block; margin-top: 2px; font-weight: 600; font-size: .85rem; color: var(--gold); }
-
-.nav { display: flex; flex-direction: column; gap: 4px; }
-
-.nav-item {
-  position: relative;
-  display: flex; align-items: center; gap: 14px; width: 100%;
-  padding: 12px 14px;
-  border: 0; border-radius: 12px; background: none;
-  font-size: 1rem; font-weight: 600; text-align: left;
-  color: rgba(252, 248, 238, .82);
-  transition: background .2s, color .2s;
-}
-.nav-item:hover { color: var(--gold); background: rgba(255, 255, 255, .08); }
-.nav-item.active { color: var(--white); background: rgba(255, 255, 255, .14); }
-.nav-item.active::before {
-  content: ""; position: absolute; left: -8px; top: 10px; bottom: 10px;
-  width: 4px; border-radius: 4px; background: var(--gold);
-}
-
-.chev { margin-left: auto; width: 18px; height: 18px; transition: transform .2s; }
-.nav-toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
-
-.submenu {
-  display: flex; flex-direction: column;
-  margin: 2px 0 6px 26px;
-  border-left: 2px solid rgba(219, 167, 44, .45);
-}
-.submenu[hidden] { display: none; }
-.submenu a {
-  padding: 10px 0 10px 22px;
-  font-size: .95rem; font-weight: 500;
-  color: rgba(252, 248, 238, .82);
-  border-radius: 0 10px 10px 0;
-}
-.submenu a:hover { color: var(--gold); background: rgba(255, 255, 255, .08); }
-
-.side-foot { margin-top: auto; padding-top: 24px; }
-.side-note {
-  margin: 14px 4px 0; padding-top: 14px;
-  border-top: 1px solid rgba(252, 248, 238, .25);
-  font-size: .8rem; color: rgba(252, 248, 238, .7);
-}
-
-/* ---------- 4. Main area + hero ---------- */
+/* ---------- 3. Main area + hero ---------- */
 .main { width: 100%; max-width: 1400px; padding: 36px 40px 90px; position: relative; }
-.menu-btn { display: none; }
 
 .section-title { margin: 30px 0 14px; font-size: 1.15rem; font-weight: 700; color: var(--text); }
 
@@ -217,7 +151,7 @@ svg {
   box-shadow: 0 10px 18px rgba(0, 0, 0, .35);
 }
 
-/* ---------- 5. Stat cards ---------- */
+/* ---------- 4. Stat cards ---------- */
 .card {
   background: var(--card);
   border: 1px solid var(--card-line);
@@ -245,7 +179,7 @@ a.card:hover { transform: translateY(-3px); border-color: var(--gold); }
 .stat-small .num { font-size: 2.1rem; }
 .stats p { margin-top: 4px; font-size: .95rem; color: var(--muted); }
 
-/* ---------- 6. Panels (students + announcements) ---------- */
+/* ---------- 5. Panels (students + announcements) ---------- */
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; align-items: start; }
 
 .panel { padding: 28px; }
@@ -272,7 +206,7 @@ a.card:hover { transform: translateY(-3px); border-color: var(--gold); }
 .feed h4 { margin: 6px 0 4px; font-size: 1.05rem; font-weight: 700; }
 .feed p { font-size: .95rem; opacity: .92; }
 
-/* ---------- 7. Personnel registrations ---------- */
+/* ---------- 6. Personnel registrations ---------- */
 .personnel { margin-top: 18px; }
 .p-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
 
@@ -325,7 +259,7 @@ a.card:hover { transform: translateY(-3px); border-color: var(--gold); }
   color: var(--muted); border: 2px dashed var(--card-line); border-radius: 16px;
 }
 
-/* ---------- 8. Buttons and tags ---------- */
+/* ---------- 7. Buttons and tags ---------- */
 .btn {
   display: inline-block; padding: 10px 22px;
   border: 2px solid var(--btn-line); border-radius: 999px;
@@ -344,7 +278,7 @@ a.card:hover { transform: translateY(-3px); border-color: var(--gold); }
   font-size: .85rem; font-weight: 700; color: var(--btn-text);
 }
 
-/* ---------- 9. Light / dark button ---------- */
+/* ---------- 8. Light / dark button ---------- */
 .theme-btn {
   position: fixed; right: 16px; bottom: 16px; z-index: 30;
   width: 52px; height: 52px; border-radius: 50%;
@@ -359,25 +293,8 @@ a.card:hover { transform: translateY(-3px); border-color: var(--gold); }
 [data-theme="dark"] .theme-btn .icon-sun  { display: block; }
 [data-theme="dark"] .theme-btn .icon-moon { display: none; }
 
-/* ---------- 10. Tablet and phone ---------- */
+/* ---------- 9. Tablet and phone ---------- */
 @media (max-width: 1100px) {
-  .app { grid-template-columns: 1fr; }
-
-  .sidebar {
-    position: fixed; inset: 0 auto 0 0; z-index: 40;
-    width: 290px; max-width: 86vw;
-    transform: translateX(-100%);
-    transition: transform .2s;
-  }
-  .sidebar.open { transform: none; box-shadow: 0 0 0 100vmax rgba(16, 26, 90, .6); }
-
-  .menu-btn {
-    display: grid; place-items: center;
-    width: 46px; height: 46px; margin-bottom: 18px;
-    border-radius: 14px; background: var(--navy); color: var(--white);
-    border: 2px solid var(--gold);
-  }
-
   .main { padding: 22px 18px 90px; }
   .stats, .two-col { grid-template-columns: 1fr; }
   .p-head { flex-direction: column; }

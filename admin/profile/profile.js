@@ -34,7 +34,7 @@
   });
 
   var toggle = document.querySelector(".nav-toggle");
-  var submenu = document.getElementById("manage-menu");
+  var submenu = document.getElementById("manageMenu");
   toggle.addEventListener("click", function () {
     var expanded = toggle.getAttribute("aria-expanded") === "true";
     toggle.setAttribute("aria-expanded", !expanded);

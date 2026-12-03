@@ -2,10 +2,13 @@
    announcements.css  -  Announcements page
    Same theme as dashboardAdmin.css: navy, gold and cream,
    with light and dark modes (your script switches data-theme on <html>)
-   Sections: 1 Colors  2 Base  3 Sidebar  4 Main + hero  5 Panels
-             6 Buttons  7 Pending cards  8 Forms  9 Search + tables
-             10 Dialogs  11 Theme button  12 Responsive
+   Sections: 1 Colors  2 Base  3 Main + hero  4 Panels
+             5 Buttons  6 Pending cards  7 Forms  8 Search + tables
+             9 Dialogs  10 Theme button  11 Responsive
              Shared tags and badges, then announcement extras (post form, list)
+   NOTE: the sidebar / navbar styles live in ../navbar/navbar.css
+         (it also sets the .app layout and the mobile menu button).
+         Do not add sidebar rules here.
    NOTE: your script builds table rows, cards and badges, so keep
    these class names when you edit.
    ===================================================== */
@@ -114,84 +117,12 @@ svg {
 }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 10px; }
-.sidebar :focus-visible, .hero :focus-visible { outline-color: var(--gold); }
+.hero :focus-visible { outline-color: var(--gold); }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-.app { display: grid; grid-template-columns: 290px 1fr; min-height: 100vh; }
-
-/* ---------- 3. Sidebar ---------- */
-.sidebar {
-  position: sticky; top: 0; height: 100vh; overflow-y: auto;
-  display: flex; flex-direction: column;
-  padding: 28px 20px 18px;
-  color: var(--white);
-  background: linear-gradient(180deg, var(--navy), var(--navy-deep));
-  border-top: 4px solid var(--gold);
-}
-
-.brand {
-  display: flex; align-items: center; gap: 14px;
-  padding: 0 4px 22px; margin-bottom: 18px;
-  border-bottom: 3px solid var(--gold);
-}
-
-/* The "LNU" placeholder circle becomes the university seal */
-.seal {
-  width: 62px; height: 62px; flex: none; border-radius: 50%;
-  border: 3px solid var(--gold);
-  background: var(--white) var(--logo) center / cover no-repeat;
-  font-size: 0; color: transparent;          /* hides the "LNU" text */
-}
-.brand-text { font-weight: 700; font-size: 1rem; line-height: 1.3; }
-
-.nav { display: flex; flex-direction: column; gap: 4px; }
-
-.nav-item {
-  position: relative;
-  display: flex; align-items: center; gap: 14px; width: 100%;
-  padding: 12px 14px;
-  border: 0; border-radius: 12px; background: none;
-  font-size: 1rem; font-weight: 600; text-align: left;
-  color: rgba(252, 248, 238, .82);
-  transition: background .2s, color .2s;
-}
-.nav-item:hover { color: var(--gold); background: rgba(255, 255, 255, .08); }
-.nav-item.active { color: var(--white); background: rgba(255, 255, 255, .14); }
-
-.chev { margin-left: auto; width: 18px; height: 18px; transition: transform .2s; }
-.nav-toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
-
-.submenu {
-  display: flex; flex-direction: column;
-  margin: 2px 0 6px 26px;
-  border-left: 2px solid rgba(219, 167, 44, .45);
-}
-.submenu[hidden] { display: none; }
-.submenu a {
-  position: relative;
-  margin-left: 12px; padding: 11px 0 11px 16px;
-  font-size: .95rem; font-weight: 500;
-  color: rgba(252, 248, 238, .82);
-  border-radius: 12px;
-}
-.submenu a:hover { color: var(--gold); background: rgba(255, 255, 255, .08); }
-.submenu a.active { color: var(--white); font-weight: 700; background: rgba(255, 255, 255, .14); }
-.submenu a.active::before {
-  content: ""; position: absolute; left: -14px; top: 14%; bottom: 14%;
-  width: 4px; border-radius: 4px; background: var(--gold);
-}
-
-.side-foot { margin-top: auto; padding-top: 24px; }
-.side-note {
-  margin: 14px 4px 0; padding-top: 14px;
-  border-top: 1px solid rgba(252, 248, 238, .25);
-  font-size: .8rem; color: rgba(252, 248, 238, .7);
-}
-
-/* ---------- 4. Main area + hero ---------- */
+/* ---------- 3. Main area + hero ---------- */
 .main { width: 100%; min-width: 0; max-width: 1400px; padding: 36px 40px 90px; }
-.menu-btn { display: none; }
 
 .eyebrow { font-size: .9rem; font-weight: 700; }
 .label { font-size: .85rem; font-weight: 600; }
@@ -215,6 +146,9 @@ svg {
   content: ""; position: absolute; z-index: 1; border-radius: 50%;
   right: clamp(18px, 4vw, 48px); top: 50%; transform: translateY(-50%);
   width: clamp(72px, 12vw, 128px); height: clamp(72px, 12vw, 128px);
+  background: var(--logo) center / cover no-repeat, var(--white);
+  border: 4px solid var(--gold);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, .35);
 }
 .hero > * { position: relative; z-index: 1; }
 
@@ -234,7 +168,7 @@ svg {
 }
 .hero-meta b { margin-left: 6px; color: var(--gold); font-weight: 700; }
 
-/* ---------- 5. Panels ---------- */
+/* ---------- 4. Panels ---------- */
 .card {
   background: var(--card);
   border: 1px solid var(--card-line);
@@ -256,7 +190,7 @@ svg {
   font-size: .95rem; font-weight: 700;
 }
 
-/* ---------- 6. Buttons ---------- */
+/* ---------- 5. Buttons ---------- */
 .btn {
   display: inline-block; padding: 10px 22px;
   border: 2px solid var(--btn-line); border-radius: 999px;
@@ -274,7 +208,7 @@ svg {
 .btn:disabled:hover { background: transparent; }
 .btn.primary:disabled:hover { background: var(--primary-bg); border-color: var(--primary-bg); color: var(--primary-text); }
 
-/* ---------- 7. Pending registration cards ---------- */
+/* ---------- 6. Pending registration cards ---------- */
 .pers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
 
 .pcard {
@@ -308,7 +242,7 @@ dd a { color: var(--link); text-decoration: underline; }
   color: var(--muted); border: 2px dashed var(--card-line); border-radius: 16px;
 }
 
-/* ---------- 8. Form fields ---------- */
+/* ---------- 7. Form fields ---------- */
 .lbl { display: block; margin-bottom: 8px; font-size: .95rem; font-weight: 700; }
 .field {
   width: 100%; padding: 12px 14px;
@@ -321,7 +255,7 @@ select.field option { color: #111; }
 textarea.field { resize: vertical; }
 [data-theme="dark"] .field { color-scheme: dark; }   /* dark date picker, dark scrollbars */
 
-/* ---------- 9. Search + tables ---------- */
+/* ---------- 8. Search + tables ---------- */
 .search {
   display: flex; align-items: center; gap: 12px;
   max-width: 520px; margin-top: 20px; padding: 0 20px;
@@ -355,7 +289,7 @@ td.strong { font-weight: 700; }
 th.right, td.right { text-align: right; }
 td.empty { padding: 28px; text-align: center; color: var(--muted); }
 
-/* ---------- 10. Dialogs ---------- */
+/* ---------- 9. Dialogs ---------- */
 dialog {
   width: min(580px, 92vw); max-height: 92vh; overflow-y: auto; margin: auto; padding: 28px;
   background: var(--card); color: var(--text);
@@ -370,7 +304,7 @@ dialog .kv { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
 .form-grid .full { grid-column: 1 / -1; }
 
-/* ---------- 11. Light / dark button ---------- */
+/* ---------- 10. Light / dark button ---------- */
 .theme-btn {
   position: fixed; right: 16px; bottom: 16px; z-index: 30;
   width: 52px; height: 52px; border-radius: 50%;
@@ -380,26 +314,14 @@ dialog .kv { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid
   box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
 }
 .theme-btn:hover { background: var(--gold); color: var(--navy-deep); }
+/* optional: moon in light mode, sun in dark mode (needs .icon-moon / .icon-sun on the two svgs,
+   same markup as the dashboard) */
+.theme-btn .icon-sun  { display: none; }
+[data-theme="dark"] .theme-btn .icon-sun  { display: block; }
+[data-theme="dark"] .theme-btn .icon-moon { display: none; }
 
-/* ---------- 12. Tablet and phone ---------- */
+/* ---------- 11. Tablet and phone ---------- */
 @media (max-width: 1100px) {
-  .app { grid-template-columns: 1fr; }
-
-  .sidebar {
-    position: fixed; inset: 0 auto 0 0; z-index: 40;
-    width: 290px; max-width: 86vw;
-    transform: translateX(-100%);
-    transition: transform .2s;
-  }
-  .sidebar.open { transform: none; box-shadow: 0 0 0 100vmax rgba(16, 26, 90, .6); }
-
-  .menu-btn {
-    display: grid; place-items: center;
-    width: 46px; height: 46px; margin-bottom: 18px;
-    border-radius: 14px; background: var(--navy); color: var(--white);
-    border: 2px solid var(--gold);
-  }
-
   .main { padding: 22px 18px 90px; }
   .panel { padding: 22px 18px; }
   .p-head { flex-direction: column; }

@@ -118,73 +118,7 @@ svg {
 .app { display: grid; grid-template-columns: 290px 1fr; min-height: 100vh; }
 
 /* ---------- 3. Sidebar ---------- */
-.sidebar {
-  position: sticky; top: 0; height: 100vh; overflow-y: auto;
-  display: flex; flex-direction: column;
-  padding: 28px 20px 18px;
-  color: var(--white);
-  background: linear-gradient(180deg, var(--navy), var(--navy-deep));
-  border-top: 4px solid var(--gold);
-}
 
-.brand {
-  display: flex; align-items: center; gap: 14px;
-  padding: 0 4px 22px; margin-bottom: 18px;
-  border-bottom: 3px solid var(--gold);
-}
-
-/* The "LNU" placeholder circle becomes the university seal */
-.seal {
-  width: 62px; height: 62px; flex: none; border-radius: 50%;
-  border: 3px solid var(--gold);
-  background: var(--white) var(--logo) center / cover no-repeat;
-  font-size: 0; color: transparent;          /* hides the "LNU" text */
-}
-.brand-text { font-weight: 700; font-size: 1rem; line-height: 1.3; }
-
-.nav { display: flex; flex-direction: column; gap: 4px; }
-
-.nav-item {
-  position: relative;
-  display: flex; align-items: center; gap: 14px; width: 100%;
-  padding: 12px 14px;
-  border: 0; border-radius: 12px; background: none;
-  font-size: 1rem; font-weight: 600; text-align: left;
-  color: rgba(252, 248, 238, .82);
-  transition: background .2s, color .2s;
-}
-.nav-item:hover { color: var(--gold); background: rgba(255, 255, 255, .08); }
-.nav-item.active { color: var(--white); background: rgba(255, 255, 255, .14); }
-
-.chev { margin-left: auto; width: 18px; height: 18px; transition: transform .2s; }
-.nav-toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
-
-.submenu {
-  display: flex; flex-direction: column;
-  margin: 2px 0 6px 26px;
-  border-left: 2px solid rgba(219, 167, 44, .45);
-}
-.submenu[hidden] { display: none; }
-.submenu a {
-  position: relative;
-  margin-left: 12px; padding: 11px 0 11px 16px;
-  font-size: .95rem; font-weight: 500;
-  color: rgba(252, 248, 238, .82);
-  border-radius: 12px;
-}
-.submenu a:hover { color: var(--gold); background: rgba(255, 255, 255, .08); }
-.submenu a.active { color: var(--white); font-weight: 700; background: rgba(255, 255, 255, .14); }
-.submenu a.active::before {
-  content: ""; position: absolute; left: -14px; top: 14%; bottom: 14%;
-  width: 4px; border-radius: 4px; background: var(--gold);
-}
-
-.side-foot { margin-top: auto; padding-top: 24px; }
-.side-note {
-  margin: 14px 4px 0; padding-top: 14px;
-  border-top: 1px solid rgba(252, 248, 238, .25);
-  font-size: .8rem; color: rgba(252, 248, 238, .7);
-}
 
 /* ---------- 4. Main area + hero ---------- */
 .main { width: 100%; min-width: 0; max-width: 1400px; padding: 36px 40px 90px; }
