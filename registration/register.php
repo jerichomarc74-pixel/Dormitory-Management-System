@@ -69,7 +69,8 @@ try {
     $stmt->close();
 
     echo "Registration submitted. Please wait for the dorm administrator to approve your account.";
-
+    header("Location: ../login/ask_Login.html");
+    exit;
 } catch (Throwable $e) {
     error_log($e->getMessage());
     echo "Registration failed. Please try again.";

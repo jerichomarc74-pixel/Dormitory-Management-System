@@ -26,6 +26,12 @@ var API = {
   violations: "attendance.php?action=curfew"
 };
 var COOLDOWN_MS = 2500;
+var attendanceOnline = false;
+var violationsOnline = false;
+
+function updateOfflineStatus() {
+    setOffline(!attendanceOnline && !violationsOnline);
+}
 
 function $(id) { return document.getElementById(id); }
 
@@ -69,7 +75,8 @@ function setOffline(off) { $("offline").hidden = !off; }
 /* ---------- tables ---------- */
 function loadAttendance() {
   return getJson(API.attendance).then(function (data) {
-    setOffline(false);
+    attendanceOnline = true;
+    updateOfflineStatus();
     var list = (data && data.dormers) || [];
     var present = list.filter(function (r) {
       return String(r.attendance_type).toUpperCase() === "IN";
@@ -82,7 +89,8 @@ function loadAttendance() {
         (inn ? "In" : "Out") + "</span></td></tr>";
     }).join("") : "<tr><td class=\"empty\" colspan=\"4\">No attendance recorded yet today.</td></tr>";
   }).catch(function () {
-    setOffline(true);
+    attendanceOnline = false;
+    updateOfflineStatus();
     $("attSub").textContent = "\u2014 dormers present today.";
     $("attTable").innerHTML = "<tr><td class=\"empty\" colspan=\"4\">Unavailable while the server is offline.</td></tr>";
   });
@@ -90,7 +98,8 @@ function loadAttendance() {
 
 function loadViolations() {
   return getJson(API.violations).then(function (data) {
-    setOffline(false);
+    violationsOnline = true;
+    updateOfflineStatus();
     var list = (data && data.violations) || [];
     var total = data && data.total != null ? data.total : list.length;
     $("curSub").textContent = list.length + " late of " + total + " curfew check-ins.";
@@ -102,7 +111,8 @@ function loadViolations() {
         "<span class=\"muted\">" + (t ? "scanned " + esc(t) + " \u00b7 " : "") + "curfew 10:00 PM</span></td></tr>";
     }).join("") : "<tr><td class=\"empty\" colspan=\"4\">No late check-ins tonight.</td></tr>";
   }).catch(function () {
-    setOffline(true);
+    violationsOnline = false;
+    updateOfflineStatus();
     $("curSub").textContent = "\u2014 late of \u2014 curfew check-ins.";
     $("curTable").innerHTML = "<tr><td class=\"empty\" colspan=\"4\">Unavailable while the server is offline.</td></tr>";
   });
