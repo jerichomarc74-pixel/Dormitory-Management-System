@@ -22,8 +22,8 @@
 var API = {
   scan: "process_scan.php",
   curfew: "process_curfew_scan.php",
-  attendance: "get_attendance.php",
-  violations: "get_curfew_violations.php"
+  attendance: "attendance.php?action=today",
+  violations: "attendance.php?action=curfew"
 };
 var COOLDOWN_MS = 2500;
 
@@ -71,7 +71,10 @@ function loadAttendance() {
   return getJson(API.attendance).then(function (data) {
     setOffline(false);
     var list = (data && data.dormers) || [];
-    $("attSub").textContent = list.length + (list.length === 1 ? " dormer" : " dormers") + " present today.";
+    var present = list.filter(function (r) {
+      return String(r.attendance_type).toUpperCase() === "IN";
+    }).length;
+    $("attSub").textContent = present + (present === 1 ? " dormer" : " dormers") + " present today.";
     $("attTable").innerHTML = list.length ? list.map(function (r) {
       var inn = String(r.attendance_type).toUpperCase() === "IN";
       return "<tr><td class=\"strong\">" + esc(nameOf(r)) + "</td><td>" + esc(r.year_level || r.year || "") +
@@ -222,37 +225,4 @@ $("heroCurfew").addEventListener("click", function () {
 // release the camera when leaving the page
 window.addEventListener("pagehide", function () { stopCam("scan"); stopCam("curfew"); });
 
-/* ---------- menu and theme (same as the other pages) ---------- */
-var toggle = $("manageToggle"), submenu = $("manageMenu");
-toggle.addEventListener("click", function () {
-  var open = toggle.getAttribute("aria-expanded") === "true";
-  toggle.setAttribute("aria-expanded", String(!open));
-  submenu.hidden = open;
-});
-
-var sidebar = $("sidebar"), menuBtn = $("menuBtn");
-menuBtn.addEventListener("click", function () {
-  var open = sidebar.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", String(open));
-});
-document.addEventListener("click", function (e) {
-  if (sidebar.classList.contains("open") && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
-    sidebar.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded", "false");
-  }
-});
-
-var root = document.documentElement;
-try {
-  var saved = localStorage.getItem("dorm-theme");
-  if (saved) root.setAttribute("data-theme", saved);
-} catch (err) {}
-$("theme").addEventListener("click", function () {
-  var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  try { localStorage.setItem("dorm-theme", next); } catch (err) {}
-});
-
-loadAttendance();
-loadViolations();
 })();

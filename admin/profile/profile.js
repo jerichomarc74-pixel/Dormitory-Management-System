@@ -1,144 +1,193 @@
 /* =====================================================
    profile.js  -  Admin profile page
-   Sections: 1 Theme  2 Sidebar  3 Date  4 Profile form
+   Loads the logged-in user from php/profile_data.php
+   and saves changes back to it.
    ===================================================== */
 (function () {
   "use strict";
 
-  var root = document.documentElement;
-  var KEY_THEME = "dorm-theme";            // use the same key as your dashboard script
-  var KEY_PROFILE = "dorm-admin-profile";  // demo storage - replace with your database
+  var API_URL = "profile.php";      // path from profile.html
+  var LOGIN_URL = "../../login/login.html";  // same link your Sign out uses
 
-  /* ---------- 1. Theme (light / dark) ---------- */
-  try { root.dataset.theme = localStorage.getItem(KEY_THEME) || root.dataset.theme; } catch (e) {}
-
-  document.getElementById("themeBtn").addEventListener("click", function () {
-    var next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try { localStorage.setItem(KEY_THEME, next); } catch (e) {}
-  });
-
-  /* ---------- 2. Sidebar (phone) + Manage submenu ---------- */
+  /* ---------- Sidebar (phone) ---------- */
   var sidebar = document.getElementById("sidebar");
   var menuBtn = document.getElementById("menuBtn");
 
-  menuBtn.addEventListener("click", function () {
-    var open = sidebar.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open);
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      sidebar.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", "false");
-    }
-  });
+  if (sidebar && menuBtn) {
+    menuBtn.addEventListener("click", function () {
+      var open = sidebar.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        sidebar.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
 
-  var toggle = document.querySelector(".nav-toggle");
-  var submenu = document.getElementById("manageMenu");
-  toggle.addEventListener("click", function () {
-    var expanded = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", !expanded);
-    submenu.hidden = expanded;
-  });
+  /* ---------- Date pill ---------- */
+  var today = document.getElementById("today");
+  if (today) {
+    today.textContent = new Date().toLocaleDateString("en-US", {
+      year: "numeric", month: "long", day: "numeric"
+    });
+  }
 
-  /* ---------- 3. Date pill ---------- */
-  document.getElementById("today").textContent =
-    new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-
-  /* ---------- 4. Profile form ---------- */
+  /* ---------- Form ---------- */
   var form = document.getElementById("profileForm");
   var msg = document.getElementById("formMsg");
-  var pw = document.getElementById("password");
-  var pw2 = document.getElementById("password2");
 
-  var ids = ["lastName", "firstName", "middleInitial", "age", "gender", "personnelType", "email"];
-  var el = {};
-  ids.forEach(function (id) { el[id] = document.getElementById(id); });
-
-  // demo defaults - replace with values from your database (e.g. echoed by PHP)
-  var defaults = {
-    lastName: "Administrator", firstName: "Demo", middleInitial: "",
-    age: "", gender: "", personnelType: "Dorm Administrator", email: ""
+  var fields = {
+    last_name: document.getElementById("lastName"),
+    first_name: document.getElementById("firstName"),
+    middle_initial: document.getElementById("middleInitial"),
+    age: document.getElementById("age"),
+    gender: document.getElementById("gender"),
+    email: document.getElementById("email"),
   };
 
-  function load() {
-    var saved = {};
-    try { saved = JSON.parse(localStorage.getItem(KEY_PROFILE)) || {}; } catch (e) {}
-    ids.forEach(function (id) {
-      el[id].value = saved[id] !== undefined ? saved[id] : defaults[id];
-    });
-    refreshHeader();
-  }
-
-  function refreshHeader() {
-    var first = el.firstName.value.trim() || "Demo";
-    var last = el.lastName.value.trim() || "Administrator";
-    var type = el.personnelType.value || "Dorm Administrator";
-    var name = document.getElementById("heroName");
-
-    name.textContent = "";
-    name.append(first, document.createElement("br"), type);
-    document.getElementById("heroType").textContent = type;
-    document.getElementById("avatar").textContent = (first[0] + last[0]).toUpperCase();
-  }
+  var lastLoaded = null;   // the profile as it is in the database
 
   function setMsg(text, kind) {
     msg.textContent = text;
     msg.className = "form-msg " + (kind || "");
   }
+
   function mark(input, bad) {
     input.setAttribute("aria-invalid", bad ? "true" : "false");
   }
 
+  function clearMarks() {
+    Object.keys(fields).forEach(function (key) {
+      fields[key].removeAttribute("aria-invalid");
+    });
+  }
+
+  // Put a profile object into the form and the banner
+  function fillForm(p) {
+    fields.last_name.value = p.last_name || "";
+    fields.first_name.value = p.first_name || "";
+    fields.middle_initial.value = p.middle_initial || "";
+    fields.age.value = p.age || "";
+    fields.gender.value = p.gender || "";
+    fields.email.value = p.email || "";
+
+    fields.email.disabled = false;
+
+    refreshHeader(p);
+  }
+
+  // Banner: last name + personnel type, and the avatar initials
+  function refreshHeader(p) {
+    var first = (p.first_name || "").trim();
+    var last = (p.last_name || "").trim();
+    var type = p.personnel_type || "Dorm Administrator";
+
+    var name = document.getElementById("heroName");
+    name.textContent = "";
+    name.append(last || "Admin", document.createElement("br"), type);
+
+    document.getElementById("heroType").textContent = type;
+
+    var initials = ((first[0] || "") + (last[0] || "")).toUpperCase();
+    document.getElementById("avatar").textContent = initials || "AD";
+  }
+
+  /* ---------- Load from the database ---------- */
+  function loadProfile() {
+    fetch(API_URL, { credentials: "same-origin" })
+      .then(function (response) {
+        if (response.status === 401) {
+          window.location.href = LOGIN_URL;
+          throw new Error("Not logged in.");
+        }
+        return response.json();
+      })
+      .then(function (result) {
+        if (!result.success) {
+          throw new Error(result.message);
+        }
+        lastLoaded = result.data;
+        fillForm(lastLoaded);
+      })
+      .catch(function (error) {
+        console.error("Profile error:", error);
+        setMsg("Could not load your profile. " + error.message, "err");
+      });
+  }
+
+  /* ---------- Save to the database ---------- */
   form.addEventListener("input", function () { setMsg(""); });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+
     var problems = [];
 
-    ["lastName", "firstName", "email"].forEach(function (id) {
-      var bad = !el[id].value.trim();
-      mark(el[id], bad);
-      if (bad) problems.push(id);
+    ["last_name", "first_name", "email"].forEach(function (key) {
+      var bad = !fields[key].value.trim();
+      mark(fields[key], bad);
+      if (bad) problems.push(key);
     });
 
-    var ageBad = el.age.value !== "" && (el.age.value < 18 || el.age.value > 100);
-    mark(el.age, ageBad);
+    var ageValue = Number(fields.age.value);
+    var ageBad = !fields.age.value || ageValue < 1 || ageValue > 120;
+    mark(fields.age, ageBad);
     if (ageBad) problems.push("age");
 
-    var emailBad = el.email.value && !el.email.checkValidity();
-    mark(el.email, emailBad);
+    var genderBad = !fields.gender.value;
+    mark(fields.gender, genderBad);
+    if (genderBad) problems.push("gender");
+
+    var emailBad = fields.email.value && !fields.email.checkValidity();
+    mark(fields.email, emailBad);
     if (emailBad) problems.push("email");
 
-    var pwBad = pw.value !== "" && pw.value.length < 8;
-    var matchBad = pw.value !== pw2.value;
-    mark(pw, pwBad);
-    mark(pw2, matchBad);
-
     if (problems.length) {
-      setMsg("Fill in your name and a valid email, and use an age from 18 to 100.", "err");
+      setMsg("Please fill in your name, age, gender and a valid email.", "err");
       return;
     }
-    if (pwBad) { setMsg("Use at least 8 characters for your password.", "err"); return; }
-    if (matchBad) { setMsg("The two passwords don't match.", "err"); return; }
 
-    var data = {};
-    ids.forEach(function (id) { data[id] = el[id].value.trim(); });
-    try { localStorage.setItem(KEY_PROFILE, JSON.stringify(data)); } catch (err) {}
+    var payload = {};
+    Object.keys(fields).forEach(function (key) {
+      payload[key] = fields[key].value.trim();
+    });
 
-    pw.value = "";
-    pw2.value = "";
-    refreshHeader();
-    setMsg("Profile saved.", "ok");
+    setMsg("Saving...", "");
 
-    // TODO: send `data` (and the new password, if any) to your PHP endpoint:
-    // fetch("save-profile.php", { method: "POST", body: new FormData(form) });
+    fetch(API_URL, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (response) {
+        return response.json();
+      })
+      .then(function (result) {
+        if (!result.success) {
+          throw new Error(result.message);
+        }
+        lastLoaded = Object.assign({}, lastLoaded, payload);
+        refreshHeader(lastLoaded);
+        setMsg("Profile saved.", "ok");
+      })
+      .catch(function (error) {
+        console.error("Save error:", error);
+        setMsg(error.message, "err");
+      });
   });
 
-  document.getElementById("resetBtn").addEventListener("click", function () {
-    form.querySelectorAll("[aria-invalid]").forEach(function (i) { i.removeAttribute("aria-invalid"); });
-    setTimeout(function () { load(); setMsg(""); }, 0);
+  /* ---------- Reset button: go back to the saved values ---------- */
+  document.getElementById("resetBtn").addEventListener("click", function (e) {
+    e.preventDefault();
+    clearMarks();
+    if (lastLoaded) {
+      fillForm(lastLoaded);
+    }
+    setMsg("");
   });
 
-  load();
+  loadProfile();
 })();

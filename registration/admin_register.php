@@ -54,7 +54,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if (mysqli_stmt_execute($stmt)) {
 
                 $message = "Personnel registered successfully!";
-                header("Location: ../login/login.html");
+                header("Location: ../login/ask_Login.html");
                 exit();
             } else {
 

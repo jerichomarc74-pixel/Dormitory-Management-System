@@ -314,3 +314,29 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .sidebar::-webkit-scrollbar { width: 8px; }
 .sidebar::-webkit-scrollbar-thumb { background: rgba(219, 167, 44, .6); border-radius: 8px; }
 .sidebar::-webkit-scrollbar-track { background: transparent; }
+
+
+/* ---------- Fixes ---------- */
+[hidden] { display: none !important; }
+
+/* variables this page uses but never defined */
+:root,
+[data-theme="light"] {
+  --th-bg: var(--navy);
+  --th-text: var(--white);
+  --ok-bg: var(--navy);
+  --ok-text: var(--white);
+  --other-bg: var(--gold);
+  --other-text: var(--navy-deep);
+  --danger: #c4301f;
+}
+
+[data-theme="dark"] {
+  --th-bg: var(--navy-deep);
+  --th-text: var(--cream);
+  --ok-bg: var(--cream);
+  --ok-text: var(--navy-deep);
+  --other-bg: rgba(219, 167, 44, .2);
+  --other-text: var(--gold);
+  --danger: #ff9b88;
+}

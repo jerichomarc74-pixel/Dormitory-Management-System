@@ -45,33 +45,37 @@ function initializeImagePreview() {
 
         if (!previewContainer || !previewImage) return;
 
-        if (file) {
+       
+if (file) {
 
-            if (!file.type.startsWith("image/")) {
-                alert("Please select an image.");
-                this.value = "";
-                previewContainer.style.display = "none";
-                return;
-            }
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        this.value = "";
+        previewContainer.hidden = true;
+        return;
+    }
 
-            // Remove previous preview URL
-            if (previewImage.dataset.objectUrl) {
-                URL.revokeObjectURL(previewImage.dataset.objectUrl);
-            }
+    // Remove previous preview URL
+    if (previewImage.dataset.objectUrl) {
+        URL.revokeObjectURL(previewImage.dataset.objectUrl);
+    }
 
-            // Create new preview
-            const objectUrl = URL.createObjectURL(file);
+    // Create new preview
+    const objectUrl = URL.createObjectURL(file);
 
-            previewImage.src = objectUrl;
-            previewImage.dataset.objectUrl = objectUrl;
+    previewImage.src = objectUrl;
+    previewImage.dataset.objectUrl = objectUrl;
 
-            previewContainer.style.display = "block";
+    // SHOW IMAGE PREVIEW
+    previewContainer.hidden = false;
 
-        } else {
+} else {
 
-            previewContainer.style.display = "none";
+    // HIDE IMAGE PREVIEW
+    previewContainer.hidden = true;
 
-        }
+}
+
 
     });
 }

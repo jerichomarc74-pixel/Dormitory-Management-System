@@ -3,98 +3,69 @@
 
 session_start();
 
+header("Content-Type: application/json; charset=UTF-8");
+
 require_once __DIR__ . '/../../connection/db_connect.php';
 
-// Check if student is logged in
 if (!isset($_SESSION['student_id'])) {
-    die("Please log in first.");
+    http_response_code(401);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Please log in first."
+    ]);
+
+    exit();
 }
 
-// Get logged-in student's ID
 $student_id = $_SESSION['student_id'];
 
-// Check if form was submitted
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    die("Invalid request.");
-}
-
-// Check if an image was uploaded
-if (!isset($_FILES['proof_image'])) {
-    die("No payment proof uploaded.");
-}
-
-$file = $_FILES['proof_image'];
-
-// Check upload errors
-if ($file['error'] !== UPLOAD_ERR_OK) {
-    die("Image upload failed.");
-}
-
-// Maximum file size: 5MB
-if ($file['size'] > 5 * 1024 * 1024) {
-    die("Image must not exceed 5MB.");
-}
-
-// Validate actual image type
-$finfo = new finfo(FILEINFO_MIME_TYPE);
-$mime = $finfo->file($file['tmp_name']);
-
-$allowed_types = [
-    'image/jpeg' => 'jpg',
-    'image/png' => 'png'
-];
-
-if (!isset($allowed_types[$mime])) {
-    die("Only JPG and PNG images are allowed.");
-}
-
-// Create upload folder if it does not exist
-$upload_dir = __DIR__ . '/uploads/payment_proofs/';
-
-if (!is_dir($upload_dir)) {
-    mkdir($upload_dir, 0755, true);
-}
-
-// Generate unique filename
-$extension = $allowed_types[$mime];
-
-$filename = 'proof_' . $student_id . '_' .
-            bin2hex(random_bytes(8)) . '.' . $extension;
-
-$file_path = $upload_dir . $filename;
-
-// Move uploaded image
-if (!move_uploaded_file($file['tmp_name'], $file_path)) {
-    die("Unable to save uploaded image.");
-}
-
-// Save relative image path
-$image_path = 'uploads/payment_proofs/' . $filename;
-
-// Insert record into database
-$sql = "INSERT INTO payment_proofs
-        (student_id, proof_image, upload_datetime)
-        VALUES (?, ?, NOW())";
+$sql = "SELECT proof_image, upload_datetime, status
+        FROM payment_proofs
+        WHERE student_id = ?
+        ORDER BY upload_datetime DESC";
 
 $stmt = $conn->prepare($sql);
-$stmt->bind_param("is", $student_id, $image_path);
+$stmt->bind_param("i", $student_id);
+$stmt->execute();
 
-if ($stmt->execute()) {
+$result = $stmt->get_result();
 
-    echo "
-    <script>
-        alert('Payment proof uploaded successfully!');
-        window.location.href = 'paymentReceipt.html';
-    </script>
-    ";
+$payments = [];
 
-} else {
+while ($row = $result->fetch_assoc()) {
 
-    // Remove uploaded image if database insertion fails
-    unlink($file_path);
+    $stored_image = $row['proof_image'];
 
-    echo 'Database error: ' . htmlspecialchars($stmt->error);
+    // Check if database contains an image path
+    if (str_starts_with($stored_image, "uploads/payment_proofs/")) {
+
+        // Image is saved in the uploads folder
+        $image_url = $stored_image;
+
+    } else {
+
+        // Image is stored as a BLOB
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mime = $finfo->buffer($stored_image);
+
+        $base64Image = base64_encode($stored_image);
+
+        $image_url = "data:" . $mime . ";base64," . $base64Image;
+
+    }
+
+    $timestamp = strtotime($row['upload_datetime']);
+
+    $payments[] = [
+        "image_url" => $image_url,
+        "date" => date("F d, Y", $timestamp),
+        "time" => date("h:i:s A", $timestamp),
+        "status" => $row['status'] ?? "Pending"
+    ];
+
 }
+
 
 $stmt->close();
 $conn->close();

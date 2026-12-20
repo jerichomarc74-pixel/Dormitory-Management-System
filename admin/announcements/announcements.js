@@ -17,9 +17,9 @@
 "use strict";
 
 var API = {
-  list: "get_announcements.php",
-  create: "post_announcement.php",
-  remove: "delete_announcement.php"
+  list: "announcement.php?action=list",
+  create: "announcement.php?action=create",
+  remove: "announcement.php?action=delete"
 };
 var MAX = 2000;
 
@@ -66,8 +66,8 @@ function loadList() {
       var exp = a.expires_at ? fmtDate(a.expires_at) : "";
       return '<li class="ann-item">' +
         '<div class="ann-top"><h3>' + esc(a.title || "Announcement") + '</h3>' +
-        '<button class="btn danger sm" type="button" data-del="' + esc(a.id) + '" aria-label="Delete announcement">Delete</button></div>' +
-        '<p class="body">' + esc(a.message) + '</p>' +
+        '<button class="btn danger sm" type="button" data-del="' + esc(a.announcement_id) + '" aria-label="Delete announcement">Delete</button></div>' +
+        '<p class="body">' + esc(a.content) + '</p>' +
         '<div class="ann-meta"><span>Posted ' + esc(fmtDate(a.created_at)) + '</span>' +
         (exp ? '<span class="badge other">Expires ' + esc(exp) + '</span>' : '<span class="tag">No expiry</span>') + '</div></li>';
     }).join("") : '<li class="ann-empty">No announcements yet. Posts you submit will appear here.</li>');
@@ -127,8 +127,8 @@ $("postForm").addEventListener("submit", function (e) {
   var btn = $("submitBtn");
   btn.disabled = true;
   btn.textContent = "Submitting\u2026";
-  getJson(API.create, { title: title, message: text, expires_at: exp || null }).then(function (res) {
-    setOffline(false);
+getJson(API.create, { title: title, content: text, expires_at: exp || null }).then(function (res) {
+      setOffline(false);
     if (!res.success) { message(res.message || "Could not post the announcement.", true); return; }
     $("postForm").reset();
     updateCount();
@@ -144,31 +144,5 @@ $("postForm").addEventListener("submit", function (e) {
 });
 
 /* ---------- menu and theme (same as the other pages) ---------- */
-var toggle = $("manageToggle"), submenu = $("manageMenu");
-toggle.addEventListener("click", function () {
-  var o = toggle.getAttribute("aria-expanded") === "true";
-  toggle.setAttribute("aria-expanded", String(!o));
-  submenu.hidden = o;
-});
-var sidebar = $("sidebar"), menuBtn = $("menuBtn");
-menuBtn.addEventListener("click", function () {
-  var o = sidebar.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", String(o));
-});
-document.addEventListener("click", function (e) {
-  if (sidebar.classList.contains("open") && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
-    sidebar.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded", "false");
-  }
-});
-var root = document.documentElement;
-try { var saved = localStorage.getItem("dorm-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (err) {}
-$("theme").addEventListener("click", function () {
-  var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  try { localStorage.setItem("dorm-theme", next); } catch (err) {}
-});
 
-updateCount();
-loadList();
 })();

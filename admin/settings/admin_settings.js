@@ -2,8 +2,7 @@
 (function () {
   "use strict";
 
-  /* ---------- Setting: change this line to match your project ---------- */
-  const API_URL = "../../dormer/settings/change_password.php"; // receives the password change
+  const API_URL = "admin_settings.php"; // receives the password change
 
   const $ = (id) => document.getElementById(id);
   const form = $("passwordForm");
@@ -12,29 +11,6 @@
     next: { input: $("newPassword"), error: $("newError") },
     confirm: { input: $("confirmPassword"), error: $("confirmError") },
   };
-
-  /* ---------- Light / dark button ---------- */
-  function setupTheme() {
-    $("themeBtn").addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("dorm-theme", next); } catch (e) { /* not saved */ }
-    });
-  }
-
-  /* ---------- Show / hide password ---------- */
-  function setupToggles() {
-    document.querySelectorAll(".toggle").forEach((btn) => {
-      const input = $(btn.getAttribute("aria-controls"));
-      btn.addEventListener("click", () => {
-        const show = input.type === "password";
-        input.type = show ? "text" : "password";
-        btn.textContent = show ? "Hide" : "Show";
-        btn.setAttribute("aria-pressed", String(show));
-        btn.setAttribute("aria-label", (show ? "Hide " : "Show ") + btn.getAttribute("aria-label").replace(/^(Show|Hide) /, ""));
-      });
-    });
-  }
 
   /* ---------- Messages ---------- */
   function fieldError(key, message) {
@@ -74,6 +50,24 @@
     return !first;
   }
 
+  /* ---------- Show / hide password ---------- */
+  function setupToggles() {
+    document.querySelectorAll(".toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = $(btn.getAttribute("aria-controls"));
+        if (!input) return;
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.textContent = show ? "Hide" : "Show";
+        btn.setAttribute("aria-pressed", String(show));
+        btn.setAttribute(
+          "aria-label",
+          btn.getAttribute("aria-label").replace(show ? /^Show/ : /^Hide/, show ? "Hide" : "Show")
+        );
+      });
+    });
+  }
+
   /* ---------- Save ---------- */
   async function save(e) {
     e.preventDefault();
@@ -107,6 +101,7 @@
         $(b.getAttribute("aria-controls")).type = "password";
         b.textContent = "Show";
         b.setAttribute("aria-pressed", "false");
+        b.setAttribute("aria-label", b.getAttribute("aria-label").replace(/^Hide/, "Show"));
       });
       status(data.message || "Password updated. You are still signed in.", true);
     } catch (err) {
@@ -118,7 +113,6 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    setupTheme();
     setupToggles();
     form.addEventListener("submit", save);
     Object.keys(fields).forEach((k) =>

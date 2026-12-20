@@ -9,8 +9,6 @@
 <link rel="stylesheet" href="../navbar/navbar.css">
 <link rel="stylesheet" href="dashboardAdmin.css">
 
-<!-- Light / dark mode. Keep it here in the head so the page never flashes the wrong colors -->
-<script src="theme.js"></script>
 </head>
 <body>
 
@@ -39,19 +37,13 @@
           Profile
       </a>
 
-      <!-- "Manage" opens and closes its sub-menu -->
-      <button class="nav-item nav-toggle" id="manageToggle" aria-expanded="true" aria-controls="manageMenu" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 010 6.4M18 14.4c2 .7 3.5 2.5 3.5 5.6"/></svg>
-        Manage
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="submenu" id="manageMenu">
-        <a href="../manage_accounts/managing/manage_accounts.html">Manage Students</a>
-        <a href="../manage_accounts/dormer_violation/student_violation.html">Student Violation</a>
-        <a href="../manage_accounts/proof_of_payment/proof_of_payment.html">Proof of Payment</a>
-        <a href="../manage_accounts/room_management/room-management.html">Room management</a>
-      </div>
-
+      <a href="../manage_accounts/managing/manage_accounts.html" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>Manage Dormers
+      </a>
+      <a href="../manage_accounts/room_management/room-management.html" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>Room Management
+      </a>
+ 
       <a href="../attendance/attendance.html" class="nav-item">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>Attendance
       </a>
@@ -64,7 +56,7 @@
       <a href="../settings/admin_settings.html" class="nav-item">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Settings
       </a>
-      <a href="../../login/login.html" class="nav-item">
+      <a href="../../login/logout.php" class="nav-item" data-logout>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Sign out
       </a>
       <p class="side-note">Dorm Administrator workspace<br>&copy; 2026 Leyte Normal University</p>
@@ -82,8 +74,11 @@
     <!-- 1. WELCOME BANNER -->
     <section class="hero" aria-labelledby="welcome-title">
       <p class="eyebrow">Dorm Administrator Dashboard</p>
-      <h1 id="welcome-title">Welcome, <span id="adminName">Demo</span><br>Dorm Administrator</h1>
-      <p class="hero-meta">
+        <h1 id="welcome-title">
+            Welcome, <span id="adminName">Admin</span><br>
+            <span id="adminType">Dorm Administrator</span>
+        </h1>      
+        <p class="hero-meta">
         <span id="today"></span>
         <span>Pending registrations <b id="heroReg">0</b></span>
         <span>Pending personnel <b id="heroPers">0</b></span>
@@ -141,8 +136,8 @@
 
       <div class="card panel">
         <p class="label">Admissions</p>
-        <h2>Manage Students</h2>
-        <p class="lede">New registrations and validated students waiting for a room.</p>
+        <h2>Manage Dormers</h2>
+        <p class="lede">New registrations and validated Dormers waiting for a room.</p>
 
         <p class="label sub">Awaiting approval</p>
         <ul class="rows" id="awaitingList"></ul>
@@ -150,7 +145,7 @@
         <p class="label sub">Validated, not yet enrolled</p>
         <ul class="rows" id="validatedList"></ul>
 
-        <a class="btn" href="../manage_accounts/managing/manage_accounts.html">Open Manage Students</a>
+        <a class="btn" href="../manage_accounts/managing/manage_accounts.html">Open Manage Dormers</a>
       </div>
 
       <div class="card panel">
@@ -186,6 +181,7 @@
   </main>
 </div>
 
-<script src="script.js"></script>
+<script src="../theme/theme.js"></script>
+<script src="dashboard.js"></script>
 </body>
 </html>

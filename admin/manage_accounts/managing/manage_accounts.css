@@ -313,6 +313,10 @@ dialog .kv { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid
   box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
 }
 .theme-btn:hover { background: var(--gold); color: var(--navy-deep); }
+/* show the moon in light mode (click for dark) and the sun in dark mode */
+.theme-btn .icon-sun  { display: none; }
+[data-theme="dark"] .theme-btn .icon-sun  { display: block; }
+[data-theme="dark"] .theme-btn .icon-moon { display: none; }
 
 /* ---------- 12. Tablet and phone ---------- */
 @media (max-width: 1100px) {
@@ -364,3 +368,99 @@ dialog .kv { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid
 
 .muted { color: var(--muted); }
 td .muted { font-size: .9rem; }
+
+/* ---------- Filter chips ---------- */
+.chips {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 16px;
+}
+.chip {
+  padding: 8px 18px;
+  background: transparent; color: var(--text);
+  border: 2px solid var(--card-line); border-radius: 999px;
+  font-size: .9rem; font-weight: 700;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.chip:hover {
+  background: var(--btn-hover);
+  border-color: var(--btn-line);
+}
+/* the selected chip is filled (gold in dark mode, navy in light mode) */
+.chip[aria-pressed="true"] {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+/* ---------- Detail panel: tabs ---------- */
+.tabs {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin: 16px 0 22px;
+  border-bottom: 2px solid var(--card-line);
+}
+.tab {
+  margin-bottom: -2px; padding: 10px 20px;
+  background: none; color: var(--muted);
+  border: 0; border-bottom: 4px solid transparent;
+  font-size: 1rem; font-weight: 700;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--gold);
+}
+
+/* ---------- Detail panel: account rows ---------- */
+dl.rows { display: block; }
+.rows .row {
+  display: grid; grid-template-columns: 180px 1fr; gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--card-line);
+}
+.rows .row:first-child { border-top: 0; }
+
+/* ---------- Detail panel: violation records ---------- */
+.history {
+  list-style: none; padding: 0; margin: 0 0 24px;
+  display: grid; gap: 12px;
+}
+.history li {
+  padding: 14px 18px;
+  background: var(--inner);
+  border: 1px solid var(--card-line);
+  border-left: 5px solid var(--gold);
+  border-radius: 14px;
+}
+.history li.muted { border-left-color: var(--card-line); }
+.history p { margin-top: 4px; font-size: .95rem; color: var(--muted); }
+.hist-title { margin: 8px 0 4px; font-size: 1.15rem; font-weight: 700; }
+
+/* ---------- Detail panel: payment proof ---------- */
+.proof-box {
+  margin-bottom: 18px; padding: 12px; text-align: center;
+  background: var(--inner);
+  border: 1px solid var(--card-line); border-radius: 14px;
+}
+.proof-box img { max-width: 100%; max-height: 420px; border-radius: 10px; }
+
+@media (max-width: 480px) {
+  .rows .row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+.room-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+
+/* make the dropdown list follow the theme */
+select.field { color-scheme: dark; }
+[data-theme="light"] select.field { color-scheme: light; }
+
+select.field option {
+  background: #1b2160;   /* use the same color as your card background */
+  color: #ffffff;
+}
+[data-theme="light"] select.field option {
+  background: #ffffff;
+  color: #14194f;
+}
+select.field option:disabled {
+  color: #8a8fb5;        /* full rooms look greyed out */
+}

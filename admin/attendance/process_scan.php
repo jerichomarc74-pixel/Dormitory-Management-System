@@ -1,4 +1,12 @@
 <?php
+
+
+session_start();
+if (!isset($_SESSION['admin_id'])) {
+    http_response_code(401);
+    echo json_encode(["success" => false, "message" => "Please log in first."]);
+    exit;
+}
 // IMPORTANT: no blank line or space before the opening php tag above.
 header('Content-Type: application/json');
 

@@ -33,18 +33,12 @@
           Profile
       </a>
 
-      <!-- "Manage" opens and closes its sub-menu -->
-      <button class="nav-item nav-toggle" id="manageToggle" aria-expanded="true" aria-controls="manageMenu" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 010 6.4M18 14.4c2 .7 3.5 2.5 3.5 5.6"/></svg>
-        Manage
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="submenu" id="manageMenu">
-        <a href="../manage_accounts/managing/manage_accounts.html">Manage Students</a>
-        <a href="../manage_accounts/dormer_violation/student_violation.html">Student Violation</a>
-        <a href="../manage_accounts/proof_of_payment/proof_of_payment.html">Proof of Payment</a>
-        <a href="../manage_accounts/room_management/room-management.html">Room management</a>
-      </div>
+      <a href="../manage_accounts/managing/manage_accounts.html" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>Manage Dormers
+      </a>
+      <a href="../manage_accounts/room_management/room-management.html" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>Room Management
+      </a>
 
       <a href="../attendance/attendance.html" class="nav-item">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>Attendance
@@ -74,24 +68,25 @@
       <!-- Hero -->
       <header class="hero">
         <p class="eyebrow">Dorm Administrator Profile</p>
-        <h1 id="heroName">Demo<br>Dorm Administrator</h1>
+        <h1 id="heroName">Loading...</h1>
         <div class="hero-meta">
           <span id="today"></span>
           <span>Personnel type <b id="heroType">Dorm Administrator</b></span>
           <span>Account <b>Active</b></span>
         </div>
-        <img class="hero-art" src="../assets/lnu-seal.png" alt="">
+        <img class="hero-art" src="LNU_LOGO.png" alt="">
       </header>
 
       <h2 class="section-title">Your details</h2>
 
+      <!-- ONE form only (the old file had a second form inside this one) -->
       <form id="profileForm" novalidate>
         <div class="profile-grid">
 
           <!-- Personal information -->
           <section class="card panel" aria-labelledby="personalTitle">
             <div class="id-row">
-              <div class="avatar" id="avatar" aria-hidden="true">DD</div>
+              <div class="avatar" id="avatar" aria-hidden="true">AD</div>
               <div>
                 <p class="label">Personal information</p>
                 <h2 id="personalTitle">Who you are</h2>
@@ -102,11 +97,11 @@
             <div class="form-grid">
               <div class="field">
                 <label for="lastName">Last Name</label>
-                <input id="lastName" name="last_name" type="text" placeholder="Enter last name" autocomplete="family-name" required>
+                <input id="lastName" name="last_name" type="text" placeholder="Enter last name" autocomplete="family-name" maxlength="100" required>
               </div>
               <div class="field">
                 <label for="firstName">First Name</label>
-                <input id="firstName" name="first_name" type="text" placeholder="Enter first name" autocomplete="given-name" required>
+                <input id="firstName" name="first_name" type="text" placeholder="Enter first name" autocomplete="given-name" maxlength="100" required>
               </div>
               <div class="field">
                 <label for="middleInitial">Middle Initial</label>
@@ -114,38 +109,41 @@
               </div>
               <div class="field">
                 <label for="age">Age</label>
-                <input id="age" name="age" type="number" min="18" max="100" inputmode="numeric" placeholder="age" required>
+                <input id="age" name="age" type="number" min="1" max="120" inputmode="numeric" placeholder="age" required>
               </div>
               <div class="field full">
                 <label for="gender">Gender</label>
-                <input id="gender" name="gender" type="text" placeholder="gender" required>
-
+                <!-- Dropdown: the database only accepts Male, Female or Other -->
+                <select id="gender" name="gender" required>
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
               </div>
             </div>
           </section>
 
-          <!-- Account -->
+          <!-- Contact info -->
           <section class="card contact-form" aria-labelledby="edit-title">
-                <div class="card-head">
-                    <div>
-                        <h2 id="edit-title">Update your contact info</h2>
-                        <p>Your email is also your sign-in name.</p>
-                    </div>
-                </div>
+            <div class="card-head">
+              <div>
+                <h2 id="edit-title">Update your contact info</h2>
+                <p>Your email is also your sign-in name.</p>
+              </div>
+            </div>
 
-                <form id="profileForm" novalidate>
-                    <label class="field" for="email">Email address
-                        <input type="email" id="email" name="email" autocomplete="email" maxlength="190" required aria-describedby="emailError" disabled>
-                        <span class="field-error" id="emailError"></span>
-                    </label>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="150" required>
+            </div>
 
-                    <label class="field" for="address">Home address
-                        <textarea id="address" name="address" maxlength="255" rows="4" autocomplete="street-address" required aria-describedby="addressHint addressError" disabled></textarea>
-                        <span class="hint" id="addressHint">Up to 255 characters.</span>
-                        <span class="field-error" id="addressError"></span>
-                    </label>
-                </form>
-            </section>
+            <div class="field">
+              <label for="address">Home address</label>
+              <textarea id="address" name="address" maxlength="255" rows="4" autocomplete="street-address" aria-describedby="addressHint"></textarea>
+              <span class="hint" id="addressHint">Up to 255 characters.</span>
+            </div>
+          </section>
         </div>
 
         <div class="form-actions">
@@ -159,10 +157,11 @@
 
   <!-- Light / dark button -->
   <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark mode">
-    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
-    <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-  </button>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
 
+  <script src="../theme/theme.js"></script>
   <script src="profile.js"></script>
 </body>
 </html>

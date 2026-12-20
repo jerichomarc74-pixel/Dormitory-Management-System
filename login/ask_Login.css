@@ -255,11 +255,32 @@ input[type="password"]:focus {
 /* red border only after the person has interacted with the field */
 input:user-invalid { border-color: var(--red); }
 
-/* stop the browser from painting autofilled fields white in dark mode */
-input:-webkit-autofill {
+/* keep autofilled fields in the page colors, including while focused */
+input[type="text"]:-webkit-autofill,
+input[type="email"]:-webkit-autofill,
+input[type="password"]:-webkit-autofill,
+input[type="text"]:-webkit-autofill:hover,
+input[type="email"]:-webkit-autofill:hover,
+input[type="password"]:-webkit-autofill:hover {
   -webkit-text-fill-color: var(--text);
-  -webkit-box-shadow: 0 0 0 1000px var(--panel) inset;
   caret-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--field-solid) inset;
+  box-shadow: 0 0 0 1000px var(--field-solid) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* same, with the focus glow kept */
+input[type="text"]:-webkit-autofill:focus,
+input[type="email"]:-webkit-autofill:focus,
+input[type="password"]:-webkit-autofill:focus,
+input[type="text"]:-webkit-autofill:active,
+input[type="email"]:-webkit-autofill:active,
+input[type="password"]:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--field-solid) inset, 0 0 0 3px var(--ring);
+  box-shadow: 0 0 0 1000px var(--field-solid) inset, 0 0 0 3px var(--ring);
+  transition: background-color 9999s ease-in-out 0s;
 }
 
 /* password field with the Show / Hide button inside it */

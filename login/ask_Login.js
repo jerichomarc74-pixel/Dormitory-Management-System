@@ -150,3 +150,91 @@ document.addEventListener("DOMContentLoaded", function () {
     el.form.addEventListener("submit", handleSubmit);
     window.addEventListener("pageshow", resetButton);
 });
+
+/* ---------- Switch the login field by role ---------- */
+(function () {
+  var STUDENT_REGISTER   = '../registration/register.html';
+  var PERSONNEL_REGISTER = '../registration/admin_register.html'; // change to your personnel registration page
+
+  var roles = {
+    student: {
+      label: 'Student ID',
+      placeholder: 'Enter your student ID',
+      type: 'text',
+      autocomplete: 'username',
+      registerHref: STUDENT_REGISTER,
+      registerText: 'Register as a student dormer'
+    },
+    personnel: {
+      label: 'Email',
+      placeholder: 'Enter your email',
+      type: 'email',
+      autocomplete: 'email',
+      registerHref: PERSONNEL_REGISTER,
+      registerText: 'Register as dorm personnel'
+    }
+  };
+
+  function applyRole(role, clear) {
+    var r = roles[role] || roles.student;
+    var input = document.getElementById('email');
+    document.getElementById('usernameLabel').textContent = r.label;
+    input.type = r.type;
+    input.placeholder = r.placeholder;
+    input.setAttribute('autocomplete', r.autocomplete);
+    if (clear) input.value = '';
+
+    var link = document.getElementById('registerLink');
+    link.href = r.registerHref;
+    link.textContent = r.registerText;
+  }
+
+  document.querySelectorAll('input[name="role"]').forEach(function (radio) {
+    radio.addEventListener('change', function () { applyRole(radio.value, true); });
+  });
+
+  function current() {
+    var c = document.querySelector('input[name="role"]:checked');
+    return c ? c.value : 'student';
+  }
+  applyRole(current(), false);
+  window.addEventListener('load', function () { applyRole(current(), false); });
+})();
+
+/* ---------- Show / hide password (login page) ---------- */
+(function () {
+  var btn   = document.getElementById('togglePassword');
+  var input = document.getElementById('password');
+  if (!btn || !input) return;
+
+  btn.addEventListener('click', function () {
+    var show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.textContent = show ? 'Hide' : 'Show';
+    btn.setAttribute('aria-pressed', String(show));
+  });
+})();
+
+/* ---------- Show login errors ---------- */
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var error  = params.get('error');
+  var role   = params.get('role');
+  var box    = document.getElementById('loginError');
+  if (!error || !box) return;
+
+  // reselect the role that was used, so the field matches
+  if (role === 'personnel') {
+    var radio = document.querySelector('input[name="role"][value="personnel"]');
+    if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change')); }
+  }
+
+  var idName = role === 'personnel' ? 'email' : 'student ID';
+  var messages = {
+    invalid: 'Incorrect ' + idName + ' or password. Please try again.',
+    pending: 'Your account is still waiting for approval by the dorm administrator. Please try again later.'
+  };
+
+  box.textContent = messages[error] || 'Something went wrong. Please try again.';
+  box.hidden = false;
+})();

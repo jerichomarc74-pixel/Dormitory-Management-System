@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Room Management | Leyte Normal University</title>
+<link rel="stylesheet" href="../navbar/navbar.css">
+<link rel="stylesheet" href="room-management.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <img class="seal" src="logo.jpg" alt="Leyte Normal University seal">
+      <div class="brand-text">
+        Leyte Normal University
+        <small>Dorm Administrator</small>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <a href="../dashboard/dashboard.html" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home
+      </a>
+      <a href="../../profile/profile.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          Profile
+      </a>  
+
+      <a href="../manage_accounts/managing/manage_accounts.html" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>Manage Dormers
+      </a>
+      <a href="room-management.html" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>Room Management
+      </a>
+
+      <a href="../attendance/attendance.html" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>Attendance
+      </a>
+      <a href="../announcements/announcements.html" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h3l6 4V5L7 9H4zM17 9a4 4 0 010 6"/></svg>Announcements
+      </a>
+    </nav>
+
+    <div class="side-foot">
+      <a href="../settings/admin_settings.html" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Settings
+      </a>
+      <a href="../../login/login.html" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Sign out
+      </a>
+      <p class="side-note">Dorm Administrator workspace<br>&copy; 2026 Leyte Normal University</p>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow">Manage</p>
+      <h1>Room management</h1>
+        <p class="hero-desc">
+            Manage dormitory floors, rooms, and daily room inspections.
+        </p>      
+      <p class="hero-meta" aria-live="polite">
+        <span>Checked today <b id="mc">0</b></span>
+        <span>Unchecked <b id="mu">0</b></span>
+        <span>Rooms <b id="mt">0</b></span>
+        <span>Occupants <b id="mo">0</b></span>
+      </p>
+      <p class="alert" id="alert" role="alert" hidden></p>
+    </section>
+
+    <!-- FLOORS -->
+    <section class="card panel">
+      <div class="p-head">
+        <div>
+            <p class="label">Today's checks</p>
+            <h2>Floors</h2>
+            <p class="lede">
+                Manage floors, add rooms, and record daily room inspections.
+            </p>
+        </div>
+
+        <div class="room-actions">
+            <button class="btn" type="button" id="addFloorBtn">
+                + Add Floor
+            </button>
+
+            <button class="btn primary" type="button" id="addRoomBtn">
+                + Add Room
+            </button>
+
+            <button class="btn" type="button" id="refresh">
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <div id="floorForm" class="add-form" hidden>
+        <h3>Add New Floor</h3>
+
+        <form id="floorFormSubmit">
+            <label for="newFloor">Floor Number</label>
+            <input
+                class="field"
+                type="number"
+                id="newFloor"
+                name="floor_number"
+                min="1"
+                required
+            >
+
+            <button class="btn primary" type="submit">
+                Save Floor
+            </button>
+
+            <button class="btn" type="button" id="cancelFloor">
+                Cancel
+            </button>
+        </form>
+    </div>
+
+    <div id="roomForm" class="add-form" hidden>
+        <h3>Add New Room</h3>
+
+        <form id="roomFormSubmit">
+
+            <label for="roomFloor">Select Floor</label>
+            <select class="field" id="roomFloor" name="floor_id" required>
+                <option value="">Select a floor</option>
+            </select>
+
+            <label for="roomName">Room Name</label>
+            <input
+                class="field"
+                type="text"
+                id="roomName"
+                name="room_name"
+                placeholder="Room 101"
+                required
+            >
+
+            <label for="roomCapacity">Room Capacity</label>
+            <input
+                class="field"
+                type="number"
+                id="roomCapacity"
+                name="capacity"
+                min="1"
+                value="4"
+                required
+            >
+
+            <button class="btn primary" type="submit">
+                Save Room
+            </button>
+
+            <button class="btn" type="button" id="cancelRoom">
+                Cancel
+            </button>
+        </form>
+    </div>
+      <div id="floors"></div>
+
+<!-- ROOM DETAILS DIALOG -->
+<dialog id="dlg" class="room-dialog">
+
+    <div class="dialog-head">
+        <div>
+            <p id="de" class="label">Floor</p>
+            <h2 id="dt">Room Details</h2>
+        </div>
+
+        <button type="button" id="dx" class="btn">
+            &times;
+        </button>
+    </div>
+
+    <div class="dialog-body">
+
+        <div id="dm" class="room-info"></div>
+
+        <h3>Room Occupants</h3>
+
+        <div id="ds">
+            <p class="occ-empty">Loading occupants...</p>
+        </div>
+
+        <p id="note" class="lede"></p>
+
+    </div>
+
+    <div class="dialog-actions">
+        <button type="button" id="chk" class="btn primary">
+            Check
+        </button>
+
+        <button type="button" id="dc" class="btn">
+            Close
+        </button>
+    </div>
+
+</dialog>
+
+    </section>
+
+  </main>
+</div>
+
+
+ <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+
+
+
+<script src="room-management.js"></script>
+<script src="../theme/theme.js"></script>
+</body>
+</html>
