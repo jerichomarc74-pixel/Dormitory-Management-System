@@ -1,73 +1,182 @@
-
 <?php
-
 session_start();
 
 header("Content-Type: application/json; charset=UTF-8");
 
 require_once __DIR__ . '/../../connection/db_connect.php';
 
-if (!isset($_SESSION['student_id'])) {
-    http_response_code(401);
+const MAX_PROOF_SIZE = 5 * 1024 * 1024; // 5 MB
 
-    echo json_encode([
-        "success" => false,
-        "message" => "Please log in first."
-    ]);
-
+function respond(int $statusCode, array $payload): void
+{
+    http_response_code($statusCode);
+    echo json_encode($payload);
     exit();
 }
 
-$student_id = $_SESSION['student_id'];
-
-$sql = "SELECT proof_image, upload_datetime, status
-        FROM payment_proofs
-        WHERE student_id = ?
-        ORDER BY upload_datetime DESC";
-
-$stmt = $conn->prepare($sql);
-$stmt->bind_param("i", $student_id);
-$stmt->execute();
-
-$result = $stmt->get_result();
-
-$payments = [];
-
-while ($row = $result->fetch_assoc()) {
-
-    $stored_image = $row['proof_image'];
-
-    // Check if database contains an image path
-    if (str_starts_with($stored_image, "uploads/payment_proofs/")) {
-
-        // Image is saved in the uploads folder
-        $image_url = $stored_image;
-
-    } else {
-
-        // Image is stored as a BLOB
-        $finfo = new finfo(FILEINFO_MIME_TYPE);
-        $mime = $finfo->buffer($stored_image);
-
-        $base64Image = base64_encode($stored_image);
-
-        $image_url = "data:" . $mime . ";base64," . $base64Image;
-
-    }
-
-    $timestamp = strtotime($row['upload_datetime']);
-
-    $payments[] = [
-        "image_url" => $image_url,
-        "date" => date("F d, Y", $timestamp),
-        "time" => date("h:i:s A", $timestamp),
-        "status" => $row['status'] ?? "Pending"
-    ];
-
+if (!isset($_SESSION['student_id']) || !is_numeric($_SESSION['student_id'])) {
+    respond(401, [
+        "success" => false,
+        "message" => "Please log in first."
+    ]);
 }
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    respond(405, [
+        "success" => false,
+        "message" => "Invalid request."
+    ]);
+}
 
-$stmt->close();
-$conn->close();
+$student_id = (int) $_SESSION['student_id'];
 
-?>
+// PHP discards $_FILES when the body exceeds post_max_size.
+if (empty($_FILES) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > MAX_PROOF_SIZE) {
+    respond(413, [
+        "success" => false,
+        "message" => "Image is too large. Maximum size is 5 MB."
+    ]);
+}
+
+if (!isset($_FILES['proof_image']) || !is_array($_FILES['proof_image'])
+    || !isset($_FILES['proof_image']['error']) || is_array($_FILES['proof_image']['error'])) {
+    respond(400, [
+        "success" => false,
+        "message" => "Please select an image to upload."
+    ]);
+}
+
+$file = $_FILES['proof_image'];
+$errorCode = (int) $file['error'];
+
+switch ($errorCode) {
+    case UPLOAD_ERR_OK:
+        break;
+    case UPLOAD_ERR_INI_SIZE:
+    case UPLOAD_ERR_FORM_SIZE:
+        respond(413, [
+            "success" => false,
+            "message" => "Image is too large. Maximum size is 5 MB."
+        ]);
+    case UPLOAD_ERR_NO_FILE:
+        respond(400, [
+            "success" => false,
+            "message" => "Please select an image to upload."
+        ]);
+    case UPLOAD_ERR_PARTIAL:
+        respond(400, [
+            "success" => false,
+            "message" => "The image upload was interrupted. Please try again."
+        ]);
+    default:
+        respond(400, [
+            "success" => false,
+            "message" => "Image upload failed. Please try again."
+        ]);
+}
+
+$tmpName = $file['tmp_name'] ?? '';
+
+if ($tmpName === '' || !is_uploaded_file($tmpName)) {
+    respond(400, [
+        "success" => false,
+        "message" => "Image upload failed. Please try again."
+    ]);
+}
+
+$size = filesize($tmpName);
+
+if ($size === false || $size <= 0) {
+    respond(400, [
+        "success" => false,
+        "message" => "The selected file is empty."
+    ]);
+}
+
+if ($size > MAX_PROOF_SIZE) {
+    respond(413, [
+        "success" => false,
+        "message" => "Image is too large. Maximum size is 5 MB."
+    ]);
+}
+
+$allowedMimes = [
+    'image/jpeg' => 'jpg',
+    'image/png'  => 'png',
+    'image/webp' => 'webp',
+];
+
+$finfo = new finfo(FILEINFO_MIME_TYPE);
+$mime = $finfo->file($tmpName);
+
+if (!is_string($mime) || !isset($allowedMimes[$mime])) {
+    respond(415, [
+        "success" => false,
+        "message" => "Only JPG, PNG, and WEBP images are allowed."
+    ]);
+}
+
+if (@getimagesize($tmpName) === false) {
+    respond(415, [
+        "success" => false,
+        "message" => "The selected file is not a valid image."
+    ]);
+}
+
+$imageData = file_get_contents($tmpName);
+
+if ($imageData === false || $imageData === '') {
+    respond(400, [
+        "success" => false,
+        "message" => "Unable to read the uploaded image. Please try again."
+    ]);
+}
+
+if (strlen($imageData) > MAX_PROOF_SIZE) {
+    respond(413, [
+        "success" => false,
+        "message" => "Image is too large. Maximum size is 5 MB."
+    ]);
+}
+
+try {
+    $sql = "INSERT INTO payment_proofs (student_id, proof_image, upload_datetime, status)
+            VALUES (?, ?, NOW(), 'Pending')";
+
+    $stmt = $conn->prepare($sql);
+
+    if (!$stmt) {
+        respond(500, [
+            "success" => false,
+            "message" => "Unable to save payment proof. Please try again."
+        ]);
+    }
+
+    // Bind as a binary-safe string; mysqli's "b" type inserts an empty BLOB here
+    // unless the value is sent separately with send_long_data().
+    $stmt->bind_param("is", $student_id, $imageData);
+
+    if (!$stmt->execute()) {
+        $stmt->close();
+        respond(500, [
+            "success" => false,
+            "message" => "Unable to save payment proof. Please try again."
+        ]);
+    }
+
+    $stmt->close();
+    $conn->close();
+
+    respond(200, [
+        "success" => true,
+        "message" => "Payment proof uploaded successfully."
+    ]);
+
+} catch (Throwable $e) {
+    error_log("Payment proof upload failed: " . $e->getMessage());
+
+    respond(500, [
+        "success" => false,
+        "message" => "Unable to save payment proof. Please try again."
+    ]);
+}

@@ -1,76 +1,89 @@
-
 <?php
-
 session_start();
 
-header("Content-Type: application/json");
+header("Content-Type: application/json; charset=UTF-8");
 
 require_once __DIR__ . '/../../connection/db_connect.php';
 
-// Check student session
-if (!isset($_SESSION['student_id'])) {
-    http_response_code(401);
-
-    echo json_encode([
-        "success" => false,
-        "message" => "Please log in first."
-    ]);
-
+function sendPaymentJson(int $statusCode, array $payload): void
+{
+    http_response_code($statusCode);
+    echo json_encode($payload);
     exit();
 }
 
-$student_id = $_SESSION['student_id'];
-
-// Get only this student's payment proofs
-$sql = "SELECT proof_image, upload_datetime, status
-        FROM payment_proofs
-        WHERE student_id = ?
-        ORDER BY upload_datetime DESC";
-
-$stmt = $conn->prepare($sql);
-
-$stmt->bind_param("i", $student_id);
-
-$stmt->execute();
-
-$result = $stmt->get_result();
-
-$payments = [];
-
-while ($row = $result->fetch_assoc()) {
-
-    $timestamp = strtotime($row['upload_datetime']);
-
-    // Get the image BLOB from the database
-    $blob = $row['proof_image'];
-
-    // Detect the image type
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mime = finfo_buffer($finfo, $blob);
-    finfo_close($finfo);
-
-    // Convert BLOB to Base64
-    $base64Image = base64_encode($blob);
-
-    // Create image URL
-    $image_url = "data:" . $mime . ";base64," . $base64Image;
-
-    // Add payment record
-    $payments[] = [
-        "image_url" => $image_url,
-        "date" => date("F d, Y", $timestamp),
-        "time" => date("h:i:s A", $timestamp),
-        "status" => $row['status'] ?? "Pending"
-    ];
-
+if (!isset($_SESSION['student_id']) || !is_numeric($_SESSION['student_id'])) {
+    sendPaymentJson(401, [
+        "success" => false,
+        "message" => "Please log in first."
+    ]);
 }
 
-echo json_encode([
-    "success" => true,
-    "payments" => $payments
-]);
+$student_id = (int) $_SESSION['student_id'];
 
-$stmt->close();
-$conn->close();
+try {
+    $sql = "SELECT proof_id, upload_datetime, status
+            FROM payment_proofs
+            WHERE student_id = ?
+            ORDER BY upload_datetime DESC, proof_id DESC";
 
-?>
+    $stmt = $conn->prepare($sql);
+
+    if (!$stmt) {
+        sendPaymentJson(500, [
+            "success" => false,
+            "message" => "Unable to load payment history."
+        ]);
+    }
+
+    $stmt->bind_param("i", $student_id);
+
+    if (!$stmt->execute()) {
+        $stmt->close();
+        sendPaymentJson(500, [
+            "success" => false,
+            "message" => "Unable to load payment history."
+        ]);
+    }
+
+    $result = $stmt->get_result();
+
+    if (!$result) {
+        $stmt->close();
+        sendPaymentJson(500, [
+            "success" => false,
+            "message" => "Unable to load payment history."
+        ]);
+    }
+
+    $payments = [];
+
+    while ($row = $result->fetch_assoc()) {
+        $timestamp = strtotime((string) ($row['upload_datetime'] ?? ''));
+        $proofId = (int) $row['proof_id'];
+
+        $payments[] = [
+            "proof_id" => $proofId,
+            "image_url" => "view_proof.php?id=" . $proofId,
+            "date" => $timestamp !== false ? date("F d, Y", $timestamp) : "Unknown date",
+            "time" => $timestamp !== false ? date("h:i:s A", $timestamp) : "",
+            "status" => $row['status'] ?? "Pending"
+        ];
+    }
+
+    $stmt->close();
+    $conn->close();
+
+    sendPaymentJson(200, [
+        "success" => true,
+        "payments" => $payments
+    ]);
+
+} catch (Throwable $e) {
+    error_log("Unable to load payment history: " . $e->getMessage());
+
+    sendPaymentJson(500, [
+        "success" => false,
+        "message" => "Unable to load payment history."
+    ]);
+}

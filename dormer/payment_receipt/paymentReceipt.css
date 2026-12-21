@@ -271,6 +271,19 @@ input[type="file"]::file-selector-button:hover { background: var(--primary-hover
 
 .error { margin-top: 10px; font-weight: 700; color: var(--danger); }
 
+.form-message {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--inner);
+  border-left: 5px solid var(--gold);
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.form-message.success { border-left-color: var(--gold); }
+.form-message.error { border-left-color: var(--red); color: var(--danger); }
+
 .preview-container { margin-top: 18px; }
 .preview-container p { margin-bottom: 8px; color: var(--muted); }
 .preview-container img {
