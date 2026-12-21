@@ -101,11 +101,11 @@ h2 { font-size: 1.15rem; font-weight: 700; color: var(--text); }
   color: var(--white);
   border-top: 4px solid var(--gold);
 
-  /* Layers, top to bottom: navy tint, optional photo (dorm.webp),
+  /* Layers, top to bottom: navy tint, optional photo (dorm.jpg),
      plain gradient. If the photo is missing, the gradient shows. */
   background:
     linear-gradient(rgba(16, 26, 90, .82), rgba(16, 26, 90, .82)),
-    url("dorm.webp") center / cover no-repeat,
+    url("dorm.jpg") center / cover no-repeat,
     linear-gradient(180deg, var(--navy), var(--navy-deep));
 }
 
@@ -417,3 +417,11 @@ h2 { font-size: 1.15rem; font-weight: 700; color: var(--text); }
 .cleaning h3 { font-size: .9rem; font-weight: 600; color: var(--cream); }
 .cleaning-date { font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: var(--white); }
 .cleaning-meta { font-size: .9rem; color: var(--gold); }
+/* Loading / error message and monthly cleaning list */
+.page-message { margin-top: 18px; padding: 12px 18px; border-radius: 12px; background: var(--card); border: 2px solid var(--gold); }
+.page-message.is-error { border-color: var(--red); }
+.page-message[hidden] { display: none; }
+.schedule-head { margin-top: 30px; }
+.schedule { list-style: none; padding: 8px 22px; background: var(--card); border-radius: 18px; border-top: 5px solid var(--gold); box-shadow: var(--shadow); }
+.schedule li { padding: 10px 0; }
+.schedule li + li { border-top: 1px solid var(--card-line); }
