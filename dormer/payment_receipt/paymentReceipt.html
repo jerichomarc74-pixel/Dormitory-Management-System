@@ -87,7 +87,7 @@
                 <h2 id="upload-title">Upload Proof of Payment</h2>
                 <p class="hint">
                     Upload a clear photo or screenshot of your receipt.
-                    JPG or PNG only, up to 5 MB.
+                    JPG, PNG or WEBP only, up to 5 MB.
                 </p>
 
                 <!-- The form posts to payment_receipt.php (field name: proof_image) -->
@@ -103,7 +103,7 @@
                         <input type="file"
                                id="proofImage"
                                name="proof_image"
-                               accept="image/jpeg,image/png"
+                               accept="image/jpeg,image/png,image/webp"
                                required>
 
                         <!-- Shown by paymentReceipt.js when the chosen file is not allowed -->
@@ -125,6 +125,9 @@
                     <button id="submitBtn" type="submit" class="btn btn-block">
                         Submit Payment Proof
                     </button>
+
+                    <!-- Upload result message (filled in by paymentReceipt.js) -->
+                    <p id="formMessage" class="form-message" role="status" aria-live="polite" hidden></p>
                 </form>
             </section>
 

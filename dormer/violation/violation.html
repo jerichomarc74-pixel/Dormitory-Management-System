@@ -89,41 +89,49 @@
                 <button id="retryBtn" class="btn btn-small" type="button" hidden>Try again</button>
             </section>
 
-            <!-- ========== 2. SUMMARY: offenses and absences ========== -->
+            <!-- ========== 2. SUMMARY: offenses, absences and curfew ========== -->
             <section class="summary" aria-label="Summary">
 
                 <article class="card">
-                    <h2>Offenses</h2>
+                    <h2>Latest Offense</h2>
                     <p id="offenses" class="big-value">Loading...</p>
-                    <p class="hint">Your most recent offense.</p>
+                    <p class="hint">Your most recent recorded offense.</p>
                 </article>
 
                 <article class="card">
-                    <h2>Absent</h2>
+                    <h2>Absences</h2>
                     <p id="absent" class="big-value">Loading...</p>
-                    <p class="hint">Your recorded absences.</p>
+                    <p class="hint">Total absences on your record.</p>
+                </article>
+
+                <article class="card">
+                    <h2>Curfew Records</h2>
+                    <p id="curfewCount" class="big-value">Loading...</p>
+                    <p class="hint">Curfew violations on your record.</p>
                 </article>
 
             </section>
 
-            <!-- ========== 3. CURFEW: table of curfew records ========== -->
-            <section class="card" aria-labelledby="curfew-title">
-                <h2 id="curfew-title">Curfew Records <span id="curfewCount" class="count"></span></h2>
-                <p class="hint">Dates and times of your recorded curfew violations.</p>
+            <!-- ========== 3. RECORDS: offenses, absences and curfew details ========== -->
+            <section class="card" aria-labelledby="records-title">
+                <h2 id="records-title">Violation Records <span id="recordCount" class="count"></span></h2>
+                <p class="hint">Your offenses, absences, and curfew dates and times.</p>
 
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Date</th>
-                                <th>Time</th>
+                                <th>Offense</th>
+                                <th>Absent</th>
+                                <th>Curfew Date</th>
+                                <th>Curfew Time</th>
                             </tr>
                         </thead>
 
                         <!-- Rows are filled in by violation.js -->
-                        <tbody id="curfewRecords">
+                        <tbody id="violationRecords">
                             <tr>
-                                <td colspan="2">Loading...</td>
+                                <td colspan="4">Loading...</td>
                             </tr>
                         </tbody>
                     </table>
