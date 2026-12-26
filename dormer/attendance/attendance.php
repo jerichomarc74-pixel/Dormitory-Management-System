@@ -20,7 +20,7 @@ if (!isset($_SESSION['student_id'])) {
 $student_id = $_SESSION['student_id'];
 
 // Get ONLY the information belonging to this student
-$sql = "SELECT student_id, last_name, room_assignment, address
+$sql = "SELECT student_id, first_name, middle_name, last_name, room_assignment, address
         FROM validated_dormers
         WHERE student_id = ?";
 
@@ -34,15 +34,18 @@ $student = $result->fetch_assoc();
 
 if ($student) {
 
+    $full_name = trim(implode(' ', array_filter([
+        $student['first_name'] ?? '',
+        $student['middle_name'] ?? '',
+        $student['last_name'] ?? ''
+    ])));
+
     echo json_encode([
         "success" => true,
         "student_id" => $student['student_id'],
-        "last_name" => $student['last_name'],
+        "last_name" => $full_name,
         "room_assignment" => $student['room_assignment'],
-        "address" => $student['address'],
-
-        // Temporary debugging
-        "debug_data" => $student
+        "address" => $student['address']
     ]);
 
 } else {

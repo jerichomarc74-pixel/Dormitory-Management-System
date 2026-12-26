@@ -12,6 +12,7 @@
   function toast(message, tone) {
     if (LNU && LNU.toast) return LNU.toast(message, tone);
     const stack = $("toastStack");
+    if (!stack) return;
     const t = document.createElement("div");
     t.className = "toast toast-" + (tone || "info");
     t.textContent = message;
@@ -20,6 +21,7 @@
   }
   function busy(button, on, label) {
     if (LNU && LNU.busy) return LNU.busy(button, on, label);
+    if (!button) return;
     if (on) {
       button.dataset.label = button.textContent;
       button.textContent = label || "Saving";
@@ -30,20 +32,55 @@
   }
   function passwordToggles(scope) {
     if (LNU && LNU.passwordToggles) return LNU.passwordToggles(scope);
+    if (!scope) return;
     scope.querySelectorAll("[data-password-toggle]").forEach((btn) => {
       const input = $(btn.getAttribute("aria-controls"));
+      if (!input) return;
       btn.hidden = false;
       btn.addEventListener("click", () => {
         const show = input.type === "password";
         input.type = show ? "text" : "password";
         btn.setAttribute("aria-pressed", String(show));
-        btn.querySelector("[data-toggle-label]").textContent = show ? "Hide" : "Show";
+        const labelEl = btn.querySelector("[data-toggle-label]");
+        if (labelEl) labelEl.textContent = show ? "Hide" : "Show";
       });
     });
   }
 
+  async function apiGet(url) {
+    if (LNU && typeof LNU.get === "function") return LNU.get(url);
+    const res = await fetch(url, { credentials: "same-origin" });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.ok === false) {
+      const err = new Error(data.message || `Request failed (${res.status})`);
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  async function apiPost(url, body) {
+    if (LNU && typeof LNU.post === "function") return LNU.post(url, body);
+    const res = await fetch(url, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.ok === false) {
+      const err = new Error(data.message || `Request failed (${res.status})`);
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
   function setText(id, value, fallback) {
     const node = $(id);
+    if (!node) return;
     node.classList.remove("skeleton");
     node.textContent =
       value !== null && value !== undefined && String(value).trim() !== ""
@@ -51,12 +88,22 @@
         : fallback || "—";
   }
 
+  function fillNameFallback(text) {
+    if (K && typeof K.fillName === "function") {
+      K.fillName(text);
+      return;
+    }
+    document.querySelectorAll("[data-student-name], #userName, #heroName").forEach((el) => {
+      el.textContent = text;
+    });
+  }
+
   function fill(p) {
     const name =
       [p.first_name, p.middle_name, p.last_name].filter(Boolean).join(" ") ||
       p.name;
     setText("pName", name);
-    K.fillName(p.name || name);
+    fillNameFallback(p.name || name);
     setText("pId", p.student_id);
     setText("pYear", p.year_level, "Not set");
     setText(
@@ -68,40 +115,58 @@
     setText("pAge", p.age, "Not set");
     setText("pGender", p.gender, "Not set");
     setText("pEmail", p.email);
-    const since = K.parseDateTime(p.member_since);
-    setText("pSince", since ? K.fmtDate(since) : p.member_since);
+
+    const since =
+      K && typeof K.parseDateTime === "function"
+        ? K.parseDateTime(p.member_since)
+        : null;
+    const sinceText =
+      since && K && typeof K.fmtDate === "function"
+        ? K.fmtDate(since)
+        : p.member_since;
+    setText("pSince", sinceText);
     setText("pAddress", p.address, "Not set");
-    setText("heroStatus", p.status);
+
+    const statusLabel = p.status || (p.enrolled ? "Validated" : "Not enrolled");
+    setText("heroStatus", statusLabel);
     const badge = $("statusBadge");
-    badge.textContent = p.status || "Not enrolled";
-    badge.className =
-      "badge " + (p.enrolled ? "badge-success" : "badge-warning");
-    const initial = (p.first_name || p.name || name || "S").trim().charAt(0);
-    $("avatar").textContent = initial.toUpperCase();
+    if (badge) {
+      badge.textContent = statusLabel;
+      badge.className =
+        "badge " + (p.enrolled ? "badge-success" : "badge-warning");
+    }
+    const avatar = $("avatar");
+    if (avatar) {
+      const initial = (p.first_name || p.name || name || "S").trim().charAt(0);
+      avatar.textContent = initial.toUpperCase();
+    }
 
     original.email = p.email || "";
     original.address = p.address || "";
-    $("email").value = original.email;
-    $("address").value = original.address;
+    if ($("email")) $("email").value = original.email;
+    if ($("address")) $("address").value = original.address;
     ["email", "address", "saveProfile"].forEach((id) => {
-      $(id).disabled = false;
+      const el = $(id);
+      if (el) el.disabled = false;
     });
   }
 
   async function load() {
     try {
-      const data = await LNU.get("dormer/profile/profile.php");
+      const data = await apiGet("profile.php");
       fill(data.profile || {});
     } catch (err) {
       const box = $("loadError");
-      box.textContent = err.message;
-      box.hidden = false;
+      if (box) {
+        box.textContent = err.message;
+        box.hidden = false;
+      }
       document
         .querySelectorAll(".details dd")
         .forEach((dd) => setText(dd.id, null));
       setText("heroStatus", null);
-      $("statusBadge").textContent = "Unavailable";
-      K.fillName("your account");
+      if ($("statusBadge")) $("statusBadge").textContent = "Unavailable";
+      fillNameFallback("your account");
     }
   }
 
@@ -110,21 +175,21 @@
     $("email").value.trim().toLowerCase() !== original.email.toLowerCase();
 
   function fieldError(id, inputId, message) {
-    $(id).textContent = message || "";
-    $(inputId).setAttribute("aria-invalid", message ? "true" : "false");
+    if ($(id)) $(id).textContent = message || "";
+    if ($(inputId)) $(inputId).setAttribute("aria-invalid", message ? "true" : "false");
   }
   function clearErrors() {
     fieldError("emailError", "email");
     fieldError("addressError", "address");
     fieldError("passwordError", "currentPassword");
-    $("formError").textContent = "";
+    if ($("formError")) $("formError").textContent = "";
   }
 
   function syncPasswordField() {
     const show = emailChanged();
-    $("passwordField").hidden = !show;
+    if ($("passwordField")) $("passwordField").hidden = !show;
     if (!show) {
-      $("currentPassword").value = "";
+      if ($("currentPassword")) $("currentPassword").value = "";
       fieldError("passwordError", "currentPassword");
     }
   }
@@ -176,7 +241,7 @@
     else if (err.status === 409 || /email/i.test(msg))
       fieldError("emailError", "email", msg);
     else if (/address/i.test(msg)) fieldError("addressError", "address", msg);
-    else $("formError").textContent = msg;
+    else if ($("formError")) $("formError").textContent = msg;
     toast(msg, "danger");
   }
 
@@ -198,7 +263,7 @@
     const button = $("saveProfile");
     busy(button, true, "Saving");
     try {
-      const data = await LNU.post("dormer/profile/profile_update.php", body);
+      const data = await apiPost("profile_update.php", body);
       const p = data.profile || {};
       original.email = p.email || body.email || original.email;
       original.address = p.address || body.address || original.address;
@@ -224,22 +289,30 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    $("profileSearch").addEventListener("input", (e) =>
-      filterDetails(e.target.value),
-    );
+    if ($("profileSearch")) {
+      $("profileSearch").addEventListener("input", (e) =>
+        filterDetails(e.target.value),
+      );
+    }
     passwordToggles(form);
-    $("email").addEventListener("input", () => {
-      fieldError("emailError", "email");
-      syncPasswordField();
-    });
-    $("address").addEventListener("input", () =>
-      fieldError("addressError", "address"),
-    );
-    $("currentPassword").addEventListener("input", () =>
-      fieldError("passwordError", "currentPassword"),
-    );
-    form.addEventListener("submit", save);
-    K.whoAmI(); // signed-out -> login, staff -> their own home
+    if ($("email")) {
+      $("email").addEventListener("input", () => {
+        fieldError("emailError", "email");
+        syncPasswordField();
+      });
+    }
+    if ($("address")) {
+      $("address").addEventListener("input", () =>
+        fieldError("addressError", "address"),
+      );
+    }
+    if ($("currentPassword")) {
+      $("currentPassword").addEventListener("input", () =>
+        fieldError("passwordError", "currentPassword"),
+      );
+    }
+    if (form) form.addEventListener("submit", save);
+    if (K && typeof K.whoAmI === "function") K.whoAmI();
     load();
   });
 })();
