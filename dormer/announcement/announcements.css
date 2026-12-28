@@ -79,7 +79,7 @@ h2 { font-size: 1.15rem; font-weight: 700; color: var(--text); }
   border-top: 4px solid var(--gold);
   background:
     linear-gradient(rgba(16, 26, 90, .82), rgba(16, 26, 90, .82)),
-    url("dorm.webp") center / cover no-repeat,
+    url("dorm.jpg") center / cover no-repeat,
     linear-gradient(180deg, var(--navy), var(--navy-deep));}
 .brand {
   display: flex; align-items: center; gap: 14px;

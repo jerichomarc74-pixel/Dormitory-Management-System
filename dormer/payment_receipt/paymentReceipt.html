@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment | Leyte Normal University Dormitory</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment | Leyte Normal University Dormitory</title>
 
-    <!-- All styling lives in paymentReceipt.css -->
-    <link rel="stylesheet" href="paymentReceipt.css">
-
-    <!-- Light / dark mode. Keep it here in the head so the page never flashes the wrong colors -->
-    <script src="theme.js"></script>
+<link rel="stylesheet" href="../dashboard/dashboardStudent.css">
+<link rel="stylesheet" href="paymentReceipt.css">
+<!-- Light / dark mode. Keep it in the head so the page never flashes the wrong colors -->
+<script src="../dashboard/theme.js"></script>
 </head>
 <body>
 
@@ -28,7 +27,7 @@
     <aside class="sidebar" id="sidebar">
 
         <div class="brand">
-            <img class="brand-logo" src="logo.jpg" alt="Leyte Normal University seal">
+            <img class="brand-logo" src="../dashboard/logo.jpg" alt="Leyte Normal University seal">
             <p class="brand-title">Dormitory Monitoring System<small>Student Dormer</small></p>
         </div>
 
@@ -45,7 +44,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 Attendance
             </a>
-            <a href="../payment_receipt/paymentReceipt.html" class="active" aria-current="page">
+            <a href="paymentReceipt.html" class="active" aria-current="page">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
                 Payment
             </a>
@@ -61,6 +60,11 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
                 Settings
             </a>
+            <a href="../../login/logout.php" class="nav-item" data-logout>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+                Sign out
+            </a>
+            <p class="side-note"><br>&copy; 2026 Leyte Normal University</p>
         </nav>
     </aside>
 

@@ -120,7 +120,7 @@ svg {
      plain gradient. If the photo is missing, the gradient shows. */
   background:
     linear-gradient(rgba(16, 26, 90, .82), rgba(16, 26, 90, .82)),
-    url("dorm.webp") center / cover no-repeat,
+    url("dorm.jpg") center / cover no-repeat,
     linear-gradient(180deg, var(--navy), var(--navy-deep));
 }
 

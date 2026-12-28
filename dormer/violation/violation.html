@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Violations | Leyte Normal University Dormitory</title>
 
-    <!-- All styling lives in violation.css -->
+    <!-- Shared look (sidebar, top bar, banner, theme button) + this page's extras -->
+    <link rel="stylesheet" href="../dashboard/dashboardStudent.css">
     <link rel="stylesheet" href="violation.css">
-
-    <!-- Light / dark mode. Keep it here in the head so the page never flashes the wrong colors -->
-    <script src="theme.js"></script>
+    <!-- Light / dark mode. Keep it in the head so the page never flashes the wrong colors -->
+    <script src="../dashboard/theme.js"></script>
 </head>
 <body>
 
@@ -25,7 +25,7 @@
     <label for="nav-toggle" class="overlay"></label>
 
     <!-- ========== SIDEBAR: same menu as the dashboard ========== -->
-    <aside class="sidebar" id="sidebar">
+ <aside class="sidebar" id="sidebar">
 
         <div class="brand">
             <img class="brand-logo" src="logo.jpg" alt="Leyte Normal University seal">
@@ -49,7 +49,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
                 Payment
             </a>
-            <a href="../violation/violation.html" class="active" aria-current="page">
+            <a href="violation.html"  class="active" aria-current="page">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 Violations
             </a>
@@ -57,10 +57,14 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                 Announcements
             </a>
-            <a href="../dashboard/settings.php" class="settings">
+            <a href="../settings/settings.html" class="settings">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
                 Settings
             </a>
+            <a href="../../login/logout.php" class="nav-item" data-logout>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Sign out
+            </a>
+            <p class="side-note"><br>&copy; 2026 Leyte Normal University</p>
         </nav>
     </aside>
 
