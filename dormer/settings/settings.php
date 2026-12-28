@@ -50,10 +50,13 @@ function passwordMatches($input, $stored) {
 
 try {
     require_once '../../connection/db_connect.php';
-    $studentId = (int) $_SESSION['student_id'];
+    // make every database problem throw, so a failed update is never reported as success
+    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+    // kept as text: (int) would turn an ID like 2021-00123 into 2021
+    $studentId = (string) $_SESSION['student_id'];
 
     $stmt = $conn->prepare('SELECT password FROM validated_dormers WHERE student_id = ?');
-    $stmt->bind_param('i', $studentId);
+    $stmt->bind_param('s', $studentId);
     $stmt->execute();
     $row = $stmt->get_result()->fetch_assoc();
     $stmt->close();
@@ -64,7 +67,7 @@ try {
 
     $hash = password_hash($new, PASSWORD_DEFAULT);
     $stmt = $conn->prepare('UPDATE validated_dormers SET password = ? WHERE student_id = ?');
-    $stmt->bind_param('si', $hash, $studentId);
+    $stmt->bind_param('ss', $hash, $studentId);
     $stmt->execute();
     $stmt->close();
 
