@@ -77,9 +77,6 @@ async function loadStudent() {
         document.getElementById("statusTime").textContent =
             new Date().toLocaleTimeString();
 
-        document.getElementById("studentID").textContent =
-            student.student_id || "";
-
         displayStatusCard(); 
         console.log("Student loaded successfully:", student);
 
@@ -152,6 +149,7 @@ async function loadStudent() {
 }
 
 // Open QR modal
+// Open QR modal
 function openModal(action) {
 
     if (!student) {
@@ -159,7 +157,11 @@ function openModal(action) {
         return;
     }
 
-    document.getElementById("qrModal").style.display = "block";
+const modal = document.getElementById("qrModal");
+modal.hidden = false;
+modal.removeAttribute("hidden");
+modal.classList.remove("hidden");
+modal.style.display = "flex";
 
     document.getElementById("actionTitle").textContent = action;
 
@@ -187,11 +189,12 @@ function openModal(action) {
 
     // Generate QR code
     const qrContainer = document.getElementById("qrcode");
-
     qrContainer.innerHTML = "";
 
+    const qrValue = String(student.qr_token || student.student_id || "");
+
     new QRCode(qrContainer, {
-        text: String(student.student_id),
+        text: qrValue,
         width: 180,
         height: 180
     });
@@ -199,7 +202,10 @@ function openModal(action) {
 
 // Close QR modal
 function closeModal() {
-    document.getElementById("qrModal").style.display = "none";
+const modal = document.getElementById("qrModal");
+modal.hidden = true;
+modal.classList.add("hidden");
+modal.style.display = "none";
 }
 
 // Close modal when clicking outside
@@ -219,6 +225,16 @@ document.addEventListener("DOMContentLoaded", function() {
     loadStudent();
 
     loadAttendanceHistory();
+    const fullQrBtn = document.getElementById("showQrBtn");
+if (fullQrBtn) {
+    fullQrBtn.addEventListener("click", function () {
+        openModal("Full QR Code");
+    });
+}
+const closeModalBtn = document.getElementById("closeModalBtn");
+if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", closeModal);
+}
 
 });
 
@@ -232,8 +248,10 @@ function displayStatusCard() {
     const statusQR = document.getElementById("statusQR");
     statusQR.innerHTML = "";
 
+    const qrValue = String(student.qr_token || student.student_id || "");
+
     new QRCode(statusQR, {
-        text: String(student.student_id),
+        text: qrValue,
         width: 150,
         height: 150
     });
