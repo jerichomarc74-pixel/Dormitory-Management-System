@@ -2,12 +2,12 @@
   const $all = (f) => document.querySelectorAll('[data-field="' + f + '"]');
   const set = (f, text) => $all(f).forEach((el) => { el.textContent = text; });
   const message = document.getElementById("pageMessage");
-  const list = document.getElementById("cleaningList");
   const toDate = (v) => new Date(String(v).replace(" ", "T"));
   const day = (d) => d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
   const time = (d) => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 
   function showMessage(text, isError) {
+    if (!message) return;
     message.textContent = text;
     message.hidden = !text;
     message.classList.toggle("is-error", !!isError);
@@ -16,22 +16,13 @@
   // false = could not read it, null = nothing recorded
   const value = (v, empty) => (v === false ? "Unavailable" : v === null ? empty : v);
 
-  function fillList(lines) {
-    list.replaceChildren(...lines.map((text) => {
-      const li = document.createElement("li");
-      li.textContent = text;
-      return li;
-    }));
-  }
-
   function render(d) {
     set("student-name", d.name || "Student");
     set("student-initial", (d.name || "S").charAt(0).toUpperCase());
     set("room-number", value(d.room, "Not assigned"));
 
     const a = d.attendance;
-    set("attendance-summary", a === false ? "Unavailable"
-      : Number(a.total) === 0 ? "No record" : a.attended + " / " + a.total);
+    set("attendance-summary", a === false ? "Unavailable" : a.attended);
     set("payment-status", value(d.payment, "No record"));
     set("violation-count", value(d.violations, "0"));
 
@@ -43,19 +34,7 @@
       $all("attendance-status").forEach((el) => el.classList.add("status-" + t.status.toLowerCase()));
     }
 
-    // Monthly schedule and next cleaning
-    const c = d.cleanings;
-    const next = c ? c.map(toDate).find((x) => x >= new Date()) : null;
-    set("cleaning-date", c === false ? "Unavailable" : next ? day(next) : "No upcoming cleaning this month");
-    set("cleaning-time", next ? time(next) : "—");
-    set("cleaning-room", d.room_number || "—");
-
-    if (c === false) fillList(["Cleaning schedule is unavailable."]);
-    else if (!d.room_number) fillList(["No room assigned yet."]);
-    else if (!c.length) fillList(["No cleaning scheduled this month."]);
-    else fillList(c.map((v) => day(toDate(v)) + ", " + time(toDate(v))));
-
-    const failed = [a, t, d.payment, d.violations, c].includes(false);
+    const failed = [a, t, d.payment, d.violations].includes(false);
     showMessage(failed ? "Some information could not be loaded from the database." : "", failed);
   }
 
@@ -71,15 +50,17 @@
       return res.json();
     })
     .then((d) => { if (d) render(d); })
-    .catch(() => {
+    .catch((err) => {
+      console.error(err);
+      alert(err);
       ["student-name", "room-number", "attendance-summary", "payment-status", "violation-count",
-       "attendance-date", "attendance-time", "attendance-status", "cleaning-date"]
+       "attendance-date", "attendance-time", "attendance-status"]
         .forEach((f) => set(f, "Unavailable"));
       set("student-initial", "?");
-      fillList(["Cleaning schedule is unavailable."]);
       showMessage("Could not load your dashboard. Check that the server and database are running, then refresh.", true);
     });
 })();
+
 /* Load real student name, avatar, and today's date from ../profile/profile.php */
 document.addEventListener("DOMContentLoaded", async () => {
   // 1. Replace "(date)" with today's date

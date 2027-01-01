@@ -101,6 +101,9 @@
             <button class="btn" type="button" id="refresh">
                 Refresh
             </button>
+            <button class="btn" type="button" id="addScheduleBtn">
+                + Schedule Cleaning
+            </button>
         </div>
     </div>
 
@@ -168,6 +171,25 @@
             </button>
         </form>
     </div>
+    <div id="scheduleForm" class="add-form" hidden>
+        <h3>Schedule Cleaning</h3>
+
+        <form id="scheduleFormSubmit">
+            <label for="schedFloor">Floor Number</label>
+            <input class="field" type="number" id="schedFloor" name="floor" min="1" required>
+
+            <label for="schedRoom">Room Number</label>
+            <input class="field" type="number" id="schedRoom" name="room" min="1" required>
+
+            <label for="schedAt">Date and Time</label>
+            <input class="field" type="datetime-local" id="schedAt" name="scheduled_at" required>
+
+            <button class="btn primary" type="submit">Save Schedule</button>
+            <button class="btn" type="button" id="cancelSchedule">Cancel</button>
+        </form>
+
+        <p id="scheduleMsg" role="status"></p>
+    </div>
       <div id="floors"></div>
 
 <!-- ROOM DETAILS DIALOG -->
@@ -225,5 +247,6 @@
 
 <script src="room-management.js"></script>
 <script src="../theme/theme.js"></script>
+<script src="cleaning-schedule.js"></script>
 </body>
 </html>

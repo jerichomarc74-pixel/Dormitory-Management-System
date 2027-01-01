@@ -3,7 +3,7 @@
   "use strict";
 
   /* ---------- Setting: change this line to match your project ---------- */
-  const API_URL = "../../dormer/settings/change_password.php"; // receives the password change
+  const API_URL = "settings.php"; // same folder as settings.html
 
   const $ = (id) => document.getElementById(id);
   const form = $("passwordForm");
@@ -66,6 +66,7 @@
     if (!cur) bad("current", "Enter your current password.");
     if (!nxt) bad("next", "Enter a new password.");
     else if (nxt.length < 8) bad("next", "Use at least 8 characters.");
+    else if (new TextEncoder().encode(nxt).length > 72) bad("next", "Use a shorter password (72 characters at most).");
     else if (nxt === cur) bad("next", "Choose a password different from your current one.");
     if (!con) bad("confirm", "Type the new password again.");
     else if (nxt && con !== nxt) bad("confirm", "The two new passwords do not match.");
@@ -96,10 +97,13 @@
       let data = {};
       try { data = await res.json(); } catch (err) { /* no JSON body */ }
 
-      if (!res.ok || data.success === false || data.ok === false) {
-        const msg = data.message || data.error || "Your password could not be updated.";
-        if (data.code === "bad_password" || /current/i.test(msg)) fieldError("current", msg);
-        else status(msg, false);
+      // Only an explicit success from settings.php counts
+      if (!res.ok || data.success !== true) {
+        const msg = data.message || "Your password could not be updated (server response " + res.status + ").";
+        if (data.code === "bad_password") {
+          fieldError("current", msg);
+          fields.current.input.focus();
+        } else status(msg, false);
         return;
       }
       form.reset();

@@ -49,6 +49,8 @@
   color: var(--nav-white);
   background: linear-gradient(180deg, var(--nav-navy), var(--nav-navy-deep));
   border-top: 4px solid var(--nav-gold);
+
+  background: linear-gradient(rgba(16, 26, 90, .82), rgba(16, 26, 90, .82)),url("dorm.jpg") center / cover no-repeat,linear-gradient(180deg, var(--navy), var(--navy-deep));
 }
 
 /* ---------- 4. Brand ---------- */

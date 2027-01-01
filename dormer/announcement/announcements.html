@@ -6,9 +6,10 @@
 <meta name="description" content="Room checks, schedules and reminders posted by the dormitory office.">
 <title>Announcements | Dormitory Monitoring System</title>
 
+<link rel="stylesheet" href="../navbar/navbar.css">
 <link rel="stylesheet" href="announcements.css">
-<!-- Applies the saved light/dark choice before the page paints, so it never flashes -->
-<script>try{var t=localStorage.getItem("dorm-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<!-- Light / dark mode. Keep it in the head so the page never flashes the wrong colors -->
+<script src="../dashboard/theme.js"></script>
 </head>
 <body>
 
@@ -58,6 +59,10 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
                 Settings
             </a>
+            <a href="../../login/logout.php" class="nav-item" data-logout>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Sign out
+            </a>
+            <p class="side-note"><br>&copy; 2026 Leyte Normal University</p>
         </nav>
     </aside>
 

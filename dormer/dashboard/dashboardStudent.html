@@ -6,6 +6,7 @@
 <title>Student Dashboard | Dormitory Monitoring System</title>
 
     <!-- All styling lives in dashboardStudent.css -->
+<link rel="stylesheet" href="../navbar/navbar.css">
 <link rel="stylesheet" href="dashboardStudent.css">
 <!-- Light / dark mode. Keep it here in the head so the page never flashes the wrong colors -->
 <script src="theme.js"></script>
@@ -169,36 +170,29 @@
             <!-- ===== RIGHT: latest announcements ===== -->
             <aside class="announcements" aria-labelledby="announcements-title">
                 <div class="section-head">
-                    <h2 id="announcements-title">Latest Announcements</h2>
-                    <a href="../announcement/announcements.html">See all</a>
+                        <a href="../announcement/announcements.html">See all</a>
                 </div>
 
                 <article class="cleaning" aria-labelledby="cleaning-title">
-                <span class="cleaning-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
-                </span>
-                <div class="cleaning-text">
-                    <h3 id="cleaning-title">Next room cleaning</h3>
-                    <p class="cleaning-date" data-field="cleaning-date">Not scheduled yet</p>
-                    <p class="cleaning-meta">
-                        <span data-field="cleaning-time">—</span> · Room <span data-field="cleaning-room">—</span>
-                    </p>
-                </div>
-                <script src="cleaning.js"></script>
-    <script src="dashboard.js"></script>
-            </article>
+                    <span class="cleaning-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+                    </span>
+                    <div class="cleaning-text">
+                        <h3 id="cleaning-title">Next room cleaning</h3>
+                        <p class="cleaning-date" data-field="cleaning-date">Not scheduled yet</p>
+                        <p class="cleaning-meta">
+                            <span data-field="cleaning-time">—</span> · Room <span data-field="cleaning-room">—</span>
+                        </p>
+                    </div>
+                <script src="cleaning.js?v=2"></script>               
+                </article>
 
                 <!-- Each .notice is one announcement; repeat it for more -->
+                <h2 id="announcements-title">Latest Announcements</h2>
+
                 <div class="notice-card" id="announcementList">
                     <article class="notice">
-                        <h3>Announcement hi</h3>
-                        <p>Announcement details will show here.</p>
-                        <a href="../announcement/announcements.html">See more</a>
-                    </article>
-                    <article class="notice">
-                        <h3>Announcement title</h3>
-                        <p>Announcement details will show here.</p>
-                        <a href="../announcement/announcements.html">See more</a>
+                        <p>Loading announcements...</p>
                     </article>
                 </div>
             </aside>
@@ -212,6 +206,9 @@
     </main>
 
 </div>
+
+<script src="dashboard.js?v=4"></script>
+<script src="announcement_list.js"></script>
 
 </body>
 </html>

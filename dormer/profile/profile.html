@@ -7,6 +7,8 @@
 <title>Profile | Dormitory Monitoring System</title>
 
 <!-- Shared look (sidebar, top bar, banner, theme button) + this page's extras -->
+<link rel="stylesheet" href="../navbar/navbar.css">
+
 <link rel="stylesheet" href="../dashboard/dashboardStudent.css">
 <link rel="stylesheet" href="profile.css">
 <!-- Light / dark mode. Keep it in the head so the page never flashes the wrong colors -->
@@ -75,22 +77,8 @@
                 <span></span><span></span><span></span>
             </label>
 
-            <label class="search">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="search" id="profileSearch" placeholder="Search your details" aria-label="Search your profile details" autocomplete="off">
-            </label>
-
             <div class="user">
-                <div class="avatar" id="avatar" aria-hidden="true">N</div>
-                <div class="user-text">
-                    <strong data-student-name>Loading</strong>
-                    <span>Student</span>
-                </div>
                 <div class="student-bell">
-                    <button class="bell" type="button" id="bellButton" aria-expanded="false" aria-controls="bellPanel" aria-label="Notifications">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                        <i class="bell-count" aria-hidden="true" hidden></i>
-                    </button>
                     <div class="bell-panel" id="bellPanel" role="region" aria-label="Latest announcements" hidden>
                         <h2>Latest announcements</h2>
                         <ul class="bell-list" aria-live="polite"></ul>
