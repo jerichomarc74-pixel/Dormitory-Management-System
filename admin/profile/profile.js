@@ -1,13 +1,13 @@
 /* =====================================================
    profile.js  -  Admin profile page
-   Loads the logged-in user from php/profile_data.php
+   Loads the logged-in user from profile.php
    and saves changes back to it.
    ===================================================== */
 (function () {
   "use strict";
 
   var API_URL = "profile.php";      // path from profile.html
-  var LOGIN_URL = "../../login/login.html";  // same link your Sign out uses
+  var LOGIN_URL = "../../login/ask_Login.html";  // same page the Sign out link uses
 
   /* ---------- Sidebar (phone) ---------- */
   var sidebar = document.getElementById("sidebar");

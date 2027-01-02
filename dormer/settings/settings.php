@@ -39,15 +39,6 @@ if ($new === $current) {
     reply(422, false, 'Choose a password you are not already using.');
 }
 
-// Works with hashed passwords and the old plain-text ones (same as login.php)
-function passwordMatches($input, $stored) {
-    $stored = (string) $stored;
-    if (password_get_info($stored)['algoName'] !== 'unknown') {
-        return password_verify($input, $stored);
-    }
-    return hash_equals($stored, $input);
-}
-
 try {
     require_once '../../connection/db_connect.php';
     // make every database problem throw, so a failed update is never reported as success
@@ -61,7 +52,7 @@ try {
     $row = $stmt->get_result()->fetch_assoc();
     $stmt->close();
 
-    if (!$row || !passwordMatches($current, $row['password'])) {
+    if (!$row || !password_verify($current, (string) $row['password'])) {
         reply(400, false, 'Your current password is incorrect.', 'bad_password');
     }
 

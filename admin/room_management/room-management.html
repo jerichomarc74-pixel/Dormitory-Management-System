@@ -175,11 +175,10 @@
         <h3>Schedule Cleaning</h3>
 
         <form id="scheduleFormSubmit">
-            <label for="schedFloor">Floor Number</label>
-            <input class="field" type="number" id="schedFloor" name="floor" min="1" required>
-
-            <label for="schedRoom">Room Number</label>
-            <input class="field" type="number" id="schedRoom" name="room" min="1" required>
+            <label for="schedRoom">Room</label>
+            <select class="field" id="schedRoom" name="room_id" required>
+                <option value="">Select a room</option>
+            </select>
 
             <label for="schedAt">Date and Time</label>
             <input class="field" type="datetime-local" id="schedAt" name="scheduled_at" required>

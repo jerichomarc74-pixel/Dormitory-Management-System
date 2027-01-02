@@ -3,8 +3,10 @@
    PHP files used (all in the same folder as this page):
    - unvalidated_accounts.php, validated_accounts.php   (table rows)
    - validate_account.php, update_account.php, delete_account.php, reject_account.php
-   - get_violations.php, add_violation.php               (NEW)
-   - get_payments.php, get_proof_image.php, set_payment_status.php (NEW)
+   - get_rooms.php, get_unvalidated_personnel.php, validate_personnel.php, reject_personnel.php
+   - violation/get_violation.php, violation/add_violation.php
+   - proof_of_payment/get_payments.php, proof_of_payment/get_proof_image.php,
+     proof_of_payment/set_payment_recorded.php
    Open this page through your server (http://localhost/...).
    ===================================================================== */
 
@@ -42,13 +44,6 @@ function parseRoom(room) {
   if (m) return { floor: m[1], room: m[2], label: 'Floor ' + m[1] + ' \u00b7 Room ' + m[2] };
   var parts = (room || '').split(' - ');
   return { floor: parts[0] || 'Not available', room: parts.slice(1).join(' - ') || 'Not available', label: room || '' };
-}
-
-function cleanRoom(value) {
-  var v = (value || '').trim();
-  if (!v) return '';
-  var m = /^(\d+)\s*-\s*(\d+)$/.exec(v);
-  return m ? m[1] + ' - ' + m[2] : null;
 }
 
 function detail(label, value) { return value ? '<dt>' + label + '</dt><dd>' + esc(value) + '</dd>' : ''; }
@@ -104,8 +99,9 @@ function parsePending(html) {
       id: b.dataset.studentId,
       full_name: b.dataset.name,
       email: b.dataset.email,
-      age: tr.cells[2].textContent.trim(),
-      gender: tr.cells[3].textContent.trim()
+      age: b.dataset.age || tr.cells[2].textContent.trim(),
+      gender: b.dataset.gender || tr.cells[3].textContent.trim(),
+      year_level: b.dataset.yearLevel || ''
     });
   });
   return list;
@@ -119,7 +115,8 @@ function parseValidated(html) {
     var d = b.dataset;
     list.push({
       id: d.id, first_name: d.firstname, middle_name: d.middlename, last_name: d.lastname,
-      age: d.age, gender: d.gender, email: d.email, address: d.address, room: d.room
+      age: d.age, gender: d.gender, year_level: d.yearLevel || '', email: d.email,
+      address: d.address, room: d.room, room_id: d.roomId || ''
     });
   });
   return list;
@@ -174,9 +171,34 @@ function run(url, fields, onSuccess) {
   });
 }
 
-function studentFields(s, room) {
-  return { student_id: s.id, first_name: s.first_name, middle_name: s.middle_name || '', last_name: s.last_name,
-           age: s.age, gender: s.gender, email: s.email, address: s.address, room_assignment: room };
+function roomById(roomId) {
+  return rooms.find(function (r) { return String(r.room_id) === String(roomId); }) || null;
+}
+
+function roomLabel(r) {
+  return 'Floor ' + r.floor_number + ' - ' + r.room_name;
+}
+
+function studentFields(s, roomId) {
+  var r = roomById(roomId);
+  var assignment = r ? roomLabel(r) : (s.room || '');
+  return {
+    student_id: s.id, first_name: s.first_name, middle_name: s.middle_name || '', last_name: s.last_name,
+    age: s.age, gender: s.gender, year_level: s.year_level || '', email: s.email,
+    address: s.address, room_assignment: assignment, room_id: r ? r.room_id : (s.room_id || 0)
+  };
+}
+
+function allRoomOptions(selectedId, selectedRoom) {
+  var html = '<option value="">Select a room</option>';
+  rooms.forEach(function (r) {
+    var selected = String(r.room_id) === String(selectedId);
+    var full = r.occupied >= r.capacity;
+    html += '<option value="' + esc(r.room_id) + '"' + (full && !selected ? ' disabled' : '') +
+      (selected ? ' selected' : '') + '>' +
+      esc(roomLabel(r)) + ' (' + r.occupied + '/' + r.capacity + (full ? ', full' : '') + ')</option>';
+  });
+  return html;
 }
 
 
@@ -192,7 +214,8 @@ function renderPending() {
     return '<article class="pcard">' +
       '<div class="pcard-top"><h4>' + esc(fullName(p)) + '</h4><span class="status">PENDING</span></div>' +
       '<dl>' + detail('ID', p.id) + detail('Email', p.email) +
-      detail('Age', [p.age, p.gender].filter(Boolean).join(' \u00b7 ')) + detail('Home', p.address) + '</dl>' +
+      detail('Age', [p.age, p.gender].filter(Boolean).join(' \u00b7 ')) +
+      detail('Year level', p.year_level) + detail('Home', p.address) + '</dl>' +
       '<label class="lbl">Room</label>' +
       '<div class="room-pick">' +
         '<select class="field floorSel">' + floorOptions('') + '</select>' +
@@ -268,7 +291,8 @@ function renderDetail() {
 
   // Account tab
   function row(l, v) { return '<div class="row"><dt>' + l + '</dt><dd>' + esc(v) + '</dd></div>'; }
-  $('accountRows').innerHTML = row('Email', s.email) + row('Age and gender', s.age + ' \u00b7 ' + s.gender) + row('Home', s.address);
+  $('accountRows').innerHTML = row('Email', s.email) + row('Age and gender', s.age + ' \u00b7 ' + s.gender) +
+    row('Year level', s.year_level) + row('Home', s.address);
 
   // Violations tab
   var v = recsOf(s);
@@ -330,7 +354,8 @@ if (action === 'approve') {
     $('enrollName').textContent = fullName(s);
     $('enrollEmail').textContent = s.email;
     $('enrollAddress').textContent = s.address;
-    $('enrollRoom').value = '';
+    $('enrollYear').textContent = s.year_level || 'Not provided';
+    $('enrollRoom').innerHTML = allRoomOptions('', '');
     $('enrollModal').showModal();
   }
 
@@ -356,9 +381,9 @@ if (action === 'approve') {
 
 // Enroll a validated student who has no room yet
 $('enrollBtn').addEventListener('click', function () {
-  var room = cleanRoom($('enrollRoom').value);
-  if (!room) { alert('Enter the room as floor-room, for example 3-5.'); return; }
-  run('update_account.php', studentFields(findById(students, selectedId), room), function () { $('enrollModal').close(); });
+  var roomId = $('enrollRoom').value;
+  if (!roomId) { alert('Please select a room.'); return; }
+  run('update_account.php', studentFields(findById(students, selectedId), roomId), function () { $('enrollModal').close(); });
 });
 $('enrollCloseBtn').addEventListener('click', function () { $('enrollModal').close(); });
 
@@ -372,9 +397,10 @@ $('viewModifyBtn').addEventListener('click', function () {
   $('editLastName').value = s.last_name;
   $('editAge').value = s.age;
   $('editGender').value = s.gender;
+  $('editYearLevel').value = s.year_level || '';
   $('editEmail').value = s.email;
   $('editAddress').value = s.address;
-  $('editRoomAssignment').value = s.room;
+  $('editRoomId').innerHTML = allRoomOptions(s.room_id, s.room);
   $('modifyAccountModal').showModal();
 });
 
@@ -383,9 +409,9 @@ $('cancelModifyBtn').addEventListener('click', function () { $('modifyAccountMod
 $('modifyAccountForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var fields = Object.fromEntries(new FormData(this));
-  var room = cleanRoom(fields.room_assignment);
-  fields.room_assignment = room === null ? fields.room_assignment.trim() : room;
-  if (!fields.room_assignment) { alert('Please enter a room.'); return; }
+  if (!fields.room_id) { alert('Please select a room.'); return; }
+  var r = roomById(fields.room_id);
+  if (r) fields.room_assignment = roomLabel(r);
   run('update_account.php', fields, function (data) {
     $('modifyAccountModal').close();
     if (data.message) alert(data.message);

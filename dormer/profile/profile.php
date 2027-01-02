@@ -26,25 +26,31 @@ if (!isset($conn) || !($conn instanceof mysqli) || $conn->connect_error) {
 
 $studentId = (string) $_SESSION['student_id'];
 
-// Adjust column names below to match your exact validated_dormers schema if needed.
 $sql = "SELECT
-            student_id,
-            first_name,
-            middle_name,
-            last_name,
-            email,
-            address,
-            age,
-            gender,
-            qr_token
-        FROM validated_dormers
-        WHERE student_id = ?
+            v.student_id,
+            v.first_name,
+            v.middle_name,
+            v.last_name,
+            v.year_level,
+            v.email,
+            v.address,
+            v.age,
+            v.gender,
+            v.qr_token,
+            v.room_id,
+            v.room_assignment,
+            v.created_at,
+            r.room_name,
+            r.floor_number
+        FROM validated_dormers v
+        LEFT JOIN rooms r ON r.room_id = v.room_id
+        WHERE v.student_id = ?
         LIMIT 1";
 
 $stmt = $conn->prepare($sql);
 if (!$stmt) {
     http_response_code(500);
-    echo json_encode(['ok' => false, 'code' => 'query_error', 'message' => 'Failed to prepare profile query.']);
+    echo json_encode(['ok' => false, 'code' => 'query_error', 'message' => 'Failed to load profile.']);
     exit;
 }
 
@@ -66,8 +72,34 @@ $fullName = trim(implode(' ', array_filter([
     $row['last_name'] ?? '',
 ])));
 
+$roomName = trim((string) ($row['room_name'] ?? ''));
+$floor = $row['floor_number'] !== null ? (int) $row['floor_number'] : null;
+
+// Fall back to parsing the canonical assignment text for legacy rows.
+if ($roomName === '' && !empty($row['room_assignment'])) {
+    if (preg_match('/^Floor\s+(\d+)\s*-\s*(.+)$/i', (string) $row['room_assignment'], $m)) {
+        if ($floor === null) {
+            $floor = (int) $m[1];
+        }
+        $roomName = trim($m[2]);
+    }
+}
+
+// The page already prefixes the room label with "Room".
+$roomLabel = preg_replace('/^room\s+/i', '', $roomName);
+if ($roomLabel === null || $roomLabel === '') {
+    $roomLabel = $roomName !== '' ? $roomName : null;
+}
+
 $row['name'] = $fullName;
+$row['year_level'] = (string) ($row['year_level'] ?? '');
+$row['room_label'] = $roomLabel;
+$row['floor'] = $floor;
+$row['member_since'] = $row['created_at'] ?? null;
+$row['status'] = 'Validated';
 $row['enrolled'] = true;
+
+unset($row['room_name'], $row['floor_number']);
 
 echo json_encode([
     'ok' => true,

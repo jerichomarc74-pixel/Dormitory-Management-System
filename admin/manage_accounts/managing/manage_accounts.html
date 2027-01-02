@@ -205,10 +205,11 @@
   <dl class="kv">
     <dt>Name</dt><dd id="enrollName"></dd>
     <dt>Email</dt><dd id="enrollEmail"></dd>
+    <dt>Year level</dt><dd id="enrollYear"></dd>
     <dt>Home</dt><dd id="enrollAddress"></dd>
   </dl>
-  <label class="lbl" for="enrollRoom">Room (floor-room)</label>
-  <input class="field" id="enrollRoom" placeholder="e.g. 3-5" autocomplete="off">
+  <label class="lbl" for="enrollRoom">Room</label>
+  <select class="field" id="enrollRoom"></select>
   <div class="actions">
     <button class="btn primary sm" type="button" id="enrollBtn">Enroll</button>
     <button class="btn sm" type="button" id="enrollCloseBtn">Close</button>
@@ -228,9 +229,10 @@
       <div><label class="lbl" for="editLastName">Last name</label><input class="field" id="editLastName" name="last_name" required></div>
       <div><label class="lbl" for="editAge">Age</label><input class="field" type="number" min="1" id="editAge" name="age" required></div>
       <div><label class="lbl" for="editGender">Gender</label><input class="field" id="editGender" name="gender" required></div>
-      <div class="full"><label class="lbl" for="editEmail">Email</label><input class="field" type="email" id="editEmail" name="email" required></div>
-      <div class="full"><label class="lbl" for="editAddress">Address</label><textarea class="field" id="editAddress" name="address" rows="2" required></textarea></div>
-      <div class="full"><label class="lbl" for="editRoomAssignment">Room (floor-room)</label><input class="field" id="editRoomAssignment" name="room_assignment" placeholder="e.g. 3-5" required></div>
+      <div><label class="lbl" for="editYearLevel">Year level</label><input class="field" id="editYearLevel" name="year_level" maxlength="50"></div>
+      <div><label class="lbl" for="editRoomId">Room</label><select class="field" id="editRoomId" name="room_id" required></select></div>
+      <div class="full"><label class="lbl" for="editEmail">Email</label><input class="field" type="email" id="editEmail" name="email" required maxlength="100"></div>
+      <div class="full"><label class="lbl" for="editAddress">Address</label><textarea class="field" id="editAddress" name="address" rows="2" required maxlength="100"></textarea></div>
     </div>
     <div class="actions">
       <button class="btn primary sm" type="submit">Save changes</button>

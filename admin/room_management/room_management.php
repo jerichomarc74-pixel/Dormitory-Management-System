@@ -1,29 +1,15 @@
-
 <?php
-session_start();
-
+require_once __DIR__ . '/../../connection/admin_auth.php';
+require_once __DIR__ . '/../../connection/db_connect.php';
 header("Content-Type: application/json");
 
-require_once "../../connection/db_connect.php";
-
-date_default_timezone_set("Asia/Manila");
-
-// --------------------------------
-// ADMIN SESSION
-// --------------------------------
-
-if (!isset($_SESSION['admin_id'])) {
-    http_response_code(401);
-
-    echo json_encode([
-        "success" => false,
-        "message" => "Please log in first."
-    ]);
-
-    exit;
-}
+requireAdminJson();
 
 $adminId = (int) $_SESSION['admin_id'];
+
+class RoomManagementException extends Exception {}
+
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
 
@@ -69,7 +55,7 @@ try {
         );
 
         if ($floorNumber === false || $floorNumber < 1) {
-            throw new Exception("Please enter a valid floor number.");
+            throw new RoomManagementException("Please enter a valid floor number.");
         }
 
         $stmt = $conn->prepare("
@@ -82,7 +68,7 @@ try {
         $stmt->execute();
 
         if ($stmt->get_result()->num_rows > 0) {
-            throw new Exception("This floor already exists.");
+            throw new RoomManagementException("This floor already exists.");
         }
 
         $stmt = $conn->prepare("
@@ -156,12 +142,12 @@ try {
                 student_id,
                 first_name,
                 last_name,
-                room_assignment
+                room_assignment,
+                room_id
 
             FROM validated_dormers
 
-            WHERE room_assignment IS NOT NULL
-            AND TRIM(room_assignment) != ''
+            WHERE room_id IS NOT NULL OR TRIM(COALESCE(room_assignment, '')) != ''
         ";
 
         $studentResult = $conn->query($sql);
@@ -172,7 +158,7 @@ try {
             $students[] = $student;
         }
 
-        // Match room_assignment with actual room
+        // Match students to rooms by room_id first, with a legacy text fallback
         foreach ($rooms as &$room) {
 
             $expectedAssignment =
@@ -181,17 +167,15 @@ try {
 
             foreach ($students as $student) {
 
-                $studentAssignment = trim(
-                    $student['room_assignment']
-                );
+                $studentRoomId = (int) ($student['room_id'] ?? 0);
+                $studentAssignment = trim((string) ($student['room_assignment'] ?? ''));
 
-                // Ignore differences in capitalization
-                if (
-                    strcasecmp(
-                        $studentAssignment,
-                        $expectedAssignment
-                    ) === 0
-                ) {
+                $matchesRoomId = $studentRoomId > 0 && $studentRoomId === (int) $room['room_id'];
+                $matchesLegacyText = $studentRoomId === 0
+                    && $studentAssignment !== ''
+                    && strcasecmp($studentAssignment, $expectedAssignment) === 0;
+
+                if ($matchesRoomId || $matchesLegacyText) {
 
                     $room['occupants'][] = [
                         "student_id" => $student['student_id'],
@@ -242,7 +226,7 @@ try {
             $floorId === false || $floorId < 1 ||
             $capacity === false || $capacity < 1
         ) {
-            throw new Exception("Please enter valid room information.");
+            throw new RoomManagementException("Please enter valid room information.");
         }
 
         // Verify floor
@@ -258,26 +242,26 @@ try {
         $floorResult = $stmt->get_result();
 
         if ($floorResult->num_rows === 0) {
-            throw new Exception("The selected floor does not exist.");
+            throw new RoomManagementException("The selected floor does not exist.");
         }
 
         $floor = $floorResult->fetch_assoc();
 
         $floorNumber = (int) $floor['floor_number'];
 
-        // Prevent duplicate room names
+        // Prevent duplicate room names (rooms.room_name is unique)
         $stmt = $conn->prepare("
             SELECT room_id
             FROM rooms
             WHERE room_name = ?
-            AND floor_id = ?
+            LIMIT 1
         ");
 
-        $stmt->bind_param("si", $roomName, $floorId);
+        $stmt->bind_param("s", $roomName);
         $stmt->execute();
 
         if ($stmt->get_result()->num_rows > 0) {
-            throw new Exception("This room already exists on that floor.");
+            throw new RoomManagementException("A room with this name already exists.");
         }
 
         // Insert room
@@ -318,7 +302,7 @@ try {
         );
 
         if ($roomId === false || $roomId < 1) {
-            throw new Exception("Invalid room ID.");
+            throw new RoomManagementException("Invalid room ID.");
         }
 
         $stmt = $conn->prepare("
@@ -331,7 +315,7 @@ try {
         $stmt->execute();
 
         if ($stmt->get_result()->num_rows === 0) {
-            throw new Exception("Room not found.");
+            throw new RoomManagementException("Room not found.");
         }
 
         $stmt = $conn->prepare("
@@ -360,9 +344,9 @@ try {
     // INVALID ACTION
     // --------------------------------
 
-    throw new Exception("Invalid action.");
+    throw new RoomManagementException("Invalid action.");
 
-} catch (Throwable $e) {
+} catch (RoomManagementException $e) {
 
     http_response_code(400);
 
@@ -370,5 +354,14 @@ try {
         "success" => false,
         "message" => $e->getMessage()
     ]);
+
+} catch (Throwable $e) {
+
+    error_log('room_management.php: ' . $e->getMessage());
+    http_response_code(500);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Unable to complete the request."
+    ]);
 }
-?>
