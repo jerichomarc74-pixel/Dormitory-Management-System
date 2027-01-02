@@ -2,19 +2,12 @@
 (function () {
   "use strict";
 
-  /* ---------- Settings: change these two lines to match your project ---------- */
-  const API_URL = "../../dormer/announcements/announcements.php"; // where announcements come from
-  const SHOW_SAMPLE_IF_OFFLINE = true; // show sample posts while the server is not ready
+  /* ---------- Settings ---------- */
+  const API_URL = "announcements.php"; // announcements for the signed-in student
 
   const $ = (id) => document.getElementById(id);
   const list = $("noticeList");
   const VISIT_KEY = "dorm.announcements.lastVisit";
-
-  const SAMPLE = [
-    { title: "Curfew reminder", body: "Curfew is 10:00 PM. Please be back before the gates close; late arrivals receive warnings.", created_at: "2026-11-29 10:30:00", posted_by: "Demo Dorm Administrator" },
-    { title: "Dorm fee reminder", body: "The monthly dorm fee is due on or before the 5th. Upload your proof of payment in the Payment tab.", created_at: "2026-12-01 10:30:00", posted_by: "Demo Dorm Administrator" },
-    { title: "Announcement", body: "Floor 3 Room 1 and 3 please clean your rooms", created_at: "2026-12-02 09:30:00", posted_by: "Demo Dorm Administrator" },
-  ];
 
   /* ---------- Light / dark button ---------- */
   function setupTheme() {
@@ -65,7 +58,7 @@
     return {
       title: item.title || "Announcement",
       body: item.body || item.message || item.content || "",
-      author: item.posted_by || item.author || item.admin_name || "Dorm administrator",
+      author: item.posted_by || item.author || item.admin_name || "Dorm Administrator",
       posted: parseDate(item.created_at || item.posted_at || item.date),
     };
   }
@@ -156,15 +149,11 @@
       setName(s.name || s.first_name);
       note("");
     } catch (err) {
-      if (SHOW_SAMPLE_IF_OFFLINE) {
-        render(SAMPLE);
-        note("Showing sample announcements because the server could not be reached.", false);
-      } else {
-        list.textContent = "";
-        list.setAttribute("aria-busy", "false");
-        $("newSummary").textContent = "Announcements unavailable";
-        note(err.message || "Announcements could not be loaded.", true);
-      }
+      list.textContent = "";
+      list.setAttribute("aria-busy", "false");
+      $("emptyState").hidden = true;
+      $("newSummary").textContent = "Announcements unavailable";
+      note(err.message || "Announcements could not be loaded.", true);
     }
   }
 

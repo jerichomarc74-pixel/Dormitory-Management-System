@@ -82,7 +82,7 @@
                     <div class="bell-panel" id="bellPanel" role="region" aria-label="Latest announcements" hidden>
                         <h2>Latest announcements</h2>
                         <ul class="bell-list" aria-live="polite"></ul>
-                        <a class="bell-all" href="../announcements/announcements.html">View all announcements</a>
+                        <a class="bell-all" href="../announcement/announcements.html">View all announcements</a>
                     </div>
                 </div>
             </div>
@@ -138,13 +138,13 @@
 
                 <form id="profileForm" novalidate>
                     <label class="field" for="email">Email address
-                        <input type="email" id="email" name="email" autocomplete="email" maxlength="190" required aria-describedby="emailError" disabled>
+                        <input type="email" id="email" name="email" autocomplete="email" maxlength="100" required aria-describedby="emailError" disabled>
                         <span class="field-error" id="emailError"></span>
                     </label>
 
                     <label class="field" for="address">Home address
-                        <textarea id="address" name="address" maxlength="255" rows="4" autocomplete="street-address" required aria-describedby="addressHint addressError" disabled></textarea>
-                        <span class="hint" id="addressHint">Up to 255 characters.</span>
+                        <textarea id="address" name="address" maxlength="100" rows="4" autocomplete="street-address" required aria-describedby="addressHint addressError" disabled></textarea>
+                        <span class="hint" id="addressHint">Up to 100 characters.</span>
                         <span class="field-error" id="addressError"></span>
                     </label>
 
@@ -179,9 +179,6 @@
 
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-<script src="../../assets/js/api.js"></script>
-<script src="../attendance/student-kit.js"></script>
-<script src="../attendance/student-shell.js"></script>
 <script src="profile.js"></script>
 </body>
 </html>

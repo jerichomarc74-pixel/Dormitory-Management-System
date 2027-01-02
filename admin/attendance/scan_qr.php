@@ -1,4 +1,7 @@
-
+<?php
+require_once __DIR__ . '/../../connection/admin_auth.php';
+requireAdminPage('../../login/ask_Login.html');
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

@@ -1,14 +1,12 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../connection/admin_auth.php';
 header("Content-Type: application/json");
 
-require_once "../../connection/db_connect.php";
+require_once __DIR__ . '/../../connection/db_connect.php';
 
-if (!isset($_SESSION['admin_id'])) {
-    http_response_code(401);
-    echo json_encode(["success" => false, "message" => "Please log in first."]);
-    exit;
-}
+requireAdminJson();
+
+class SettingsException extends Exception {}
 
 $adminId = (int) $_SESSION['admin_id'];
 
@@ -28,68 +26,54 @@ try {
     $stmt->bind_param("i", $adminId);
     $stmt->execute();
     $user = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
 
     if (!$user) {
-        http_response_code(404);
-        throw new Exception("Account not found.");
+        throw new SettingsException("Account not found.");
     }
 
-    $isAdmin = stripos($user['personnel_type'], 'admin') !== false;
-
     // ---------------------------------------------
-    // WHO AM I (for the name and the "admins only" notice)
+    // WHO AM I
     // ---------------------------------------------
     if ($action === "me") {
         echo json_encode([
-            "success" => true,
-            "name"    => $user['first_name'] . " " . $user['last_name'],
+            "success"   => true,
+            "name"      => $user['first_name'] . " " . $user['last_name'],
             "last_name" => $user['last_name'],
-            "role"    => $user['personnel_type'],
-            "is_admin" => $isAdmin
+            "role"      => $user['personnel_type']
         ]);
         exit;
     }
 
     // ---------------------------------------------
-    // CHANGE PASSWORD
+    // CHANGE PASSWORD (all personnel may change their own)
     // ---------------------------------------------
     if ($action === "change_password") {
-
-        if (!$isAdmin) {
-            http_response_code(403);
-            throw new Exception("Only administrator accounts can change the password here.");
-        }
 
         $current = (string) ($input['current_password'] ?? '');
         $new     = (string) ($input['new_password'] ?? '');
         $confirm = (string) ($input['confirm_password'] ?? '');
 
         if ($current === '' || $new === '' || $confirm === '') {
-            throw new Exception("Please fill in all password fields.");
+            throw new SettingsException("Please fill in all password fields.");
         }
         if (strlen($new) < 8) {
-            throw new Exception("The new password must be at least 8 characters.");
+            throw new SettingsException("The new password must be at least 8 characters.");
+        }
+        if (strlen($new) > 72) {
+            throw new SettingsException("The new password must be 72 characters or fewer.");
         }
         if ($new !== $confirm) {
-            throw new Exception("The new passwords do not match.");
+            throw new SettingsException("The new passwords do not match.");
         }
         if ($new === $current) {
-            throw new Exception("The new password must be different from the current one.");
+            throw new SettingsException("The new password must be different from the current one.");
         }
 
-        // check the current password (supports hashed and old plain-text values)
-        $stored = (string) $user['password'];
-        $isHash = password_get_info($stored)['algo'] !== null;
-
-        $valid = $isHash
-            ? password_verify($current, $stored)
-            : hash_equals($stored, $current);
-
-        if (!$valid) {
-            throw new Exception("The current password is incorrect.");
+        if (!password_verify($current, (string) $user['password'])) {
+            throw new SettingsException("The current password is incorrect.");
         }
 
-        // save the new password as a hash
         $hash = password_hash($new, PASSWORD_DEFAULT);
 
         $stmt = $conn->prepare("
@@ -99,6 +83,7 @@ try {
         ");
         $stmt->bind_param("si", $hash, $adminId);
         $stmt->execute();
+        $stmt->close();
 
         // keep the admin signed in, with a fresh session id
         session_regenerate_id(true);
@@ -107,9 +92,13 @@ try {
         exit;
     }
 
-    throw new Exception("Invalid action.");
+    throw new SettingsException("Invalid action.");
 
-} catch (Throwable $e) {
-    if (http_response_code() < 400) http_response_code(400);
+} catch (SettingsException $e) {
+    http_response_code(400);
     echo json_encode(["success" => false, "message" => $e->getMessage()]);
+} catch (Throwable $e) {
+    error_log('admin_settings.php: ' . $e->getMessage());
+    http_response_code(500);
+    echo json_encode(["success" => false, "message" => "Unable to update settings."]);
 }

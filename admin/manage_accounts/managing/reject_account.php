@@ -1,8 +1,9 @@
 <?php
-
+require_once __DIR__ . '/../../../connection/admin_auth.php';
+require_once __DIR__ . '/../../../connection/db_connect.php';
 header("Content-Type: application/json");
 
-require_once __DIR__ . '/../../../connection/db_connect.php';
+requireAdminJson();
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     echo json_encode([
@@ -31,7 +32,7 @@ $stmt = mysqli_prepare($conn, $sql);
 if (!$stmt) {
     echo json_encode([
         "success" => false,
-        "message" => "Unable to prepare reject query."
+        "message" => "Unable to reject registration."
     ]);
     exit;
 }
@@ -67,5 +68,3 @@ if (mysqli_stmt_execute($stmt)) {
 
 mysqli_stmt_close($stmt);
 mysqli_close($conn);
-
-?>

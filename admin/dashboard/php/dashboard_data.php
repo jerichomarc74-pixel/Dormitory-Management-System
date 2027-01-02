@@ -1,8 +1,10 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../../connection/admin_auth.php';
 header("Content-Type: application/json");
 
-require_once "../../../connection/db_connect.php";
+require_once __DIR__ . '/../../../connection/db_connect.php';
+
+requireAdminJson();
 
 try {
 
@@ -11,35 +13,32 @@ try {
         SELECT COUNT(*) AS total
         FROM unvalidated_dormers
     ");
-    $awaitingApproval = $result->fetch_assoc()['total'];
+    $awaitingApproval = (int) $result->fetch_assoc()['total'];
 
     // 2. Validated students waiting for a room
     $result = $conn->query("
         SELECT COUNT(*) AS total
         FROM validated_dormers
-        WHERE room_assignment IS NULL
-        OR room_assignment = ''
+        WHERE room_id IS NULL OR room_id = 0
     ");
-    $validatedNotEnrolled = $result->fetch_assoc()['total'];
+    $validatedNotEnrolled = (int) $result->fetch_assoc()['total'];
 
     // 3. Total students waiting for approval or enrollment
     $manageStudents = $awaitingApproval + $validatedNotEnrolled;
 
-    // 4. Dormers currently marked IN today
+    // 4. Dormers currently marked IN today (latest scan of the day)
     $result = $conn->query("
         SELECT COUNT(*) AS total
         FROM attendance_logs a
         INNER JOIN (
-            SELECT student_id, MAX(scan_datetime) AS latest_scan
+            SELECT student_id, MAX(id) AS latest_id
             FROM attendance_logs
             WHERE DATE(scan_datetime) = CURDATE()
             GROUP BY student_id
-        ) latest
-        ON a.student_id = latest.student_id
-        AND a.scan_datetime = latest.latest_scan
+        ) latest ON latest.latest_id = a.id
         WHERE a.attendance_type = 'IN'
     ");
-    $attendance = $result->fetch_assoc()['total'];
+    $attendance = (int) $result->fetch_assoc()['total'];
 
     // 5. Pending proof of payment
     $result = $conn->query("
@@ -47,32 +46,30 @@ try {
         FROM payment_proofs
         WHERE status = 'Pending'
     ");
-    $pendingPayments = $result->fetch_assoc()['total'];
+    $pendingPayments = (int) $result->fetch_assoc()['total'];
 
     // 6. Number of rooms currently assigned
     $result = $conn->query("
-        SELECT COUNT(DISTINCT room_assignment) AS total
+        SELECT COUNT(DISTINCT room_id) AS total
         FROM validated_dormers
-        WHERE room_assignment IS NOT NULL
-        AND room_assignment != ''
+        WHERE room_id IS NOT NULL AND room_id > 0
     ");
-    $rooms = $result->fetch_assoc()['total'];
+    $rooms = (int) $result->fetch_assoc()['total'];
 
     // 7. Total enrolled dormers
     $result = $conn->query("
         SELECT COUNT(*) AS total
         FROM validated_dormers
-        WHERE room_assignment IS NOT NULL
-        AND room_assignment != ''
+        WHERE room_id IS NOT NULL AND room_id > 0
     ");
-    $enrolled = $result->fetch_assoc()['total'];
+    $enrolled = (int) $result->fetch_assoc()['total'];
 
     // 8. Personnel waiting for approval (count)
     $result = $conn->query("
         SELECT COUNT(*) AS total
         FROM unvalidated_personnel
     ");
-    $personnelCount = $result->fetch_assoc()['total'];
+    $personnelCount = (int) $result->fetch_assoc()['total'];
 
     // 9. List of students awaiting approval
     $awaitingList = [];
@@ -92,8 +89,7 @@ try {
     $result = $conn->query("
         SELECT student_id, first_name, last_name
         FROM validated_dormers
-        WHERE room_assignment IS NULL
-        OR room_assignment = ''
+        WHERE room_id IS NULL OR room_id = 0
     ");
 
     while ($row = $result->fetch_assoc()) {
@@ -114,50 +110,26 @@ try {
         $personnelList[] = $row;
     }
 
-
-       // 12. Logged-in administrator (saved by the login page)
+    // 12. Logged-in administrator (saved by the login page)
     $admin = [
         "last_name"      => $_SESSION["admin_lastname"] ?? "Admin",
         "personnel_type" => $_SESSION["personnel_type"] ?? "Dorm Administrator"
     ];
 
-    // Find the ID saved by the login page (tries common key names)
-    $sessionId = null;
-    foreach (['personnel_id', 'id', 'user_id'] as $key) {
-        if (isset($_SESSION[$key])) {
-            $sessionId = $_SESSION[$key];
-            break;
-        }
+    $sessionId = (int) $_SESSION['admin_id'];
+
+    $stmt = $conn->prepare("
+        SELECT last_name, personnel_type
+        FROM dorm_personnel
+        WHERE personnel_id = ?
+    ");
+    $stmt->bind_param("i", $sessionId);
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    if ($row) {
+        $admin = $row;
     }
-
-    if ($sessionId !== null) {
-        $stmt = $conn->prepare("
-            SELECT last_name, personnel_type
-            FROM dorm_personnel
-            WHERE personnel_id = ?
-        ");
-        $stmt->bind_param("i", $sessionId);
-        $stmt->execute();
-        $row = $stmt->get_result()->fetch_assoc();
-        if ($row) {
-            $admin = $row;
-        }
-    } elseif (isset($_SESSION['email'])) {
-        $stmt = $conn->prepare("
-            SELECT last_name, personnel_type
-            FROM dorm_personnel
-            WHERE email = ?
-        ");
-        $stmt->bind_param("s", $_SESSION['email']);
-        $stmt->execute();
-        $row = $stmt->get_result()->fetch_assoc();
-        if ($row) {
-            $admin = $row;
-        }
-    }
-
-
-    $conn->query("SET time_zone = '+08:00'");
 
     // 13. Active announcements
     $result = $conn->query("
@@ -165,12 +137,12 @@ try {
         FROM announcements
         WHERE expires_at IS NULL OR expires_at > NOW()
     ");
-    $announcementCount = $result->fetch_assoc()['total'];
+    $announcementCount = (int) $result->fetch_assoc()['total'];
 
     $announcementList = [];
 
     $result = $conn->query("
-        SELECT announcement_id, title, content, created_at
+        SELECT announcement_id, title, content, created_at, posted_by
         FROM announcements
         WHERE expires_at IS NULL OR expires_at > NOW()
         ORDER BY created_at DESC, announcement_id DESC
@@ -198,22 +170,18 @@ try {
             "awaitingList" => $awaitingList,
             "validatedList" => $validatedList,
             "personnelList" => $personnelList,
-
-            "admin" => $admin,
-
-            // Temporary: shows what the login saved in the session.
-            // Delete this line once the name displays correctly.
-            "debugSession" => array_keys($_SESSION)
+            "admin" => $admin
         ]
     ]);
 
-} catch (Exception $e) {
+} catch (Throwable $e) {
 
+    error_log('dashboard_data.php: ' . $e->getMessage());
     http_response_code(500);
 
     echo json_encode([
         "success" => false,
-        "message" => $e->getMessage()
+        "message" => "Unable to load dashboard data."
     ]);
 }
 ?>

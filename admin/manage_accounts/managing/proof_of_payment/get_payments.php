@@ -34,7 +34,7 @@ try {
 
 } catch (Throwable $e) {
 
+    error_log('get_payments.php: ' . $e->getMessage());
     http_response_code(500);
-    echo json_encode(["success" => false, "message" => $e->getMessage()]);
+    echo json_encode(["success" => false, "message" => "Unable to load payment records."]);
 }
-?>

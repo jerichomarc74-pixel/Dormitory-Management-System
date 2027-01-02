@@ -15,10 +15,10 @@
     <!--
       The form sends 3 things to login.php:
         role      "student" or "personnel"
-        username  the student ID (students) or the email (personnel)
+        email     the student ID (students) or the email (personnel)
         password
-      If the login fails, login.php can send the person back here with
-      login.html?error=invalid&role=student (see login.js for the messages).
+      If the login fails, login.php sends the person back here with
+      ask_Login.html?error=invalid&role=student (see ask_Login.js for the messages).
     -->
     <form id="loginForm" action="login.php" method="POST">
 

@@ -12,15 +12,6 @@ function loginFail($role, $error = "invalid") {
     exit();
 }
 
-// Works with hashed passwords and the old plain-text ones
-function passwordMatches($input, $stored) {
-    $stored = (string) $stored;
-    if (password_get_info($stored)['algoName'] !== 'unknown') {
-        return password_verify($input, $stored);
-    }
-    return hash_equals($stored, (string) $input);
-}
-
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: " . $loginPage);
     exit();
@@ -73,7 +64,7 @@ if ($role === "personnel") {
     $stmt->close();
 
     // only say "pending" when the password they typed is the one they registered with
-    if ($pending && passwordMatches($password, $pending["password"])) {
+    if ($pending && password_verify($password, $pending["password"])) {
         loginFail("personnel", "pending");
     }
 
@@ -96,7 +87,7 @@ $stmt->close();
 
 if ($row) {
     // approved account: check the password
-    if (passwordMatches($password, $row["password"])) {
+    if (password_verify($password, $row["password"])) {
 
         session_regenerate_id(true);
 

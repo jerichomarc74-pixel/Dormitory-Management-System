@@ -116,14 +116,17 @@
     setText("pGender", p.gender, "Not set");
     setText("pEmail", p.email);
 
-    const since =
-      K && typeof K.parseDateTime === "function"
-        ? K.parseDateTime(p.member_since)
-        : null;
-    const sinceText =
-      since && K && typeof K.fmtDate === "function"
-        ? K.fmtDate(since)
-        : p.member_since;
+    let sinceText = p.member_since;
+    if (p.member_since) {
+      const d = new Date(String(p.member_since).replace(" ", "T"));
+      if (!isNaN(d)) {
+        sinceText = d.toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+        });
+      }
+    }
     setText("pSince", sinceText);
     setText("pAddress", p.address, "Not set");
 
@@ -213,11 +216,11 @@
     if (!address) {
       fieldError("addressError", "address", "Address cannot be empty.");
       first = first || $("address");
-    } else if (address.length > 255) {
+    } else if (address.length > 100) {
       fieldError(
         "addressError",
         "address",
-        "Keep the address to 255 characters or fewer.",
+        "Keep the address to 100 characters or fewer.",
       );
       first = first || $("address");
     }

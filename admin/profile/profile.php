@@ -131,7 +131,8 @@ try {
 
 } catch (Throwable $e) {
 
+    error_log('admin/profile/profile.php: ' . $e->getMessage());
     http_response_code(500);
-    echo json_encode(["success" => false, "message" => $e->getMessage()]);
+    echo json_encode(["success" => false, "message" => "Unable to process the profile request."]);
 }
 ?>

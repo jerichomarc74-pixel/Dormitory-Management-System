@@ -33,7 +33,7 @@ if (!is_array($input)) {
 $studentId = (string) $_SESSION['student_id'];
 
 $stmt = $conn->prepare(
-    "SELECT student_id, email, address, password_hash
+    "SELECT student_id, email, address, password
      FROM validated_dormers
      WHERE student_id = ?
      LIMIT 1"
@@ -61,15 +61,15 @@ $hasAddress = array_key_exists('address', $input);
 $newEmail = $hasEmail ? trim((string) $input['email']) : (string) $current['email'];
 $newAddress = $hasAddress ? trim((string) $input['address']) : (string) $current['address'];
 
-if ($newEmail === '' || !filter_var($newEmail, FILTER_VALIDATE_EMAIL) || mb_strlen($newEmail) > 190) {
+if ($newEmail === '' || !filter_var($newEmail, FILTER_VALIDATE_EMAIL) || mb_strlen($newEmail) > 100) {
     http_response_code(422);
-    echo json_encode(['ok' => false, 'code' => 'invalid_email', 'message' => 'Enter a valid email address.']);
+    echo json_encode(['ok' => false, 'code' => 'invalid_email', 'message' => 'Enter a valid email address (up to 100 characters).']);
     exit;
 }
 
-if ($newAddress === '' || mb_strlen($newAddress) > 255) {
+if ($newAddress === '' || mb_strlen($newAddress) > 100) {
     http_response_code(422);
-    echo json_encode(['ok' => false, 'code' => 'invalid_address', 'message' => 'Address must be between 1 and 255 characters.']);
+    echo json_encode(['ok' => false, 'code' => 'invalid_address', 'message' => 'Address must be between 1 and 100 characters.']);
     exit;
 }
 
@@ -87,7 +87,7 @@ if (!$emailChanged && !$addressChanged) {
 
 if ($emailChanged) {
     $currentPassword = (string) ($input['current_password'] ?? '');
-    $storedHash = (string) ($current['password_hash'] ?? '');
+    $storedHash = (string) ($current['password'] ?? '');
 
     if ($currentPassword === '' || $storedHash === '' || !password_verify($currentPassword, $storedHash)) {
         http_response_code(403);

@@ -1,6 +1,9 @@
 <?php
+require_once __DIR__ . '/../../../../connection/admin_auth.php';
+require_once __DIR__ . '/../../../../connection/db_connect.php';
 header("Content-Type: application/json");
-require_once "../../../../connection/db_connect.php";
+
+requireAdminJson();
 
 try {
     $result = $conn->query("
@@ -17,6 +20,7 @@ try {
     echo json_encode($rows);
 
 } catch (Throwable $e) {
+    error_log('get_violation.php: ' . $e->getMessage());
     http_response_code(500);
-    echo json_encode(["success" => false, "message" => $e->getMessage()]);
+    echo json_encode(["success" => false, "message" => "Unable to load violation records."]);
 }

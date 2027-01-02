@@ -4,8 +4,8 @@
    Backend files this page calls (change the paths here if yours differ):
    - scan       POST {token}  -> process_scan.php
    - curfew     POST {token}  -> process_curfew_scan.php
-   - attendance GET           -> get_attendance.php
-   - violations GET           -> get_curfew_violations.php
+   - attendance GET           -> attendance.php?action=today
+   - violations GET           -> attendance.php?action=curfew
 
    Expected JSON
    scan / curfew: { success, message, name, student_id, room:'3-5',

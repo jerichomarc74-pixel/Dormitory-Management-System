@@ -112,11 +112,29 @@
     }
   }
 
+  /* ---------- Signed-in account ---------- */
+  async function loadMe() {
+    try {
+      const res = await fetch(API_URL + "?action=me", {
+        credentials: "same-origin",
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data.success) return;
+      const nameEl = document.querySelector("[data-user-name]");
+      const roleEl = document.querySelector("[data-user-role]");
+      if (nameEl && data.name) nameEl.textContent = data.name;
+      if (roleEl && data.role) roleEl.textContent = data.role;
+    } catch (err) { /* keep defaults */ }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     setupToggles();
     form.addEventListener("submit", save);
     Object.keys(fields).forEach((k) =>
       fields[k].input.addEventListener("input", () => fieldError(k)),
     );
+    loadMe();
   });
 })();
